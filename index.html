@@ -3,1178 +3,695 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17112A">
 <title>Tati Ribeiro | Criadora de Conteúdo UGC</title>
 <meta name="description" content="Tati Ribeiro, criadora de conteúdo UGC. Vídeos, reels e fotos autênticos que ajudam marcas a vender mais.">
 
 <!-- Fontes do Google Fonts (única fonte externa permitida) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,600&family=Nunito:wght@400;600;700;800;900&family=Caveat:wght@600&display=swap" rel="stylesheet">
 
 <style>
   /* ============================================================
-     VARIÁVEIS DE DESIGN (paleta, fontes, espaçamentos)
+     VISUAL "STREAMING": fundo roxo bem escuro, destaques em laranja,
+     âmbar e verde. Fontes: Fraunces (títulos), Nunito (texto) e
+     Caveat (manuscrita).
      ============================================================ */
   :root{
-    --creme: #f3eee9;
-    --creme-escuro: #e7ded4;
-    --tinta: #14110d;
-    --azul: #0049a4;
-    --azul-escuro: #003576;
-    --laranja: #df7900;
+    --fundo: #17112A;
+    --fundo-2: #1E1736;
+    --painel: #261D45;
+    --painel-2: #30265A;
+    --roxo: #4F3F84;
+    --roxo-claro: #6656A0;
+    --ambar: #FFA22A;
+    --laranja: #FF662A;
+    --laranja-escuro: #E8501A;
+    --verde: #82AC26;
     --branco: #ffffff;
-    --borda: rgba(20,17,13,0.12);
-    --sombra: 0 10px 30px rgba(20,17,13,0.08);
-    --sombra-forte: 0 20px 45px rgba(20,17,13,0.14);
-    --fonte-titulo: 'Fraunces', serif;
-    --fonte-corpo: 'Plus Jakarta Sans', sans-serif;
+    --texto: #F4F0FF;
+    --texto-suave: rgba(244,240,255,0.72);
+    --texto-fraco: rgba(244,240,255,0.5);
+    --borda: rgba(255,255,255,0.1);
+    --sombra: 0 10px 30px rgba(0,0,0,0.35);
+    --sombra-forte: 0 22px 50px rgba(0,0,0,0.5);
+    --fonte-titulo: 'Fraunces', Georgia, serif;
+    --fonte-corpo: 'Nunito', system-ui, sans-serif;
     --fonte-manuscrita: 'Caveat', cursive;
     --raio: 18px;
     --raio-pequeno: 10px;
-    --container: 1180px;
-    /* Altura da barra de campanha no topo (Semana do Cliente). O cabeçalho,
-       o menu mobile e o padding-top da Hero são calculados a partir desta
-       variável, então ela cresce em telas menores (texto quebra em 2 linhas).
-       Pra REMOVER a barra no futuro: apague o <a id="barra-campanha"> no
-       HTML e o bloco "BARRA DE CAMPANHA" no CSS, e troque esta variável por 0px. */
+    --container: 1240px;
+    /* Altura da barra de campanha no topo. Pra REMOVER a barra: apague o
+       <a id="barra-campanha"> no HTML e troque esta variável por 0px. */
     --altura-campanha: 40px;
   }
 
   *{ box-sizing: border-box; }
-  html{ scroll-behavior: smooth; overflow-x: hidden; }
+  html{ scroll-behavior: smooth; overflow-x: hidden; background: var(--fundo); }
   @media (prefers-reduced-motion: reduce){
     html{ scroll-behavior: auto; }
     *{ animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
   }
-
   body{
     margin:0;
-    background: var(--creme);
-    color: var(--tinta);
+    background: var(--fundo);
+    color: var(--texto);
     font-family: var(--fonte-corpo);
     font-size: 16px;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
   }
-
   img, svg{ max-width: 100%; display:block; }
-
   a{ color: inherit; text-decoration: none; }
-
   h1,h2,h3,h4{
     font-family: var(--fonte-titulo);
-    font-weight: 500;
-    line-height: 1.15;
+    font-weight: 700;
+    line-height: 1.12;
     margin: 0 0 0.5em 0;
     letter-spacing: -0.01em;
+    color: var(--branco);
   }
-  h1 em, h2 em, h3 em{ font-style: italic; font-weight: 400; color: var(--azul); }
-
+  h2{ font-size: clamp(1.9rem, 3.6vw, 2.7rem); }
+  h1 em, h2 em, h3 em{ font-style: italic; font-weight: 600; color: var(--ambar); }
   p{ margin: 0 0 1em 0; }
+  .texto-suave{ color: var(--texto-suave); font-size: 1rem; max-width: 560px; }
 
-  .container{
-    width: 100%;
-    max-width: var(--container);
-    margin: 0 auto;
-    padding: 0 24px;
-  }
-
+  .container{ width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 28px; }
   section{ padding: 88px 0; }
-  @media (max-width: 768px){ section{ padding: 64px 0; } }
-  @media (max-width: 480px){
-    section{ padding: 48px 0; }
-    /* Cabeçalhos de seção com menos respiro embaixo, para o conteúdo
-       aparecer mais cedo na tela e a página "andar" mais rápido. */
-    .portfolio-cabecalho,
-    .servicos-cabecalho,
-    .processo-cabecalho{ margin-bottom: 28px; }
-    .fotos-cabecalho{ margin-top: 36px; }
-  }
+  @media (max-width: 768px){ section{ padding: 64px 0; } .container{ padding: 0 20px; } }
+  @media (max-width: 480px){ section{ padding: 52px 0; } }
 
+  /* Rótulo de seção no estilo "categoria de streaming": tracinho laranja + texto */
   .rotulo-secao{
-    display:inline-block;
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--azul);
+    display:inline-flex; align-items:center; gap:10px;
+    font-size: 0.76rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--ambar);
     margin-bottom: 14px;
   }
+  .rotulo-secao::before{ content:''; width: 22px; height: 3px; border-radius: 3px; background: var(--laranja); }
 
   .botao{
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    gap:8px;
+    display:inline-flex; align-items:center; justify-content:center; gap:10px;
     padding: 15px 30px;
-    border-radius: 100px;
+    border-radius: 8px;
     font-family: var(--fonte-corpo);
-    font-weight: 700;
+    font-weight: 800;
     font-size: 0.95rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
     cursor: pointer;
     border: 2px solid transparent;
     transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease, color 0.25s ease;
   }
   .botao:hover{ transform: translateY(-2px); }
-  .botao:focus-visible{ outline: 3px solid var(--azul); outline-offset: 3px; }
+  .botao:focus-visible{ outline: 3px solid var(--ambar); outline-offset: 3px; }
+  .botao-laranja, .botao-cta-hero{ background: var(--laranja); color: var(--branco); }
+  .botao-laranja:hover, .botao-cta-hero:hover{ background: var(--laranja-escuro); box-shadow: 0 12px 30px rgba(255,102,42,0.35); }
 
-  .botao-primario{ background: var(--tinta); color: var(--creme); }
-  .botao-primario:hover{ background: var(--azul); box-shadow: var(--sombra-forte); }
-
-  .botao-secundario{ background: transparent; border-color: var(--tinta); color: var(--tinta); }
-  .botao-secundario:hover{ background: var(--tinta); color: var(--creme); }
-
-  .botao-laranja{ background: var(--laranja); color: var(--branco); }
-  .botao-laranja:hover{ background: #c26800; box-shadow: var(--sombra-forte); }
-
-  /* ============================================================
-     ANIMAÇÃO DE ENTRADA (fade + subida leve via IntersectionObserver)
-     ============================================================ */
-  .revelar{
-    opacity: 0;
-    transform: translateY(24px);
-    transition: opacity 0.8s cubic-bezier(.22,.61,.36,1), transform 0.8s cubic-bezier(.22,.61,.36,1);
-  }
+  /* Animação de entrada */
+  .revelar{ opacity: 0; transform: translateY(24px); transition: opacity 0.8s cubic-bezier(.22,.61,.36,1), transform 0.8s cubic-bezier(.22,.61,.36,1); }
   .revelar.visivel{ opacity: 1; transform: translateY(0); }
 
   /* ============================================================
-     BARRA DE CAMPANHA (Semana do Cliente) — fica acima do cabeçalho.
-     EDITE AQUI o texto: veja CONFIG.campanha no JS mais abaixo.
+     BARRA DE CAMPANHA (topo). EDITE o texto em CONFIG.campanha.
      ============================================================ */
   .barra-campanha{
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 1001;
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1001;
     min-height: var(--altura-campanha);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 6px 10px;
-    padding: 8px 20px;
-    background: var(--laranja);
-    color: var(--branco);
-    text-align: center;
-    font-family: var(--fonte-corpo);
-    font-size: 0.85rem;
-    line-height: 1.3;
-    cursor: pointer;
+    display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
+    gap: 6px 10px; padding: 8px 20px;
+    background: var(--laranja); color: var(--branco);
+    text-align: center; font-size: 0.85rem; line-height: 1.3; cursor: pointer;
     transition: background-color 0.2s ease;
   }
-  .barra-campanha:hover,
-  .barra-campanha:focus-visible{ background: #c26800; }
+  .barra-campanha:hover, .barra-campanha:focus-visible{ background: var(--laranja-escuro); }
   .barra-campanha:focus-visible{ outline: 2px solid var(--branco); outline-offset: -4px; }
-  .barra-campanha-emoji{ font-size: 1rem; }
-  .barra-campanha-destaque{ font-weight: 700; }
+  .barra-campanha-destaque{ font-weight: 800; }
   .barra-campanha-separador{ opacity: 0.6; }
-  .barra-campanha-texto{ font-weight: 400; opacity: 0.95; }
-  .barra-campanha-seta{ font-weight: 700; display:inline-block; transition: transform 0.2s ease; }
+  .barra-campanha-seta{ font-weight: 800; display:inline-block; transition: transform 0.2s ease; }
   .barra-campanha:hover .barra-campanha-seta{ transform: translateX(3px); }
-
-  @media (max-width: 900px){
-    :root{ --altura-campanha: 46px; }
-    .barra-campanha{ font-size: 0.8rem; padding: 7px 18px; }
-  }
-  @media (max-width: 480px){
-    :root{ --altura-campanha: 62px; }
-    .barra-campanha{ font-size: 0.74rem; padding: 6px 14px; gap: 4px 8px; }
-  }
+  @media (max-width: 900px){ :root{ --altura-campanha: 46px; } .barra-campanha{ font-size: 0.8rem; padding: 7px 18px; } }
+  @media (max-width: 480px){ :root{ --altura-campanha: 62px; } .barra-campanha{ font-size: 0.74rem; padding: 6px 14px; gap: 4px 8px; } }
 
   /* ============================================================
      CABEÇALHO / MENU
      ============================================================ */
   .cabecalho{
-    position: fixed;
-    top: var(--altura-campanha); left: 0; right: 0;
-    z-index: 1000;
-    background: rgba(243,238,233,0.9);
+    position: fixed; top: var(--altura-campanha); left: 0; right: 0; z-index: 1000;
+    background: linear-gradient(to bottom, rgba(23,17,42,0.95), rgba(23,17,42,0.78));
     backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--borda);
   }
-  .cabecalho-conteudo{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    height: 78px;
-  }
+  .cabecalho-conteudo{ display:flex; align-items:center; justify-content:space-between; height: 74px; gap: 24px; }
   .logo{
-    font-family: var(--fonte-titulo);
-    font-size: 1.4rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    white-space: nowrap;
-    color: var(--azul);
+    font-family: var(--fonte-titulo); font-weight: 800; font-size: 1.45rem;
+    letter-spacing: 0.02em; text-transform: uppercase; white-space: nowrap;
+    color: var(--branco);
   }
-  .logo em{ color: var(--laranja); font-style: italic; }
-
-  .nav-desktop{ display:flex; align-items:center; gap: 36px; }
-  .nav-desktop a{
-    font-size: 0.92rem;
-    font-weight: 600;
-    position: relative;
-    padding: 4px 2px;
-  }
-  .nav-desktop a::after{
-    content:'';
-    position:absolute; left:0; bottom:-4px;
-    width:0; height:2px; background: var(--laranja);
-    transition: width 0.3s ease;
-  }
-  .nav-desktop a:hover::after, .nav-desktop a:focus-visible::after{ width:100%; }
-  .nav-desktop a:focus-visible{ outline: 3px solid var(--azul); outline-offset: 4px; border-radius: 4px; }
-
-  .nav-cta{ display:flex; align-items:center; gap: 20px; }
+  .logo em{ font-style: normal; color: var(--ambar); }
+  .nav-desktop{ display:flex; align-items:center; gap: 28px; }
+  .nav-desktop a{ font-size: 0.92rem; font-weight: 700; color: var(--texto-suave); position: relative; padding: 4px 0; transition: color 0.2s ease; }
+  .nav-desktop a:hover, .nav-desktop a:focus-visible{ color: var(--branco); }
+  .nav-desktop a::after{ content:''; position:absolute; left:0; bottom:-4px; width:0; height:2px; background: var(--laranja); transition: width 0.3s ease; }
+  .nav-desktop a:hover::after{ width:100%; }
+  .nav-desktop a:focus-visible{ outline: 3px solid var(--ambar); outline-offset: 4px; border-radius: 4px; }
+  .nav-cta{ display:flex; align-items:center; gap: 18px; }
+  .nav-cta > .botao{ padding: 11px 20px; font-size: 0.82rem; }
+  .nav-avatar{ width: 38px; height: 38px; border-radius: 8px; overflow: hidden; background: var(--laranja); flex: none; }
+  .nav-avatar img{ width: 100%; height: 100%; object-fit: cover; object-position: center 25%; }
 
   .botao-menu{
-    display:none;
-    flex-direction: column;
-    justify-content:center;
-    gap:5px;
-    width: 42px; height: 42px;
-    background: transparent;
-    border: 1px solid var(--borda);
-    border-radius: var(--raio-pequeno);
-    cursor:pointer;
+    display:none; flex-direction: column; justify-content:center; gap:5px;
+    width: 42px; height: 42px; background: transparent;
+    border: 1px solid var(--borda); border-radius: var(--raio-pequeno); cursor:pointer;
   }
-  .botao-menu span{
-    display:block;
-    width: 20px; height: 2px;
-    background: var(--tinta);
-    margin: 0 auto;
-    transition: transform 0.3s ease, opacity 0.3s ease;
-  }
-  .botao-menu:focus-visible{ outline: 3px solid var(--azul); outline-offset: 3px; }
+  .botao-menu span{ display:block; width: 20px; height: 2px; background: var(--branco); margin: 0 auto; transition: transform 0.3s ease, opacity 0.3s ease; }
+  .botao-menu:focus-visible{ outline: 3px solid var(--ambar); outline-offset: 3px; }
   .botao-menu.aberto span:nth-child(1){ transform: translateY(7px) rotate(45deg); }
   .botao-menu.aberto span:nth-child(2){ opacity: 0; }
   .botao-menu.aberto span:nth-child(3){ transform: translateY(-7px) rotate(-45deg); }
-
   .nav-mobile{
-    display:none;
-    position: fixed;
-    top: calc(var(--altura-campanha) + 78px); left:0; right:0; bottom:0;
-    background: var(--creme);
-    padding: 32px 24px;
-    flex-direction: column;
-    gap: 6px;
-    overflow-y:auto;
+    display:none; position: fixed; top: calc(var(--altura-campanha) + 74px); left:0; right:0; bottom:0;
+    background: var(--fundo); padding: 28px 24px; flex-direction: column; gap: 4px; overflow-y:auto;
   }
   .nav-mobile.aberto{ display:flex; }
-  .nav-mobile a{
-    font-family: var(--fonte-titulo);
-    font-size: 1.6rem;
-    padding: 14px 4px;
-    border-bottom: 1px solid var(--borda);
-  }
+  .nav-mobile a{ font-family: var(--fonte-titulo); font-weight: 600; font-size: 1.5rem; padding: 14px 4px; border-bottom: 1px solid var(--borda); }
   .nav-mobile .nav-cta{ margin-top: 20px; flex-direction: column; align-items:stretch; }
-  .nav-mobile .botao{ width: 100%; }
-
-  @media (max-width: 900px){
+  .nav-mobile .botao{ width: 100%; border-bottom: none; font-family: var(--fonte-corpo); font-size: 0.95rem; }
+  @media (max-width: 980px){
     .nav-desktop{ display:none; }
-    .nav-cta > .botao{ display:none; }
+    .nav-cta > .botao, .nav-avatar{ display:none; }
     .botao-menu{ display:flex; }
   }
 
   /* ============================================================
-     HERO
+     HERO, igual à capa: foto como fundo à direita, título grande,
+     selos, "Estrelando", botões e faixa laranja rolando embaixo.
      ============================================================ */
   .hero{
-    padding-top: calc(168px + var(--altura-campanha));
-    padding-bottom: 88px;
-  }
-  .hero-grid{
-    display:grid;
-    grid-template-columns: 1.3fr 0.7fr;
-    gap: 56px;
-    align-items:center;
-  }
-  .hero-nome{
-    font-family: var(--fonte-titulo);
-    font-size: clamp(2.8rem, 6.5vw, 4.4rem);
-    font-weight: 600;
-    color: var(--azul);
-    line-height: 1.05;
-    margin: 10px 0 24px 0;
-  }
-  .hero-nome-laranja{ color: var(--laranja); }
-  .hero h1{ font-size: clamp(1.7rem, 3vw, 2.2rem); line-height: 1.3; }
-  .hero-destaque-azul{ color: var(--azul); }
-  .hero-destaque-laranja{ color: var(--laranja); }
-  .hero-sub{ font-size: 1.15rem; max-width: 520px; color: rgba(20,17,13,0.78); }
-  .hero-formatos{ font-size: 0.85rem; letter-spacing: 0.02em; color: rgba(20,17,13,0.5); }
-  .hero-acoes{ display:flex; gap:16px; flex-wrap:wrap; margin-top: 28px; }
-
-  /* Rótulo "Criadora de Conteúdo UGC": laranja só aqui na Hero (nas outras
-     seções o .rotulo-secao continua azul, o laranja fica reservado como
-     ponto de energia pontual). */
-  .rotulo-hero{ color: var(--laranja); }
-
-  /* Botão principal da Hero, em laranja (as outras chamadas "primárias" do
-     site, como a do cabeçalho, continuam na cor escura padrão). */
-  .botao-cta-hero{
-    display:inline-flex; align-items:center; justify-content:center; gap:8px;
-    padding: 15px 30px;
-    border-radius: 100px;
-    font-family: var(--fonte-corpo);
-    font-weight: 700;
-    font-size: 0.95rem;
-    cursor: pointer;
-    border: 2px solid transparent;
-    background: var(--laranja);
-    color: var(--branco);
-    transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
-  }
-  .botao-cta-hero:hover{ background: #c26800; transform: translateY(-2px); box-shadow: var(--sombra-forte); }
-  .botao-cta-hero:focus-visible{ outline: 3px solid var(--azul); outline-offset: 3px; }
-
-  /* Coluna da foto principal + assinatura editorial abaixo dela. */
-  .hero-imagem-coluna{ width: 100%; }
-  .hero-assinatura{
-    text-align:center;
-    font-family: var(--fonte-titulo);
-    font-style: italic;
-    font-size: 0.92rem;
-    letter-spacing: 0.01em;
-    margin:0;
-  }
-  .assinatura-azul{ color: var(--azul); }
-  .assinatura-laranja{ color: var(--laranja); }
-
-  .bloco-imagem{
-    border-radius: var(--raio);
-    box-shadow: var(--sombra-forte);
     position: relative;
-    overflow:hidden;
-    display:flex;
-    align-items:flex-end;
-    min-height: 220px;
+    min-height: min(100vh, 940px);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: calc(130px + var(--altura-campanha)) 0 0 0;
+    background:
+      radial-gradient(ellipse 700px 500px at 8% 85%, rgba(102,86,160,0.45), transparent 65%),
+      radial-gradient(ellipse 600px 420px at 70% 10%, rgba(255,102,42,0.22), transparent 65%),
+      var(--fundo);
+    overflow: hidden;
   }
-  /* Foto real por cima do gradiente. Enquanto o arquivo não existir, o
-     onerror no HTML esconde a tag <img> e o gradiente de fundo continua visível. */
-  .bloco-imagem-foto{
-    position:absolute;
-    inset:0;
-    width:100%;
-    height:100%;
-    object-fit: cover;
-    object-position: center 20%;
-    z-index:0;
+  .hero-fundo{ position: absolute; top: 0; right: 0; bottom: 0; width: 62%; z-index: 0; }
+  .hero-fundo img{
+    width: 100%; height: 100%; object-fit: cover; object-position: center 30%;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 38%), linear-gradient(to top, transparent 0%, #000 30%);
+    -webkit-mask-composite: source-in;
+            mask-image: linear-gradient(to right, transparent 0%, #000 38%), linear-gradient(to top, transparent 0%, #000 30%);
+            mask-composite: intersect;
   }
-  .bloco-imagem::after{
-    content:'';
-    position:absolute;
-    inset:0;
-    background: linear-gradient(to top, rgba(20,17,13,0.55) 0%, rgba(20,17,13,0) 55%);
-    z-index:1;
-    pointer-events:none;
+  .hero-fundo::after{
+    content:''; position:absolute; inset:0;
+    background: linear-gradient(to right, var(--fundo) 0%, rgba(23,17,42,0.55) 30%, rgba(23,17,42,0) 60%);
   }
-  .bloco-imagem-texto{
-    position:relative;
-    z-index:2;
-    color: var(--creme);
-    padding: 20px;
-    font-size: 0.8rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    text-shadow: 0 2px 10px rgba(0,0,0,0.35);
-  }
-  /* Passo 2: wrapper relativo só para a foto secundária poder se posicionar
-     atrás da principal. A principal continua exatamente como no passo 1
-     (100% da coluna, sem transform, sem centralização por percentual). */
-  .hero-fotos{ position: relative; margin-bottom: 16px; }
-  .hero-imagem{ position: relative; z-index: 2; aspect-ratio: 4/5; }
-  /* A foto do Hero fica sem legenda por cima, então tira o véu escuro que
-     existia só para dar contraste ao texto (a de "Sobre" mantém o véu,
-     porque ainda tem a legenda "Bastidores"). */
-  .hero-imagem::after,
-  .hero-foto-secundaria::after{ content: none; }
-  .hero-foto-secundaria{
-    position: absolute;
-    top: 10%;
-    left: -64%;
-    width: 76%;
-    aspect-ratio: 4/5;
-    box-shadow: var(--sombra);
-    z-index: 1;
-  }
-  /* As duas fotos também têm a classe .revelar (fade + subida ao rolar), que
-     define seu próprio "transform" e venceria uma rotação simples por ter mais
-     especificidade. Por isso a rotação entra combinada aqui, junto com o
-     transform do próprio .revelar. */
-  .hero-imagem.revelar{ transform: translateY(24px) rotate(3deg); }
-  .hero-imagem.revelar.visivel{ transform: translateY(0) rotate(3deg); }
-  .hero-foto-secundaria.revelar{ transform: translateY(24px) rotate(-6deg); }
-  .hero-foto-secundaria.revelar.visivel{ transform: translateY(0) rotate(-6deg); }
+  .hero-conteudo{ position: relative; z-index: 2; padding-bottom: 64px; }
+  .hero-texto{ max-width: 600px; }
 
-  /* Passo 3/4: adesivos gráficos, cinza translúcido, sem classe .revelar
-     (propositalmente, pra não repetir o conflito de especificidade acima). */
-  .hero-doodle{ position: absolute; z-index: 4; pointer-events: none; margin: 0; }
-  .hero-doodle-coracao{ top: 92%; left: -30%; width: 24px; }
-  .hero-doodle-estrela1{ top: 78%; right: -6%; width: 18px; }
-  .hero-doodle-estrela2{ top: 68%; right: -11%; width: 12px; }
-  .hero-doodle-seta{
-    top: 6%;
-    left: -62%;
-    width: 60px;
-    mix-blend-mode: multiply;
-    opacity: 0.8;
+  .hero-selos{ display:flex; gap:10px; margin-bottom: 20px; flex-wrap:wrap; }
+  .hero-selo{
+    display:inline-flex; align-items:center;
+    font-size: 0.74rem; font-weight: 800; letter-spacing: 0.08em;
+    padding: 6px 12px; border-radius: 6px;
+    border: 1.5px solid rgba(255,255,255,0.28); color: var(--texto);
+    background: rgba(255,255,255,0.06);
   }
-  .hero-doodle-reticencias{ top: 36%; right: -18%; width: 34px; }
+  .hero-selo-top10{ background: var(--laranja); color: var(--branco); border-color: var(--laranja); }
+  .hero-selo-relevante{ color: #A9D44A; border-color: var(--verde); background: rgba(130,172,38,0.12); }
 
-  .hero-nota-manuscrita{
-    font-family: var(--fonte-manuscrita);
-    color: rgba(20,17,13,0.62);
-    line-height: 1.15;
-    text-align: left;
+  .hero-nome{
+    font-family: var(--fonte-titulo); font-weight: 800;
+    font-size: clamp(3.6rem, 10vw, 8.2rem);
+    line-height: 0.88; letter-spacing: -0.02em; text-transform: uppercase;
+    color: var(--branco); margin: 0 0 22px 0;
+    text-shadow: 0 6px 40px rgba(0,0,0,0.35);
   }
-  .hero-nota-1{ top: -2%; left: -66%; width: 130px; font-size: 0.95rem; transform: rotate(-3deg); }
-  .hero-nota-2{ top: 23%; left: calc(100% + 16px); width: 92px; font-size: 0.94rem; z-index: 5; text-align: center; }
-  .hero-doodle-circulo-nota2{ top: 19%; left: calc(100% + 2px); width: 122px; }
+  .hero-nome-laranja{ display:block; color: var(--ambar); }
+  .hero-estrelando{ font-size: 0.98rem; color: var(--texto-suave); margin: 0 0 14px 0; }
+  .hero-estrelando b{ color: var(--branco); font-weight: 800; }
+  .hero-sub{ font-size: 1.08rem; max-width: 540px; color: var(--texto-suave); }
+  .hero-formatos{
+    display:flex; flex-wrap:wrap; align-items:center; gap: 8px 14px;
+    font-size: 0.92rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--branco); margin: 4px 0 0 0;
+  }
+  .hero-formatos .sep{ color: var(--laranja); }
+  .hero-acoes{ display:flex; gap:14px; flex-wrap:wrap; margin-top: 28px; }
+  .hero-botao-assistir{ background: var(--branco); color: var(--fundo); }
+  .hero-botao-assistir:hover{ background: #ECE8F7; box-shadow: var(--sombra-forte); }
+  .hero-play{ width:0; height:0; border-top: 8px solid transparent; border-bottom: 8px solid transparent; border-left: 13px solid var(--fundo); }
+  .hero-botao-parceria{ background: rgba(255,255,255,0.14); color: var(--branco); border-color: rgba(255,255,255,0.25); backdrop-filter: blur(6px); }
+  .hero-botao-parceria:hover{ background: rgba(255,255,255,0.22); }
+  .hero-extra{ display:flex; align-items:center; flex-wrap:wrap; gap: 14px 22px; margin-top: 26px; }
+  .hero-nota{ font-family: var(--fonte-manuscrita); font-weight: 600; font-size: 1.55rem; line-height: 1.1; color: var(--ambar); margin: 0; }
+  .hero-classificacao{ display:inline-flex; align-items:center; gap: 10px; font-size: 0.82rem; font-weight: 700; color: var(--texto-suave); }
+  .hero-classificacao b{ display:grid; place-items:center; width: 26px; height: 26px; border-radius: 5px; background: var(--verde); color: var(--branco); font-size: 0.85rem; }
 
-  /* Janela estilo mockup no topo da foto (bolinhas vermelha/amarela/verde). */
-  .hero-foto-chrome{
-    position: absolute; top: 0; left: 0; right: 0; height: 22px;
-    background: var(--creme);
-    display: flex; align-items: center; gap: 6px;
-    padding: 0 10px;
-    z-index: 3;
+  .hero-faixa-vertical{
+    position:absolute; right: 22px; top: calc(140px + var(--altura-campanha)); z-index: 3;
+    writing-mode: vertical-rl; display:flex; align-items:center; gap:10px;
+    font-size: 0.74rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--branco); margin:0;
   }
-  .hero-foto-chrome span{ width: 7px; height: 7px; border-radius: 50%; display: block; }
-  .hero-foto-chrome span:nth-child(1){ background: #ff5f57; }
-  .hero-foto-chrome span:nth-child(2){ background: #ffbd2e; }
-  .hero-foto-chrome span:nth-child(3){ background: #28c840; }
+  .hero-faixa-vertical::before{ content:""; width:3px; height:40px; background: var(--laranja); display:block; }
+
+  /* Faixa laranja rolando (loop infinito). EDITE os itens em CONFIG.hero.ticker. */
+  .hero-ticker{ position: relative; z-index: 2; background: var(--laranja); overflow: hidden; padding: 15px 0; }
+  .hero-ticker-trilho{ display:flex; width:max-content; animation: hero-ticker-rolar 30s linear infinite; }
+  .hero-ticker-item{
+    display:flex; align-items:center; padding: 0 26px;
+    font-size: 0.88rem; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--branco); white-space: nowrap;
+  }
+  .hero-ticker-item::after{ content:"✦"; margin-left: 52px; color: #FFD9A0; }
+  @keyframes hero-ticker-rolar{ from{ transform: translateX(0); } to{ transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce){ .hero-ticker-trilho{ animation: none; } }
 
   @media (max-width: 900px){
-    .hero{ padding-top: calc(140px + var(--altura-campanha)); }
-    .hero-grid{ grid-template-columns: 1fr; }
+    .hero{ min-height: 0; padding-top: calc(74px + var(--altura-campanha)); }
+    .hero-fundo{ position: relative; width: 100%; height: 440px; }
+    .hero-fundo img{
+      -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 45%);
+              mask-image: linear-gradient(to top, transparent 0%, #000 45%);
+    }
+    .hero-fundo::after{ display:none; }
+    .hero-conteudo{ margin-top: -150px; padding-bottom: 44px; }
+    .hero-faixa-vertical{ display:none; }
   }
-  /* Em telas pequenas, reduz um pouco o respiro do topo para o botão
-     "Vamos conversar" aparecer mais cedo, sem precisar rolar tanto. */
   @media (max-width: 480px){
-    .hero{ padding-top: calc(112px + var(--altura-campanha)); padding-bottom: 56px; }
+    .hero-fundo{ height: 400px; }
+    .hero-acoes .botao{ flex: 1 1 100%; }
   }
 
   /* ============================================================
-     SOBRE
+     SOBRE ("A protagonista")
      ============================================================ */
-  #sobre{ padding-top: 56px; padding-bottom: 56px; }
-  .sobre-grid{
-    display:grid;
-    grid-template-columns: 0.8fr 1.2fr;
-    gap: 48px;
-    align-items:center;
-  }
+  #sobre{ background: var(--fundo-2); }
+  .sobre-grid{ display:grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items:center; }
+  .sobre-texto h2.sobre-saudacao{ font-size: clamp(2rem, 4.2vw, 3rem); margin: 0 0 16px 0; }
+  .sobre-nome-azul{ color: var(--branco); }
+  .sobre-nome-laranja{ color: var(--ambar); }
+  .sobre-texto p{ font-size: 1.02rem; color: var(--texto-suave); margin-bottom: 12px; }
+  .destaque-azul-sobre{ color: #B9ACEF; font-weight: 800; }
+  .destaque-laranja-sobre{ color: var(--laranja); font-weight: 800; }
 
-  /* Rótulo pequeno "Sobre Mim" (reaproveita .rotulo-secao), em laranja só
-     aqui nesta seção (pedido específico; as outras seções continuam azuis). */
-  .sobre-texto .rotulo-secao{ color: var(--laranja); }
-  .sobre-texto h2.sobre-saudacao{
-    font-family: var(--fonte-titulo);
-    font-size: clamp(2rem, 4.2vw, 3.1rem);
-    font-weight: 600;
-    line-height: 1.12;
-    color: var(--tinta);
-    margin: 0 0 16px 0;
+  /* Sobre em formato de sinopse de filme/série */
+  .sobre-texto p.sobre-sinopse-rotulo{
+    display:flex; align-items:center; flex-wrap:wrap; gap: 6px 12px;
+    font-size: 0.8rem; font-weight: 700; color: var(--texto-fraco); margin: 0 0 16px 0;
   }
-  .sobre-nome-azul{ color: var(--azul); }
-  .sobre-nome-laranja{ color: var(--laranja); }
-  .sobre-texto p{ font-size: 1rem; color: rgba(20,17,13,0.8); margin-bottom: 12px; }
-
-  /* Cores de destaque específicas desta seção (hex exatos pedidos para o texto Sobre). */
-  .destaque-azul-sobre{ color: #123A84; font-weight: 600; }
-  .destaque-laranja-sobre{ color: #F59A6A; font-weight: 600; }
-
-  /* Linha de informações pessoais: só ícone + informação, sem subtítulo. */
-  .sobre-info-linha{
-    display:flex;
-    flex-wrap:wrap;
-    gap: 14px 26px;
-    margin: 6px 0 16px 0;
-    padding-top: 14px;
-    border-top: 1px solid var(--borda);
+  .sobre-sinopse-rotulo span{
+    padding: 3px 9px; border-radius: 4px; background: var(--laranja); color: var(--branco);
+    font-size: 0.72rem; font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase;
   }
+  .sobre-texto p.sobre-abertura{ font-size: 1.14rem; line-height: 1.55; color: var(--branco); font-weight: 600; }
+  .sobre-citacao{
+    margin: 18px 0 14px 0; padding: 4px 0 4px 18px;
+    border-left: 3px solid var(--laranja);
+    font-family: var(--fonte-titulo); font-style: italic; font-weight: 600;
+    font-size: 1.25rem; line-height: 1.35; color: var(--branco);
+  }
+  .sobre-texto p.sobre-fecho{ color: var(--ambar); font-weight: 800; font-size: 1.04rem; }
+  .sobre-info-linha{ display:flex; flex-wrap:wrap; gap: 10px; margin: 18px 0 18px 0; }
   .sobre-info-item{
-    display:flex;
-    align-items:center;
-    gap: 8px;
-    font-size: 0.88rem;
-    font-weight: 600;
-    color: var(--tinta);
+    display:flex; align-items:center; gap: 8px;
+    padding: 8px 14px; border-radius: 100px;
+    background: var(--painel); border: 1px solid var(--borda);
+    font-size: 0.86rem; font-weight: 800; color: var(--branco);
   }
-  .sobre-info-item svg{ color: var(--azul); flex-shrink: 0; }
+  .sobre-info-item svg{ color: var(--ambar); flex-shrink: 0; }
+  .sobre-marcas-linha{ font-size: 0.98rem; color: var(--texto-suave); margin-bottom: 22px; }
+  .sobre-marcas{ font-weight: 800; color: var(--branco); }
+  .sobre-assinatura{ text-align:right; font-family: var(--fonte-manuscrita); font-size: 1.5rem; line-height: 1.15; margin: 18px 0 0 0; }
+  .assinatura-azul{ color: #B9ACEF; }
+  .assinatura-laranja{ color: var(--ambar); }
 
-  .sobre-marcas-linha{ font-size: 0.96rem; margin-bottom: 20px; }
-  .sobre-marcas{ font-weight: 700; color: var(--tinta); letter-spacing: 0.01em; }
-  .sobre-cta{ margin-bottom: 8px; }
+  /* Galeria 3D da protagonista: cartões verticais em perspectiva, com
+     reflexo no "chão", que passam sozinhos (pausa ao passar o mouse).
+     EDITE AQUI: as fotos ficam no HTML, dentro de #sobre-palco. */
+  .sobre-galeria{
+    position: relative; height: 500px;
+    display: grid; place-items: center;
+  }
+  .sobre-galeria::before{
+    content:''; position:absolute; inset: 8% 0 18% 0; border-radius: 50%;
+    background: radial-gradient(ellipse at 40% 50%, rgba(102,86,160,0.55), rgba(255,102,42,0.18) 45%, transparent 70%);
+    filter: blur(30px); pointer-events: none;
+  }
+  .sobre-palco{
+    position: relative; width: 100%; height: 100%;
+    perspective: 1100px; perspective-origin: 40% 45%;
+    transform: scale(var(--escala-galeria, 1)); transform-origin: center 40%;
+  }
+  .sobre-card{
+    position: absolute; top: 34px; left: calc(50% - 132px - 115px);
+    width: 230px; aspect-ratio: 3/4; margin: 0;
+    border-radius: 16px; overflow: hidden; cursor: pointer;
+    border: 2px solid rgba(255,255,255,0.75);
+    background: var(--painel);
+    box-shadow: 0 18px 40px rgba(0,0,0,0.55);
+    -webkit-box-reflect: below 10px linear-gradient(transparent 62%, rgba(255,255,255,0.22));
+    transition: transform 0.9s cubic-bezier(.2,.75,.25,1), opacity 0.6s ease, filter 0.6s ease, box-shadow 0.6s ease;
+    will-change: transform;
+  }
+  .sobre-card img{ width: 100%; height: 100%; object-fit: cover; }
+  .sobre-card[data-pos="-1"]{ transform: translateX(-145px) translateZ(-100px) rotateY(34deg); z-index: 2; filter: brightness(0.7); }
+  .sobre-card[data-pos="0"]{ transform: translateX(10px) translateZ(70px) rotateY(-6deg); z-index: 5; box-shadow: 0 24px 60px rgba(0,0,0,0.6), 0 0 40px rgba(255,102,42,0.28); }
+  .sobre-card[data-pos="1"]{ transform: translateX(190px) translateZ(-45px) rotateY(-24deg); z-index: 4; filter: brightness(0.85); }
+  .sobre-card[data-pos="2"]{ transform: translateX(310px) translateZ(-170px) rotateY(-24deg); z-index: 3; filter: brightness(0.72); }
+  .sobre-card[data-pos="3"]{ transform: translateX(410px) translateZ(-290px) rotateY(-24deg); z-index: 1; filter: brightness(0.6); }
+  .sobre-card.salto{ transition: none; opacity: 0; }
+  .sobre-card:focus-visible{ outline: 3px solid var(--ambar); outline-offset: 3px; }
+  /* Coluna das fotos: galeria 3D + selos e marcas centralizados embaixo */
+  .sobre-coluna-fotos{ display:flex; flex-direction:column; align-items:center; text-align:center; }
+  .sobre-coluna-fotos .sobre-galeria{ width: 100%; height: 450px; }
+  .sobre-coluna-fotos .sobre-info-linha{ justify-content:center; margin: 0 0 14px 0; }
+  .sobre-coluna-fotos .sobre-marcas-linha{ max-width: 460px; margin: 0; }
 
-  /* Assinatura reaproveitada do Hero (mesma frase, mesmas cores), agora
-     alinhada à direita, como assinatura no canto da seção. */
-  .sobre-assinatura{
-    text-align:right;
-    font-size: 0.95rem;
-    margin-top: 4px;
-  }
-
-  /* ---- Colagem estilo Polaroid (3 fotos, sobrepostas, com fita) ---- */
-  .sobre-colagem{
-    position: relative;
-    width: 100%;
-    max-width: 360px;
-    aspect-ratio: 1 / 1.2;
-    margin: 0 auto;
-  }
-  /* Doodles discretos ao redor da colagem, mesmo estilo cinza/translúcido do Hero. */
-  .sobre-doodle{ position:absolute; pointer-events:none; z-index: 4; }
-  .sobre-doodle-estrela1{ top: -3%; left: 46%; width: 20px; }
-  .sobre-doodle-estrela2{ top: 70%; left: 86%; width: 16px; }
-  .sobre-doodle-coracao{ top: 80%; left: 4%; width: 26px; }
-  .polaroid{
-    position:absolute;
-    background: var(--branco);
-    padding: 10px 10px 34px 10px;
-    border-radius: 6px;
-    box-shadow: var(--sombra-forte);
-  }
-  .polaroid-foto{
-    width:100%;
-    height:100%;
-    border-radius: 2px;
-    overflow:hidden;
-    position:relative;
-  }
-  .polaroid-foto img{
-    position:absolute;
-    inset:0;
-    width:100%;
-    height:100%;
-    object-fit: cover;
-  }
-  .polaroid-pet{
-    width: 50%;
-    aspect-ratio: 4/5;
-    top: 0; left: -6%;
-    transform: rotate(-11deg);
-    z-index: 1;
-  }
-  .polaroid-lifestyle{
-    width: 50%;
-    aspect-ratio: 4/5;
-    top: 0; right: -6%;
-    transform: rotate(10deg);
-    z-index: 1;
-  }
-  .polaroid-trabalho{
-    width: 50%;
-    aspect-ratio: 4/5;
-    top: 40%;
-    left: 50%;
-    transform: translateX(-50%) rotate(-3deg);
-    z-index: 2;
-  }
-  .fita{
-    position:absolute;
-    top: -12px; left: 50%;
-    transform: translateX(-50%) rotate(-6deg);
-    width: 54px; height: 22px;
-    background: rgba(223, 121, 0, 0.16);
-    border: 1px solid rgba(223, 121, 0, 0.22);
-    box-shadow: 0 2px 6px rgba(20,17,13,0.12);
-    z-index: 3;
-  }
-  .fita-pet{ transform: translateX(-50%) rotate(-14deg); }
-  .fita-lifestyle{ transform: translateX(-50%) rotate(10deg); }
-  .fita-trabalho{ transform: translateX(-50%) rotate(-4deg); }
-
+  @media (max-width: 1100px){ .sobre-galeria{ --escala-galeria: 0.85; } }
   @media (max-width: 900px){
     .sobre-grid{ grid-template-columns: 1fr; }
-    /* No mobile o texto vem primeiro (nome, título, texto, infos, marcas,
-       CTA) e a colagem de fotos fecha a seção, por último. */
     .sobre-texto{ order: 1; }
-    .sobre-colagem{ order: 2; max-width: 300px; margin: 32px auto 0 auto; }
+    .sobre-coluna-fotos{ order: 2; margin-top: 12px; }
+    .sobre-coluna-fotos .sobre-galeria{ height: 430px; --escala-galeria: 0.85; }
   }
-  /* Em telas bem estreitas, encolhe um pouco o desalinhamento das fotos
-     (elas ficavam quase saindo da borda da tela). */
-  @media (max-width: 480px){
-    .sobre-colagem{ max-width: 260px; }
-    .polaroid-pet{ left: -2%; }
-    .polaroid-lifestyle{ right: -2%; }
-  }
-  @media (max-width: 420px){
-    .sobre-texto h2.sobre-saudacao{ font-size: 1.7rem; }
-  }
+  @media (max-width: 560px){ .sobre-coluna-fotos .sobre-galeria{ height: 300px; --escala-galeria: 0.56; } }
+  @media (max-width: 380px){ .sobre-coluna-fotos .sobre-galeria{ height: 270px; --escala-galeria: 0.5; } }
 
   /* ============================================================
-     PORTFÓLIO
+     PORTFÓLIO: fileiras de vídeos por nicho, como num app de streaming
      ============================================================ */
-  .portfolio-cabecalho{
-    display:flex;
-    justify-content:space-between;
-    align-items:flex-end;
-    flex-wrap:wrap;
-    gap: 24px;
-    margin-bottom: 40px;
-  }
-  .portfolio-intro{ max-width: 560px; }
-  .destaque-laranja-em{ color: var(--laranja); }
+  .portfolio-cabecalho{ display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap: 24px; margin-bottom: 28px; }
+  .portfolio-intro{ max-width: none; }
+  .portfolio-intro .texto-suave{ max-width: none; }
+  .destaque-laranja-em{ color: var(--ambar); }
 
-  /* ============================================================
-     NICHOS DE VÍDEO, ESTILO STREAMING (dentro da seção Portfólio, antes
-     das fotos). Todos os nichos ficam sempre visíveis, um abaixo do outro;
-     os "atalhos" abaixo só rolam a página até o nicho (âncora), não filtram.
-     ============================================================ */
-  .atalhos-nichos{
-    display:flex;
-    flex-wrap:wrap;
-    gap: 10px;
-    margin-bottom: 40px;
-  }
+  .atalhos-nichos{ display:flex; flex-wrap:wrap; gap: 10px; margin-bottom: 44px; }
   .atalho-nicho{
-    padding: 9px 20px;
-    border-radius: 100px;
-    border: 1.5px solid var(--laranja);
-    background: transparent;
-    font-family: var(--fonte-corpo);
-    font-weight: 600;
-    font-size: 0.88rem;
-    color: var(--laranja);
-    transition: background-color 0.25s ease, color 0.25s ease;
+    padding: 9px 18px; border-radius: 100px;
+    border: 1.5px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.04);
+    font-weight: 800; font-size: 0.86rem; color: var(--texto);
+    transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
   }
-  .atalho-nicho:hover,
-  .atalho-nicho:focus-visible{ background: var(--laranja); color: var(--branco); }
-  .atalho-nicho:focus-visible{ outline: 3px solid var(--azul); outline-offset: 2px; }
+  .atalho-nicho:hover, .atalho-nicho:focus-visible{ background: var(--laranja); border-color: var(--laranja); color: var(--branco); }
+  .atalho-nicho:focus-visible{ outline: 3px solid var(--ambar); outline-offset: 2px; }
 
-  .fotos-cabecalho{
-    display:flex;
-    justify-content:space-between;
-    align-items:flex-start;
-    flex-wrap:wrap;
-    gap: 24px;
-    margin-top: 80px;
-    margin-bottom: 40px;
-  }
-  .fotos-intro{ max-width: 560px; }
-
-  /* Nota manuscrita discreta ao lado do título, mesma fonte cursiva do
-     Hero (--fonte-manuscrita), sem competir com o título ou as fotos. */
-  .fotos-nota-manuscrita{
-    font-family: var(--fonte-manuscrita);
-    font-size: 1.05rem;
-    line-height: 1.25;
-    text-align: right;
-    color: var(--azul);
-    margin: 4px 0 0 0;
-  }
-  .fotos-nota-manuscrita .laranja{ color: var(--laranja); }
-
-  /* Um bloco por nicho, empilhados, sem filtro/botão — cada um com seu
-     próprio título+contagem e seu próprio carrossel independente. */
-  .nicho-videos-bloco{ margin-bottom: 56px; }
+  .nicho-videos-bloco{ margin-bottom: 48px; scroll-margin-top: calc(var(--altura-campanha) + 96px); }
   .nicho-videos-bloco:last-child{ margin-bottom: 0; }
-  .video-nicho-titulo{
-    display:flex;
-    align-items:baseline;
-    gap: 10px;
-    font-size: 1.3rem;
-    margin-bottom: 20px;
-  }
+  .video-nicho-titulo{ display:flex; align-items:baseline; gap: 12px; font-size: 1.4rem; margin-bottom: 16px; }
   .video-nicho-contagem{
-    font-family: var(--fonte-corpo);
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: rgba(20,17,13,0.45);
+    font-family: var(--fonte-corpo); font-size: 0.74rem; font-weight: 800; letter-spacing: 0.08em;
+    padding: 3px 9px; border-radius: 5px; background: var(--painel-2); color: var(--ambar);
   }
+  .video-nicho-contagem::after{ content:' vídeos'; }
 
   .carrossel-videos-wrap{ position:relative; }
   .carrossel-videos{
-    display:flex;
-    gap: 20px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-behavior: smooth;
-    padding-bottom: 6px;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
+    display:flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+    padding: 6px 2px 10px; -webkit-overflow-scrolling: touch; scrollbar-width: none;
   }
   .carrossel-videos::-webkit-scrollbar{ display:none; }
-
-  /* Cada card mostra ~4 vídeos inteiros e metade do 5º, indicando que tem
-     mais conteúdo para o lado. */
   .video-item{
-    flex: 0 0 calc((100% - 3 * 20px) / 4.5);
-    aspect-ratio: 9/16;
-    border-radius: var(--raio);
+    flex: 0 0 calc((100% - 4 * 16px) / 5.3);
+    aspect-ratio: 9/16; border-radius: 12px; position:relative; overflow:hidden;
+    background: var(--painel); scroll-snap-align: start;
     box-shadow: var(--sombra);
-    position:relative;
-    overflow:hidden;
-    background: var(--tinta);
-    scroll-snap-align: start;
-    transition: box-shadow 0.3s ease;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, outline-color 0.3s ease;
+    outline: 2px solid transparent; outline-offset: -2px;
   }
-  .video-item:hover{ box-shadow: var(--sombra-forte); z-index: 4; }
-
-  /* Card "fachada": mostra a capa do vídeo com um botão de play simples,
-     sem nenhuma marca do YouTube. Só carrega o player de verdade ao clicar. */
-  .video-card{
-    all: unset;
-    box-sizing: border-box;
-    position:absolute;
-    inset:0;
-    cursor:pointer;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    transition: transform 0.3s ease;
-  }
-  .video-item:hover .video-card{ transform: scale(1.06); }
-  .video-card-thumb{
-    position:absolute;
-    inset:0;
-    width:100%;
-    height:100%;
-    object-fit: cover;
-  }
-  .video-card::after{
-    content:'';
-    position:absolute;
-    inset:0;
-    background: linear-gradient(to top, rgba(20,17,13,0.45) 0%, rgba(20,17,13,0.05) 55%);
-    pointer-events:none;
-  }
+  .video-item:hover{ box-shadow: var(--sombra-forte); outline-color: var(--laranja); z-index: 4; }
+  .video-card{ all: unset; box-sizing: border-box; position:absolute; inset:0; cursor:pointer; display:flex; align-items:center; justify-content:center; transition: transform 0.3s ease; }
+  .video-item:hover .video-card{ transform: scale(1.05); }
+  .video-card-thumb{ position:absolute; inset:0; width:100%; height:100%; object-fit: cover; }
+  .video-card::after{ content:''; position:absolute; inset:0; background: linear-gradient(to top, rgba(23,17,42,0.75) 0%, rgba(23,17,42,0) 50%); pointer-events:none; }
   .video-card-play{
-    position:relative;
-    z-index:2;
-    width: 52px; height: 52px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.92);
-    color: var(--laranja);
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    transition: background 0.25s ease;
+    position:relative; z-index:2; width: 54px; height: 54px; border-radius: 50%;
+    background: rgba(255,255,255,0.95); color: var(--laranja);
+    display:flex; align-items:center; justify-content:center; transition: background 0.25s ease, transform 0.25s ease;
   }
-  .video-item:hover .video-card-play{ background: var(--branco); }
-
-  /* Prévia muda ao passar o mouse: um iframe temporário toca por cima da
-     capa, sem som e sem controles. Some quando o mouse sai do card. */
-  .video-card-preview{
-    position:absolute;
-    inset:0;
-    width:100%;
-    height:100%;
-    border:0;
-    z-index:1;
-    pointer-events:none;
-  }
-  .video-card:focus-visible{ outline: 3px solid var(--azul); outline-offset: 3px; }
+  .video-item:hover .video-card-play{ background: var(--laranja); color: var(--branco); transform: scale(1.06); }
+  .video-card-preview{ position:absolute; inset:0; width:100%; height:100%; border:0; z-index:1; pointer-events:none; }
+  .video-card:focus-visible{ outline: 3px solid var(--ambar); outline-offset: -3px; }
   .video-card-rotulo-hover{
-    position:absolute;
-    left:0; right:0; bottom:16px;
-    z-index:2;
-    text-align:center;
-    color: var(--branco);
-    font-weight: 700;
-    font-size: 0.85rem;
-    opacity:0;
-    transform: translateY(6px);
-    transition: opacity 0.25s ease, transform 0.25s ease;
-    text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    position:absolute; left:0; right:0; bottom:16px; z-index:2; text-align:center;
+    color: var(--branco); font-weight: 800; font-size: 0.82rem; letter-spacing: 0.04em; text-transform: uppercase;
+    opacity:0; transform: translateY(6px); transition: opacity 0.25s ease, transform 0.25s ease;
   }
   .video-item:hover .video-card-rotulo-hover{ opacity:1; transform:translateY(0); }
 
   .carrossel-seta{
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    position:absolute;
-    top:50%;
-    transform: translateY(-50%);
-    width: 44px; height: 44px;
-    border-radius: 50%;
-    background: var(--branco);
-    border: 1px solid var(--borda);
-    box-shadow: var(--sombra);
-    color: var(--tinta);
-    cursor:pointer;
-    z-index: 5;
-    transition: background 0.25s ease, color 0.25s ease, opacity 0.2s ease;
+    display:flex; align-items:center; justify-content:center;
+    position:absolute; top:50%; transform: translateY(-50%);
+    width: 46px; height: 46px; border-radius: 50%;
+    background: rgba(23,17,42,0.85); border: 1px solid rgba(255,255,255,0.25);
+    color: var(--branco); cursor:pointer; z-index: 5; backdrop-filter: blur(6px);
+    transition: background 0.25s ease, opacity 0.2s ease;
   }
-  .carrossel-seta:hover{ background: var(--tinta); color: var(--creme); }
-  .carrossel-seta:focus-visible{ outline: 3px solid var(--azul); outline-offset: 2px; }
-  .carrossel-seta-esq{ left: -10px; }
-  .carrossel-seta-dir{ right: -10px; }
+  .carrossel-seta:hover{ background: var(--laranja); border-color: var(--laranja); }
+  .carrossel-seta:focus-visible{ outline: 3px solid var(--ambar); outline-offset: 2px; }
+  .carrossel-seta-esq{ left: -14px; }
+  .carrossel-seta-dir{ right: -14px; }
   .carrossel-seta[hidden]{ display:none; }
+  @media (max-width: 900px){ .video-item{ flex-basis: calc((100% - 2 * 16px) / 2.6); } }
+  @media (max-width: 560px){ .video-item{ flex-basis: 44vw; } .carrossel-seta{ display:none; } }
 
-  @media (max-width: 900px){
-    .video-item{ flex-basis: calc((100% - 20px) / 1.6); }
-  }
-  @media (max-width: 560px){
-    .video-item{ flex-basis: 66vw; }
-    .carrossel-seta{ display:none; }
-  }
-
-  /* Galeria de fotos: uma única fileira horizontal, minimalista — sem
-     moldura, sem legenda, sem etiqueta de nicho. As fotos são o centro das
-     atenções. Mesmo padrão de carrossel/setas usado em Vídeos e Serviços. */
+  /* Fotos */
+  .fotos-cabecalho{ display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap: 24px; margin-top: 88px; margin-bottom: 28px; scroll-margin-top: calc(var(--altura-campanha) + 96px); }
+  .fotos-intro{ max-width: 600px; }
+  .fotos-nota-manuscrita{ font-family: var(--fonte-manuscrita); font-weight: 600; font-size: 1.45rem; line-height: 1.1; text-align: right; color: #B9ACEF; margin: 0; }
+  .fotos-nota-manuscrita .laranja{ color: var(--ambar); }
   .fotos-carrossel-wrap{ position:relative; }
   .fotos-carrossel{
-    display:flex;
-    gap: 20px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-behavior: smooth;
-    padding-bottom: 6px;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
+    display:flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+    padding: 6px 2px 10px; -webkit-overflow-scrolling: touch; scrollbar-width: none;
   }
   .fotos-carrossel::-webkit-scrollbar{ display:none; }
-  /* ~5-6 fotos inteiras visíveis no desktop, com uma pontinha da próxima
-     espiando do lado, indicando que dá pra continuar navegando. */
   .foto-item{
-    flex: 0 0 calc((100% - 5 * 20px) / 5.5);
-    aspect-ratio: 4/5;
-    border-radius: var(--raio);
-    overflow:hidden;
-    box-shadow: var(--sombra);
-    position:relative;
-    background: var(--tinta);
-    scroll-snap-align: start;
-    transition: box-shadow 0.3s ease;
+    flex: 0 0 calc((100% - 4 * 16px) / 4.6); aspect-ratio: 4/5; border-radius: 12px; overflow:hidden;
+    box-shadow: var(--sombra); position:relative; background: var(--painel); scroll-snap-align: start;
+    outline: 2px solid transparent; outline-offset: -2px; transition: outline-color 0.3s ease;
   }
-  .foto-item:hover{ box-shadow: var(--sombra-forte); z-index: 4; }
-  .foto-item img{
-    position:absolute;
-    inset:0;
-    width:100%;
-    height:100%;
-    object-fit: cover;
-    transition: transform 0.4s ease;
-  }
+  .foto-item:hover{ outline-color: var(--ambar); }
+  .foto-item img{ position:absolute; inset:0; width:100%; height:100%; object-fit: cover; transition: transform 0.4s ease; }
   .foto-item:hover img{ transform: scale(1.05); }
-  /* Ajustes finos de enquadramento por foto (quando o corte padrão, centralizado,
-     acaba cortando algo importante). EDITE AQUI: para uma foto nova que cortar
-     errado, adicione uma regra como esta usando um trecho do nome do arquivo. */
   .foto-item img[src*="casaelimpeza-2"]{ object-position: center 12%; }
-
-  @media (max-width: 900px){
-    .foto-item{ flex-basis: calc((100% - 2 * 20px) / 2.3); }
-  }
-  /* No celular, ~1-2 fotos por vez. As setas continuam ativas (diferente do
-     carrossel de Serviços) porque a galeria é o conteúdo principal aqui. */
-  @media (max-width: 560px){
-    .foto-item{ flex-basis: 78vw; }
-  }
+  @media (max-width: 900px){ .foto-item{ flex-basis: calc((100% - 2 * 16px) / 2.3); } }
+  @media (max-width: 560px){ .foto-item{ flex-basis: 72vw; } }
 
   /* ============================================================
      SERVIÇOS
      ============================================================ */
-  .servicos-cabecalho{ max-width: 620px; margin-bottom: 48px; }
-
-  /* Carrossel horizontal (mesmo padrão de setas do carrossel de vídeos,
-     classes .carrossel-seta* reaproveitadas do Portfólio). */
+  #servicos{ background: var(--fundo-2); }
+  .servicos-cabecalho{ max-width: 640px; margin-bottom: 40px; }
+  .servicos-cabecalho p{ color: var(--texto-suave); }
   .servicos-carrossel-wrap{ position:relative; }
   .servicos-carrossel{
-    display:flex;
-    gap: 22px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-behavior: smooth;
-    padding-bottom: 6px;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
+    display:flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+    padding: 6px 2px 10px; -webkit-overflow-scrolling: touch; scrollbar-width: none;
   }
   .servicos-carrossel::-webkit-scrollbar{ display:none; }
   .servico-card{
-    flex: 0 0 320px;
-    scroll-snap-align: start;
-    background: var(--branco);
-    border-radius: var(--raio);
-    padding: 32px 26px;
-    box-shadow: var(--sombra);
-    border: 1px solid var(--borda);
-    display:flex;
-    flex-direction:column;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    flex: 1 0 320px; scroll-snap-align: start;
+    background: linear-gradient(160deg, var(--painel-2) 0%, var(--painel) 100%);
+    border-radius: var(--raio); padding: 32px 28px; border: 1px solid var(--borda);
+    display:flex; flex-direction:column; transition: transform 0.3s ease, border-color 0.3s ease;
   }
-  .servico-card:hover{ transform: translateY(-6px); box-shadow: var(--sombra-forte); }
-  .servico-icone{
-    width: 48px; height: 48px;
-    border-radius: 12px;
-    background: var(--laranja);
-    color: var(--branco);
-    display:flex; align-items:center; justify-content:center;
-    margin-bottom: 20px;
-  }
-  .servico-card h3{ font-size: 1.15rem; margin-bottom: 8px; }
-  .servico-card p{ font-size: 0.92rem; color: rgba(20,17,13,0.72); margin: 0 0 22px 0; }
+  .servico-card:hover{ transform: translateY(-6px); border-color: rgba(255,162,42,0.55); }
+  .servico-icone{ width: 52px; height: 52px; border-radius: 14px; background: var(--laranja); color: var(--branco); display:flex; align-items:center; justify-content:center; margin-bottom: 20px; }
+  .servico-card:nth-child(2) .servico-icone{ background: var(--ambar); color: #5B3300; }
+  .servico-card:nth-child(3) .servico-icone{ background: var(--verde); }
+  .servico-card h3{ font-size: 1.3rem; margin-bottom: 8px; }
+  .servico-card p{ font-size: 0.95rem; color: var(--texto-suave); margin: 0 0 22px 0; }
   .servico-cta{
-    display:inline-flex;
-    align-items:center;
-    gap: 8px;
-    margin-top: auto;
-    color: var(--laranja);
-    font-weight: 700;
-    font-size: 0.82rem;
-    letter-spacing: 0.03em;
-    text-transform: uppercase;
-    text-decoration: none;
+    display:inline-flex; align-items:center; gap: 8px; margin-top: auto;
+    color: var(--ambar); font-weight: 800; font-size: 0.82rem; letter-spacing: 0.05em; text-transform: uppercase;
   }
   .servico-cta:hover{ text-decoration: underline; }
   .servico-cta svg{ flex-shrink:0; }
-
-  @media (max-width: 640px){
-    .servico-card{ flex-basis: 78%; }
-    .servicos-carrossel-wrap .carrossel-seta{ display:none; }
-  }
+  @media (max-width: 640px){ .servico-card{ flex-basis: 82%; } .servicos-carrossel-wrap .carrossel-seta{ display:none; } }
 
   /* ============================================================
-     MEU PROCESSO: "Da rotina ao roteiro", em 3 passos, com os números
-     em pílula ligados por uma linha.
+     MEU PROCESSO, como "episódios" de uma série
      ============================================================ */
-  .processo-cabecalho{ max-width: 620px; margin-bottom: 48px; }
-
-  .passos-grade{
-    position:relative;
-    display:grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 40px 32px;
+  .processo-cabecalho{ max-width: 640px; margin-bottom: 40px; }
+  .passos-grade{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .passo-item{
+    position: relative; overflow: hidden;
+    background: var(--painel); border: 1px solid var(--borda); border-radius: var(--raio);
+    padding: 28px 26px 26px;
   }
-  .passos-grade::before{
-    content:'';
-    position:absolute;
-    left:0; right:0; top:28px;
-    height:1px;
-    background: var(--borda);
-    z-index:-1;
-  }
-  .passo-numero-linha{
-    display:flex;
-    justify-content:center;
-    height:56px;
-    margin-bottom: 12px;
-  }
-  /* Formato "pílula", igual ao dos botões do site (border-radius: 100px),
-     em vez de um círculo perfeito. */
+  .passo-numero-linha{ display:flex; align-items:center; gap: 14px; margin-bottom: 16px; }
   .passo-numero{
-    width:72px; height:56px;
-    border-radius:100px;
-    background: var(--laranja);
-    color: var(--branco);
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-family: var(--fonte-titulo);
-    font-weight:700;
-    font-size: 1.5rem;
-    box-shadow: var(--sombra);
+    font-family: var(--fonte-titulo); font-weight: 800; font-size: 4.2rem; line-height: 0.8;
+    color: transparent; -webkit-text-stroke: 2px var(--laranja);
   }
-  .passo-titulo{
-    font-family: var(--fonte-titulo);
-    font-weight: 700;
-    font-size: 1.25rem;
-    text-transform: uppercase;
-    letter-spacing: 0.02em;
-    color: var(--azul);
-    text-align:center;
-    margin: 0 0 10px 0;
-  }
-  .passo-descricao{
-    font-size: 0.92rem;
-    color: rgba(20,17,13,0.75);
-    text-align:center;
-    margin: 0 0 12px 0;
-  }
-  .passo-pergunta{
-    font-family: var(--fonte-titulo);
-    font-style: italic;
-    font-size: 0.88rem;
-    color: var(--laranja);
-    text-align:center;
-    margin:0;
-  }
-
-  @media (max-width: 900px){
-    .passos-grade{ grid-template-columns: 1fr; gap: 36px; }
-    .passos-grade::before{ display:none; }
-  }
+  .passo-episodio{ font-size: 0.74rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--texto-fraco); }
+  .passo-titulo{ font-family: var(--fonte-titulo); font-weight: 700; font-size: 1.45rem; color: var(--branco); margin: 0 0 10px 0; }
+  .passo-descricao{ font-size: 0.95rem; color: var(--texto-suave); margin: 0 0 16px 0; }
+  .passo-pergunta{ font-family: var(--fonte-manuscrita); font-weight: 600; font-size: 1.35rem; line-height: 1.15; color: var(--ambar); margin:0; }
+  .passo-barra{ position:absolute; left:0; bottom:0; height: 4px; background: var(--laranja); }
+  .passo-item:nth-child(1) .passo-barra{ width: 33%; }
+  .passo-item:nth-child(2) .passo-barra{ width: 66%; }
+  .passo-item:nth-child(3) .passo-barra{ width: 100%; }
+  @media (max-width: 900px){ .passos-grade{ grid-template-columns: 1fr; } }
 
   /* ============================================================
      CONTATO
      ============================================================ */
-  .contato-grid{
-    display:grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 56px;
+  #contato{
+    background:
+      radial-gradient(ellipse 700px 500px at 0% 100%, rgba(255,102,42,0.18), transparent 60%),
+      radial-gradient(ellipse 600px 500px at 100% 0%, rgba(102,86,160,0.35), transparent 60%),
+      var(--fundo-2);
   }
-  .contato-info h2{ font-size: clamp(1.9rem, 3.5vw, 2.6rem); }
-  .contato-canais{ margin-top: 32px; display:grid; gap: 14px; }
+  .contato-grid{ display:grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+  .contato-info p{ color: var(--texto-suave); font-size: 1.04rem; }
+  .contato-canais{ margin-top: 30px; display:grid; gap: 12px; }
   .canal{
-    display:flex; align-items:center; gap: 14px;
-    padding: 16px 18px;
-    background: var(--branco);
-    border: 1px solid var(--borda);
-    border-radius: var(--raio-pequeno);
-    font-weight: 700;
-    font-size: 0.94rem;
+    display:flex; align-items:center; gap: 14px; padding: 14px 16px;
+    background: var(--painel); border: 1px solid var(--borda); border-radius: 12px;
+    font-weight: 800; font-size: 0.94rem; color: var(--branco);
     transition: transform 0.25s ease, border-color 0.25s ease;
+    overflow-wrap: anywhere;
   }
-  .canal:hover{ transform: translateX(4px); border-color: var(--tinta); }
-  .canal:focus-visible{ outline: 3px solid var(--azul); outline-offset: 2px; }
-  .canal-icone{
-    width: 38px; height: 38px;
-    border-radius: 10px;
-    display:flex; align-items:center; justify-content:center;
-    flex-shrink:0;
-    background: var(--creme-escuro);
-  }
-
-  .formulario{
-    background: var(--branco);
-    border-radius: var(--raio);
-    border: 1px solid var(--borda);
-    box-shadow: var(--sombra);
-    padding: 36px;
-  }
-  .campo{ margin-bottom: 20px; }
-  .campo label{ display:block; font-weight: 700; font-size: 0.85rem; margin-bottom: 8px; }
-  .campo-opcional{ font-weight: 400; color: rgba(20,17,13,0.5); }
+  .canal:hover{ transform: translateX(4px); border-color: var(--laranja); }
+  .canal:focus-visible{ outline: 3px solid var(--ambar); outline-offset: 2px; }
+  .canal-icone{ width: 38px; height: 38px; border-radius: 10px; display:flex; align-items:center; justify-content:center; flex-shrink:0; background: var(--laranja); color: var(--branco); }
+  .formulario{ background: var(--painel); border-radius: var(--raio); border: 1px solid var(--borda); box-shadow: var(--sombra-forte); padding: 36px; }
+  .campo{ margin-bottom: 18px; }
+  .campo label{ display:block; font-weight: 800; font-size: 0.85rem; margin-bottom: 8px; color: var(--branco); }
+  .campo-opcional{ font-weight: 600; color: var(--texto-fraco); }
   .campo input, .campo textarea, .campo select{
-    width: 100%;
-    padding: 13px 16px;
-    border-radius: var(--raio-pequeno);
-    border: 1.5px solid var(--borda);
-    background: var(--creme);
-    font-family: var(--fonte-corpo);
-    font-size: 0.95rem;
-    color: var(--tinta);
-    resize: vertical;
+    width: 100%; padding: 13px 16px; border-radius: var(--raio-pequeno);
+    border: 1.5px solid rgba(255,255,255,0.14); background: var(--fundo);
+    font-family: var(--fonte-corpo); font-size: 0.95rem; color: var(--branco); resize: vertical;
   }
-  .campo input:focus, .campo textarea:focus, .campo select:focus{
-    outline: none;
-    border-color: var(--azul);
-    box-shadow: 0 0 0 3px rgba(0,73,164,0.15);
-  }
+  .campo input::placeholder, .campo textarea::placeholder{ color: var(--texto-fraco); }
+  .campo input:focus, .campo textarea:focus, .campo select:focus{ outline: none; border-color: var(--ambar); box-shadow: 0 0 0 3px rgba(255,162,42,0.2); }
   .campo select{
-    appearance: none;
-    -webkit-appearance: none;
-    padding-right: 42px;
-    cursor: pointer;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2314110d' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 16px center;
+    appearance: none; -webkit-appearance: none; padding-right: 42px; cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23FFA22A' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 16px center;
   }
+  .campo select option{ background: var(--fundo); color: var(--branco); }
   .formulario .botao{ width: 100%; }
-  .mensagem-confirmacao{
-    display:none;
-    margin-top: 16px;
-    padding: 14px 16px;
-    border-radius: var(--raio-pequeno);
-    background: #e7f3e9;
-    color: #205c2e;
-    font-weight: 600;
-    font-size: 0.9rem;
-  }
+  .mensagem-confirmacao{ display:none; margin-top: 16px; padding: 14px 16px; border-radius: var(--raio-pequeno); background: rgba(130,172,38,0.16); border: 1px solid var(--verde); color: #CFE89A; font-weight: 700; font-size: 0.9rem; }
   .mensagem-confirmacao.visivel{ display:block; }
-
-  @media (max-width: 900px){ .contato-grid{ grid-template-columns: 1fr; } .formulario{ padding: 26px; } }
+  @media (max-width: 900px){ .contato-grid{ grid-template-columns: 1fr; } .formulario{ padding: 24px; } }
 
   /* ============================================================
      RODAPÉ
      ============================================================ */
-  .rodape{
-    background: var(--tinta);
-    color: rgba(243,238,233,0.85);
-    padding: 56px 0 28px 0;
-  }
-  .rodape-topo{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    flex-wrap:wrap;
-    gap: 24px;
-    padding-bottom: 32px;
-    border-bottom: 1px solid rgba(243,238,233,0.15);
-  }
-  .rodape-logo{ font-family: var(--fonte-titulo); font-size: 1.5rem; color: var(--creme); }
-  .rodape-logo em{ font-style: italic; color: var(--laranja); }
-  .rodape-social{ display:flex; gap: 14px; }
-  .rodape-social a{
-    width: 42px; height: 42px;
-    border-radius: 50%;
-    border: 1px solid rgba(243,238,233,0.3);
-    display:flex; align-items:center; justify-content:center;
-    transition: background 0.25s ease, transform 0.25s ease;
-  }
-  .rodape-social a:hover{ background: var(--azul); transform: translateY(-3px); border-color: var(--azul); }
-  .rodape-social a:focus-visible{ outline: 3px solid var(--laranja); outline-offset: 3px; }
-  .rodape-baixo{
-    display:flex;
-    justify-content:space-between;
-    flex-wrap:wrap;
-    gap: 10px;
-    padding-top: 24px;
-    font-size: 0.82rem;
-    color: rgba(243,238,233,0.55);
-  }
-
+  .rodape{ background: #100B1F; color: var(--texto-suave); padding: 52px 0 28px 0; border-top: 1px solid var(--borda); }
+  .rodape-topo{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap: 24px; padding-bottom: 28px; border-bottom: 1px solid var(--borda); }
+  .rodape-logo{ font-family: var(--fonte-titulo); font-weight: 800; font-size: 1.5rem; text-transform: uppercase; color: var(--branco); }
+  .rodape-logo em{ font-style: normal; color: var(--ambar); }
+  .rodape-social{ display:flex; gap: 12px; }
+  .rodape-social a{ width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.22); color: var(--branco); display:flex; align-items:center; justify-content:center; transition: background 0.25s ease, transform 0.25s ease, border-color 0.25s ease; }
+  .rodape-social a:hover{ background: var(--laranja); border-color: var(--laranja); transform: translateY(-3px); }
+  .rodape-social a:focus-visible{ outline: 3px solid var(--ambar); outline-offset: 3px; }
+  .rodape-baixo{ display:flex; justify-content:space-between; flex-wrap:wrap; gap: 10px; padding-top: 22px; font-size: 0.82rem; color: var(--texto-fraco); }
   @media (max-width: 640px){ .rodape-topo, .rodape-baixo{ flex-direction:column; text-align:center; } }
 
-  .pular-link{
-    position:absolute; left:-999px; top:auto;
-    background: var(--azul); color: var(--branco);
-    padding: 12px 18px; border-radius: 8px; z-index: 2000;
-  }
+  .pular-link{ position:absolute; left:-999px; top:auto; background: var(--laranja); color: var(--branco); padding: 12px 18px; border-radius: 8px; z-index: 2000; }
   .pular-link:focus{ left: 16px; top: 16px; }
 
+  /* Apresentação curta de cada nicho, abaixo do título da fileira */
+  .video-nicho-cabeca{ margin-bottom: 16px; }
+  .video-nicho-cabeca .video-nicho-titulo{ margin-bottom: 4px; }
+  .video-nicho-descricao{ margin: 0; font-size: 0.98rem; color: var(--texto-suave); }
+  .video-nicho-descricao::before{ content:'— '; color: var(--laranja); font-weight: 800; }
+
+  /* Selo opcional no rodapé do card (ex.: "Novo"), como "Nova temporada" */
+  .video-card-selo{
+    position:absolute; left: 50%; bottom: 0; transform: translateX(-50%); z-index: 3;
+    padding: 4px 10px; border-radius: 4px 4px 0 0; white-space: nowrap;
+    background: var(--laranja); color: var(--branco);
+    font-size: 0.72rem; font-weight: 900; letter-spacing: 0.04em;
+  }
+
   /* ============================================================
-     LIGHTBOX DE VÍDEO: ao clicar num card, o vídeo abre ampliado,
-     centralizado, com som. Fecha no X, no fundo escuro ou na tecla Esc.
+     CARD AMPLIADO AO PASSAR O MOUSE (estilo Netflix): cresce por cima
+     da fileira, toca um trecho do vídeo sem som e mostra botões e tags.
+     Só em computador (mouse); no celular o toque abre o vídeo direto.
      ============================================================ */
-  .video-lightbox{
-    position: fixed;
-    inset: 0;
-    z-index: 3000;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    padding: 56px 20px;
+  .video-popup{
+    position: absolute; z-index: 900;
+    border-radius: 12px; overflow: hidden;
+    background: var(--painel);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.65), 0 0 0 1px rgba(255,255,255,0.08);
+    opacity: 0; transform: scale(0.72); transform-origin: center 35%;
+    transition: opacity 0.22s ease, transform 0.28s cubic-bezier(.2,.8,.3,1);
   }
+  .video-popup.aberto{ opacity: 1; transform: scale(1); }
+  .video-popup[hidden]{ display:none; }
+  .vp-midia{ position: relative; aspect-ratio: 4/5; overflow: hidden; background: #000; cursor: pointer; }
+  /* A miniatura do YouTube de um vídeo vertical vem deitada (16:9) com faixas
+     pretas dos lados; ampliar para 316% deixa só o miolo vertical visível. */
+  .vp-thumb{ position:absolute; left:50%; top:50%; width:316%; max-width:none; height:auto; transform: translate(-50%,-50%); }
+  .vp-player{ position:absolute; inset:0; }
+  .vp-player iframe{ position:absolute; left:0; top:50%; width:100%; border:0; transform: translateY(-50%); pointer-events:none; opacity:0; transition: opacity 0.5s ease; }
+  .vp-player iframe.pronto{ opacity: 1; }
+  .vp-midia::after{ content:''; position:absolute; inset:0; background: linear-gradient(to top, rgba(38,29,69,0.95) 0%, rgba(38,29,69,0) 38%); pointer-events:none; }
+  .vp-titulo{
+    position:absolute; left: 16px; right: 64px; bottom: 12px; z-index: 2;
+    font-family: var(--fonte-titulo); font-weight: 800; font-size: 1.35rem; line-height: 1; text-transform: uppercase;
+    color: var(--branco); text-shadow: 0 2px 12px rgba(0,0,0,0.5);
+  }
+  .vp-titulo small{ display:block; margin-top: 4px; font-family: var(--fonte-corpo); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.1em; color: var(--ambar); }
+  .vp-som{
+    position:absolute; right: 14px; bottom: 12px; z-index: 3;
+    width: 38px; height: 38px; border-radius: 50%; cursor: pointer;
+    background: rgba(23,17,42,0.35); border: 1.5px solid rgba(255,255,255,0.55); color: var(--branco);
+    display:grid; place-items:center;
+  }
+  .vp-som:hover{ border-color: var(--branco); background: rgba(23,17,42,0.6); }
+  .vp-info{ padding: 14px 16px 16px; }
+  .vp-botoes{ display:flex; align-items:center; gap: 8px; margin-bottom: 12px; }
+  .vp-botao{
+    position: relative; width: 40px; height: 40px; border-radius: 50%; cursor: pointer;
+    display:grid; place-items:center; padding: 0;
+    background: rgba(255,255,255,0.06); border: 2px solid rgba(255,255,255,0.45); color: var(--branco);
+    transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+  }
+  .vp-botao:hover{ border-color: var(--branco); background: rgba(255,255,255,0.12); }
+  .vp-botao:focus-visible{ outline: 3px solid var(--ambar); outline-offset: 2px; }
+  .vp-play{ background: var(--branco); border-color: var(--branco); color: var(--fundo); }
+  .vp-play:hover{ background: #ECE8F7; }
+  .vp-curtir.ativo{ background: var(--laranja); border-color: var(--laranja); }
+  .vp-botao[data-dica]::after{
+    content: attr(data-dica); position:absolute; bottom: calc(100% + 10px); left: 50%; transform: translateX(-50%);
+    padding: 6px 10px; border-radius: 6px; white-space: nowrap;
+    background: var(--branco); color: var(--fundo); font-size: 0.78rem; font-weight: 800;
+    opacity: 0; pointer-events: none; transition: opacity 0.15s ease;
+  }
+  .vp-botao[data-dica]:hover::after{ opacity: 1; }
+  .vp-meta{ display:flex; align-items:center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; font-size: 0.86rem; font-weight: 700; color: var(--texto-suave); }
+  .vp-classif{ display:grid; place-items:center; min-width: 24px; height: 24px; padding: 0 4px; border-radius: 4px; background: var(--ambar); color: #3A2100; font-weight: 900; font-size: 0.82rem; }
+  .vp-hd{ padding: 0 5px; border: 1px solid rgba(255,255,255,0.45); border-radius: 3px; font-size: 0.66rem; font-weight: 800; line-height: 1.5; color: var(--texto); }
+  .vp-tags{ display:flex; flex-wrap: wrap; align-items:center; gap: 4px 8px; font-size: 0.9rem; font-weight: 700; color: var(--branco); }
+  .vp-tags span + span::before{ content:'•'; margin-right: 8px; color: var(--texto-fraco); }
+
+  /* ============================================================
+     LIGHTBOX DE VÍDEO
+     ============================================================ */
+  .video-lightbox{ position: fixed; inset: 0; z-index: 3000; display:flex; align-items:center; justify-content:center; padding: 56px 20px; }
   .video-lightbox[hidden]{ display:none; }
-  .video-lightbox-backdrop{
-    position:absolute;
-    inset:0;
-    background: rgba(20,17,13,0.88);
-  }
-  .video-lightbox-conteudo{
-    position:relative;
-    z-index:1;
-    width: 100%;
-    max-width: 400px;
-    aspect-ratio: 9/16;
-    max-height: 100%;
-    border-radius: var(--raio);
-    overflow:hidden;
-    box-shadow: var(--sombra-forte);
-    background: var(--tinta);
-  }
+  .video-lightbox-backdrop{ position:absolute; inset:0; background: rgba(10,7,20,0.92); }
+  .video-lightbox-conteudo{ position:relative; z-index:1; width: 100%; max-width: 400px; aspect-ratio: 9/16; max-height: 100%; border-radius: var(--raio); overflow:hidden; box-shadow: var(--sombra-forte); background: #000; }
   .video-lightbox-player{ position:absolute; inset:0; width:100%; height:100%; }
   .video-lightbox-player iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
-  .video-lightbox-fechar{
-    position:absolute;
-    top:10px; right:10px;
-    z-index:2;
-    width:36px; height:36px;
-    border-radius:50%;
-    background: rgba(20,17,13,0.55);
-    color: var(--branco);
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    cursor:pointer;
-    transition: background 0.2s ease;
-  }
-  .video-lightbox-fechar:hover{ background: rgba(20,17,13,0.8); }
-  .video-lightbox-fechar:focus-visible{ outline: 3px solid var(--laranja); outline-offset: 2px; }
+  .video-lightbox-fechar{ position:absolute; top:10px; right:10px; z-index:2; width:36px; height:36px; border-radius:50%; background: rgba(23,17,42,0.7); color: var(--branco); border: 0; display:flex; align-items:center; justify-content:center; cursor:pointer; transition: background 0.2s ease; }
+  .video-lightbox-fechar:hover{ background: var(--laranja); }
+  .video-lightbox-fechar:focus-visible{ outline: 3px solid var(--ambar); outline-offset: 2px; }
 </style>
 </head>
 <body>
@@ -1186,7 +703,7 @@
      A barra inteira é um link para o Contato. Conteúdo montado via JS a
      partir de CONFIG.campanha (veja "EDITE AQUI" no JS mais abaixo).
      ============================================================ -->
-<a href="#contato" class="barra-campanha" id="barra-campanha" data-rastreio="campanha_semana_cliente">
+<a href="#contato" class="barra-campanha" id="barra-campanha" data-rastreio="campanha">
   <span class="barra-campanha-emoji" id="campanha-emoji" aria-hidden="true"></span>
   <span class="barra-campanha-destaque" id="campanha-destaque"></span>
   <span class="barra-campanha-separador" aria-hidden="true">·</span>
@@ -1202,7 +719,8 @@
     <a href="#topo" class="logo" id="logo-cabecalho"></a>
     <nav class="nav-desktop" id="nav-desktop" aria-label="Navegação principal"></nav>
     <div class="nav-cta">
-      <a class="botao botao-cta-hero" id="cta-cabecalho" href="#contato">Vamos conversar</a>
+      <a class="botao botao-cta-hero" id="cta-cabecalho" href="#contato" data-rastreio="cabecalho_fechar_parceria">Fechar parceria</a>
+      <span class="nav-avatar" aria-hidden="true"><img src="fotos/sobre.jpeg" alt="" onerror="this.style.display='none'"></span>
       <button class="botao-menu" id="botao-menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-mobile">
         <span></span><span></span><span></span>
       </button>
@@ -1217,48 +735,37 @@
        2. HERO
        ============================================================ -->
   <section class="hero" id="topo">
-    <div class="container hero-grid">
-      <div class="revelar">
-        <span class="rotulo-secao rotulo-hero">Criadora de Conteúdo UGC</span>
-        <p class="hero-nome">Tati <span class="hero-nome-laranja">Ribeiro</span></p>
-        <h1 id="hero-titulo"></h1>
-        <p class="hero-sub" id="hero-subtitulo"></p>
-        <p class="hero-formatos">Vídeos&nbsp;&nbsp;•&nbsp;&nbsp;Fotos&nbsp;&nbsp;•&nbsp;&nbsp;Conteúdo para marcas</p>
-        <div class="hero-acoes">
-          <a href="#contato" class="botao botao-cta-hero" data-rastreio="hero_fale_comigo">Vamos conversar</a>
-          <a href="#portfolio" class="botao botao-secundario" data-rastreio="hero_ver_portfolio">Ver portfólio</a>
-        </div>
-      </div>
-      <div class="hero-imagem-coluna">
-        <!-- Passo 2 da reconstrução: a foto secundária (rua) aparece atrás da
-             principal, um pouco menor e deslocada, "saindo de trás dela".
-             EDITE AQUI: para trocar alguma foto, troque o "src" correspondente. -->
-        <div class="hero-fotos">
-          <div class="bloco-imagem hero-foto-secundaria revelar" role="img" aria-label="Foto de Tati Ribeiro na rua, gravando conteúdo" style="background: linear-gradient(155deg, #0049a4 0%, #df7900 100%);">
-            <div class="hero-foto-chrome" aria-hidden="true"><span></span><span></span><span></span></div>
-            <img class="bloco-imagem-foto" src="fotos/hero.png" alt="Tati Ribeiro gravando conteúdo na rua" onerror="this.style.display='none'">
-          </div>
-          <div class="bloco-imagem hero-imagem revelar" role="img" aria-label="Tati Ribeiro sorrindo, fundo laranja" style="background: linear-gradient(155deg, #0049a4 0%, #df7900 100%);">
-            <div class="hero-foto-chrome" aria-hidden="true"><span></span><span></span><span></span></div>
-            <img class="bloco-imagem-foto" src="fotos/hero-1.png" alt="Tati Ribeiro sorrindo de óculos, fundo laranja" onerror="this.style.display='none'">
-          </div>
+    <!-- EDITE AQUI: para trocar a foto de fundo, troque o "src" abaixo. -->
+    <div class="hero-fundo" aria-hidden="true">
+      <img src="fotos/hero-1.png" alt="" onerror="this.style.display='none'">
+    </div>
+    <p class="hero-faixa-vertical">Disponível para novas parcerias</p>
 
-          <!-- Passo 4: adesivos gráficos + seta + reticências + frases
-               manuscritas. Cinza translúcido, sem cor própria, sem classe
-               .revelar (mesmo motivo do passo 3). -->
-          <svg class="hero-doodle hero-doodle-coracao" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 20 3 11.5C.5 9 1 5 4 3.3 6.7 1.8 9.7 2.7 12 6c2.3-3.3 5.3-4.2 8-2.7 3 1.7 3.5 5.7 1 8.2L12 20z" fill="none" stroke="rgba(20,17,13,0.32)" stroke-width="1.6"/></svg>
-          <svg class="hero-doodle hero-doodle-estrela1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.6 4.2 1.6 6.4 3.6 7.8 2 1.4 4.4 1.8 6.4 2.2-2 .4-4.4.8-6.4 2.2-2 1.4-3 3.6-3.6 7.8-.6-4.2-1.6-6.4-3.6-7.8C6.4 12.8 4 12.4 2 12c2-.4 4.4-.8 6.4-2.2C10.4 8.4 11.4 6.2 12 2z" fill="rgba(20,17,13,0.28)"/></svg>
-          <svg class="hero-doodle hero-doodle-estrela2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.6 4.2 1.6 6.4 3.6 7.8 2 1.4 4.4 1.8 6.4 2.2-2 .4-4.4.8-6.4 2.2-2 1.4-3 3.6-3.6 7.8-.6-4.2-1.6-6.4-3.6-7.8C6.4 12.8 4 12.4 2 12c2-.4 4.4-.8 6.4-2.2C10.4 8.4 11.4 6.2 12 2z" fill="rgba(20,17,13,0.24)"/></svg>
-          <img class="hero-doodle hero-doodle-seta" src="fotos/seta..png" alt="" aria-hidden="true">
-          <svg class="hero-doodle hero-doodle-reticencias" viewBox="0 0 40 12" aria-hidden="true"><circle cx="4" cy="6" r="2.6" fill="rgba(20,17,13,0.28)"/><circle cx="18" cy="6" r="2.6" fill="rgba(20,17,13,0.28)"/><circle cx="32" cy="6" r="2.6" fill="rgba(20,17,13,0.28)"/></svg>
-          <p class="hero-doodle hero-nota-manuscrita hero-nota-1">conteúdo que faz<br>sentido na vida real</p>
-          <svg class="hero-doodle hero-doodle-circulo-nota2" viewBox="0 0 120 80" aria-hidden="true"><path d="M60 4C90 4 114 20 114 40C114 62 90 76 60 76C28 76 4 62 4 40C4 18 30 4 60 4Z" fill="none" stroke="rgba(20,17,13,0.4)" stroke-width="1.4"/></svg>
-          <p class="hero-doodle hero-nota-manuscrita hero-nota-2">ideias<br>rotina<br>conexão</p>
+    <div class="container hero-conteudo">
+      <div class="hero-texto revelar">
+        <div class="hero-selos">
+          <span class="hero-selo hero-selo-top10">TOP 10</span>
+          <span class="hero-selo hero-selo-relevante">98% RELEVANTE</span>
+          <span class="hero-selo">SÉRIE UGC</span>
         </div>
-        <!-- Assinatura editorial abaixo das fotos. EDITE AQUI: as duas cores vêm das
-             classes assinatura-azul e assinatura-laranja, definidas no CSS. -->
-        <p class="hero-assinatura revelar"><span class="assinatura-azul">Entre a teoria e a prática,</span> <span class="assinatura-laranja">existe a vida real.</span></p>
+        <h1 class="hero-nome" id="hero-titulo"></h1>
+        <p class="hero-estrelando">Estrelando: <b>TATI RIBEIRO</b> · UGC Creator &amp; Criadora de Conteúdo</p>
+        <p class="hero-sub" id="hero-subtitulo"></p>
+        <p class="hero-formatos" id="hero-info-linha"></p>
+        <div class="hero-acoes">
+          <a href="#portfolio" class="botao hero-botao-assistir" data-rastreio="hero_ver_portfolio"><span class="hero-play"></span> Assistir</a>
+          <a href="#contato" class="botao hero-botao-parceria" data-rastreio="hero_fale_comigo">＋ Fechar parceria</a>
+        </div>
+        <div class="hero-extra">
+          <p class="hero-nota">conteúdo que faz sentido na vida real</p>
+          <span class="hero-classificacao"><b>L</b> Livre para todas as marcas</span>
+        </div>
       </div>
+    </div>
+
+    <!-- Faixa rotativa. EDITE AQUI: itens em CONFIG.hero.ticker, mais abaixo. -->
+    <div class="hero-ticker">
+      <div class="hero-ticker-trilho" id="hero-ticker-trilho"></div>
     </div>
   </section>
 
@@ -1267,59 +774,43 @@
        ============================================================ -->
   <section id="sobre">
     <div class="container sobre-grid">
-      <!-- Colagem estilo Polaroid, com 3 fotos reais.
-           EDITE AQUI: troque os arquivos dentro da pasta /fotos (mantendo os
-           mesmos nomes) para trocar as fotos. Enquanto o arquivo não existir,
-           o gradiente de cada polaroid continua aparecendo sozinho. -->
-      <div class="sobre-colagem revelar">
-        <div class="polaroid polaroid-pet">
-          <span class="fita fita-pet" aria-hidden="true"></span>
-          <div class="polaroid-foto" style="background: linear-gradient(160deg, #df7900 0%, #14110d 100%);">
-            <img src="fotos/sobre-pet.jpg" alt="Tati Ribeiro com o pet, no dia a dia" onerror="this.style.display='none'">
-          </div>
+      <!-- Galeria 3D com 5 fotos. EDITE AQUI: troque os arquivos na pasta /fotos
+           (ou o "src" abaixo). A ordem aqui é a ordem em que elas passam. -->
+      <div class="sobre-coluna-fotos revelar">
+        <div class="sobre-galeria">
+          <div class="sobre-palco" id="sobre-palco">
+          <figure class="sobre-card" tabindex="0"><img src="fotos/sobre-trabalho.jpg" alt="Tati Ribeiro com notebook e celular" loading="lazy"></figure>
+          <figure class="sobre-card" tabindex="0"><img src="fotos/sobre-pet.jpg" alt="Tati Ribeiro com o gato no jardim" loading="lazy"></figure>
+          <figure class="sobre-card" tabindex="0"><img src="fotos/sobre-lifestyle.jpg" alt="Tati Ribeiro trabalhando num café" loading="lazy"></figure>
+          <figure class="sobre-card" tabindex="0"><img src="fotos/sobre.jpeg" alt="Tati Ribeiro recebendo um pacote de produtos" loading="lazy"></figure>
+          <figure class="sobre-card" tabindex="0"><img src="fotos/hero.png" alt="Tati Ribeiro caminhando na rua" loading="lazy"></figure>
         </div>
-        <div class="polaroid polaroid-lifestyle">
-          <span class="fita fita-lifestyle" aria-hidden="true"></span>
-          <div class="polaroid-foto" style="background: linear-gradient(160deg, #0049a4 0%, #14110d 100%);">
-            <img src="fotos/sobre-lifestyle.jpg" alt="Tati Ribeiro em um momento lifestyle" onerror="this.style.display='none'">
-          </div>
         </div>
-        <div class="polaroid polaroid-trabalho">
-          <span class="fita fita-trabalho" aria-hidden="true"></span>
-          <div class="polaroid-foto" style="background: linear-gradient(160deg, #df7900 0%, #0049a4 100%);">
-            <img src="fotos/sobre-trabalho.jpg" alt="Tati Ribeiro trabalhando com notebook e celular" onerror="this.style.display='none'">
+          <div class="sobre-info-linha">
+            <div class="sobre-info-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-7.6-7-12a7 7 0 0 1 14 0c0 4.4-7 12-7 12z"/><circle cx="12" cy="9" r="2.4"/></svg>
+              <span>Campinas/SP</span>
+            </div>
+            <div class="sobre-info-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20 3 11.8C.7 9.5 1.2 5.8 4 4.2 6.5 2.8 9.4 3.6 12 7c2.6-3.4 5.5-4.2 8-2.8 2.8 1.6 3.3 5.3 1 7.6L12 20z"/></svg>
+              <span>34 anos</span>
+            </div>
+            <div class="sobre-info-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5z"/><path d="M6 10.5V16c0 1.2 2.7 2.5 6 2.5s6-1.3 6-2.5v-5.5"/><path d="M22 8v6.5"/></svg>
+              <span>Nutricionista</span>
+            </div>
+            <div class="sobre-info-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M21 17l-5.5-5-4 4L9 14l-6 5"/></svg>
+              <span>UGC</span>
+            </div>
           </div>
-        </div>
-        <!-- Doodles discretos, mesmo estilo cinza/translúcido do Hero. -->
-        <svg class="sobre-doodle sobre-doodle-estrela1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.6 4.2 1.6 6.4 3.6 7.8 2 1.4 4.4 1.8 6.4 2.2-2 .4-4.4.8-6.4 2.2-2 1.4-3 3.6-3.6 7.8-.6-4.2-1.6-6.4-3.6-7.8C6.4 12.8 4 12.4 2 12c2-.4 4.4-.8 6.4-2.2C10.4 8.4 11.4 6.2 12 2z" fill="rgba(20,17,13,0.24)"/></svg>
-        <svg class="sobre-doodle sobre-doodle-estrela2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.6 4.2 1.6 6.4 3.6 7.8 2 1.4 4.4 1.8 6.4 2.2-2 .4-4.4.8-6.4 2.2-2 1.4-3 3.6-3.6 7.8-.6-4.2-1.6-6.4-3.6-7.8C6.4 12.8 4 12.4 2 12c2-.4 4.4-.8 6.4-2.2C10.4 8.4 11.4 6.2 12 2z" fill="rgba(20,17,13,0.2)"/></svg>
-        <svg class="sobre-doodle sobre-doodle-coracao" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 20 3 11.5C.5 9 1 5 4 3.3 6.7 1.8 9.7 2.7 12 6c2.3-3.3 5.3-4.2 8-2.7 3 1.7 3.5 5.7 1 8.2L12 20z" fill="none" stroke="rgba(20,17,13,0.32)" stroke-width="1.5"/></svg>
+          <p class="sobre-marcas-linha">Já criei conteúdos para marcas como: <span class="sobre-marcas">Azulim • Astra Fit • CRF Pilates • Miss Plus Ateliê</span>.</p>
       </div>
       <div class="sobre-texto revelar">
         <span class="rotulo-secao" id="sobre-titulo"></span>
         <h2 class="sobre-saudacao" id="sobre-saudacao"></h2>
         <div id="sobre-corpo"></div>
-        <div class="sobre-info-linha">
-          <div class="sobre-info-item">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-7.6-7-12a7 7 0 0 1 14 0c0 4.4-7 12-7 12z"/><circle cx="12" cy="9" r="2.4"/></svg>
-            <span>Campinas/SP</span>
-          </div>
-          <div class="sobre-info-item">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20 3 11.8C.7 9.5 1.2 5.8 4 4.2 6.5 2.8 9.4 3.6 12 7c2.6-3.4 5.5-4.2 8-2.8 2.8 1.6 3.3 5.3 1 7.6L12 20z"/></svg>
-            <span>34 anos</span>
-          </div>
-          <div class="sobre-info-item">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5z"/><path d="M6 10.5V16c0 1.2 2.7 2.5 6 2.5s6-1.3 6-2.5v-5.5"/><path d="M22 8v6.5"/></svg>
-            <span>Nutricionista</span>
-          </div>
-          <div class="sobre-info-item">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M21 17l-5.5-5-4 4L9 14l-6 5"/></svg>
-            <span>UGC</span>
-          </div>
-        </div>
-        <p class="sobre-marcas-linha">Já criei conteúdos para marcas como: <span class="sobre-marcas">Azulim • Astra Fit • CRF Pilates • Miss Plus Ateliê</span>.</p>
-        <a href="#portfolio" class="botao botao-laranja sobre-cta">Conheça meu trabalho <span aria-hidden="true">→</span></a>
-        <p class="hero-assinatura sobre-assinatura"><span class="assinatura-azul">Entre a teoria e a prática,</span> <span class="assinatura-laranja">existe a vida real.</span></p>
+        <a href="#portfolio" class="botao botao-laranja sobre-cta">▶ Assistir meu trabalho</a>
       </div>
     </div>
   </section>
@@ -1331,9 +822,9 @@
     <div class="container">
       <div class="portfolio-cabecalho">
         <div class="portfolio-intro revelar">
-          <span class="rotulo-secao">Conteúdo</span>
+          <span class="rotulo-secao">Em alta agora</span>
           <h2>Qual história sua marca quer construir hoje?</h2>
-          <p style="color: rgba(20,17,13,0.7); font-size:0.98rem; max-width:520px;">Vídeos organizados por nicho. Escolha ou sugira algo único.</p>
+          <p class="texto-suave">Uma temporada por nicho. Dê o play, escolha a sua favorita ou sugira algo único.</p>
         </div>
       </div>
 
@@ -1352,9 +843,9 @@
            só não aparece mais como botão de filtro para quem visita). -->
       <div class="fotos-cabecalho revelar" id="fotos">
         <div class="fotos-intro">
-          <span class="rotulo-secao">Fotos</span>
+          <span class="rotulo-secao">Bastidores em foto</span>
           <h2>Detalhes que contam <em class="destaque-laranja-em">histórias</em></h2>
-          <p style="color: rgba(20,17,13,0.7); font-size:0.98rem; max-width:520px;">Fotos que valorizam produtos no contexto da vida real.</p>
+          <p class="texto-suave">Fotos que valorizam produtos no contexto da vida real.</p>
         </div>
         <p class="fotos-nota-manuscrita">Produtos reais.<br><span class="laranja">Rotina real.</span><br>Histórias reais.</p>
       </div>
@@ -1376,7 +867,7 @@
   <section id="servicos">
     <div class="container">
       <div class="servicos-cabecalho revelar">
-        <span class="rotulo-secao">Serviços</span>
+        <span class="rotulo-secao">Planos e serviços</span>
         <h2>Como posso ajudar a sua <em class="destaque-laranja-em">marca</em></h2>
         <p>Conteúdo feito para se conectar com quem consome. Pensado para redes sociais e campanhas, com agilidade e direção criativa profissional.</p>
       </div>
@@ -1398,7 +889,7 @@
   <section id="processo">
     <div class="container">
       <div class="processo-cabecalho revelar">
-        <span class="rotulo-secao">Meu processo</span>
+        <span class="rotulo-secao">Episódios do processo</span>
         <h2>Da rotina ao <em>roteiro</em></h2>
       </div>
       <div class="passos-grade" id="grade-processo"></div>
@@ -1411,9 +902,9 @@
   <section id="contato">
     <div class="container contato-grid">
       <div class="contato-info revelar">
-        <span class="rotulo-secao">Contato</span>
-        <h2>Bora contar essa <em class="hero-destaque-laranja">história</em>?</h2>
-        <p style="color: rgba(20,17,13,0.75); font-size:1.02rem;">Me conta sobre o seu produto e a sua campanha. Respondo rapidinho e já envio uma proposta sob medida.</p>
+        <span class="rotulo-secao">Próximo episódio</span>
+        <h2>Bora contar essa <em>história</em>?</h2>
+        <p>Me conta sobre o seu produto e a sua campanha. Respondo rapidinho e já envio uma proposta sob medida.</p>
         <div class="contato-canais" id="canais-contato"></div>
       </div>
 
@@ -1508,14 +999,40 @@
       instagramUrl: "https://instagram.com/ugc.tatiribeiro"
     },
 
-    // EDITE AQUI: texto da barra de campanha no topo (Semana do Cliente).
-    // "href" pode ser uma âncora desta página (ex: "#contato") ou uma página
-    // separada. Para trocar a campanha, só editar os textos abaixo.
+    // EDITE AQUI: barra laranja do topo. Ela troca SOZINHA conforme a data,
+    // seguindo o calendário em que as marcas procuram creators (semanas ANTES
+    // de cada data comemorativa, quando as campanhas estão sendo fechadas).
+    //   - "padrao" aparece quando nenhuma data especial está em época de prospecção.
+    //   - Em cada data: "inicio" = quantos dias ANTES da data a mensagem começa a
+    //     aparecer; "fim" = quantos dias antes ela some (a marca já fechou tudo).
+    //   - Se duas datas estiverem na época ao mesmo tempo, aparece a mais próxima.
+    //   - "quando(ano)" devolve a data no ano; as móveis (Carnaval, Páscoa, Mães,
+    //     Pais, Black Friday) são calculadas automaticamente todo ano.
+    // Para testar como a barra fica em outro dia, abra o site com ?data=2027-01-10 no fim do endereço.
     campanha: {
-      emoji: "🎁",
-      destaque: "A Semana do Cliente está chegando!",
-      texto: "Esse é o momento de contar histórias incríveis, clique aqui!",
-      href: "#contato"
+      href: "#contato",
+      padrao: { id: "agenda_aberta", emoji: "📅", destaque: "Agenda aberta para novas campanhas", texto: "Vamos criar conteúdo para a sua marca? Clique aqui!" },
+      datas: [
+        { id: "carnaval", quando: ano => somarDias(pascoa(ano), -47), inicio: 60, fim: 10,
+          emoji: "🎉", destaque: "Campanhas de Carnaval", texto: "Garanta seus conteúdos UGC antes da folia. Clique aqui!" },
+        { id: "consumidor", quando: ano => new Date(ano, 2, 15), inicio: 40, fim: 5,
+          emoji: "🛍️", destaque: "A Semana do Consumidor está chegando!", texto: "Criativos que convertem para as suas ofertas. Clique aqui!" },
+        { id: "pascoa", quando: ano => pascoa(ano), inicio: 50, fim: 7,
+          emoji: "🐰", destaque: "A Páscoa está chegando!", texto: "Vamos criar conteúdos doces para a sua marca? Clique aqui!" },
+        { id: "maes", quando: ano => enesimoDiaDaSemana(ano, 4, 0, 2), inicio: 55, fim: 7,
+          emoji: "💐", destaque: "Dia das Mães", texto: "Conteúdo de mãe de verdade para a sua campanha. Clique aqui!" },
+        { id: "namorados", quando: ano => new Date(ano, 5, 12), inicio: 40, fim: 5,
+          emoji: "💌", destaque: "Dia dos Namorados", texto: "Conteúdos que encantam para a sua campanha. Clique aqui!" },
+        { id: "pais", quando: ano => enesimoDiaDaSemana(ano, 7, 0, 2), inicio: 55, fim: 7,
+          emoji: "👔", destaque: "Dia dos Pais", texto: "Conteúdos em família para a sua campanha. Clique aqui!" },
+        { id: "cliente", quando: ano => new Date(ano, 8, 15), inicio: 40, fim: 3,
+          emoji: "🎁", destaque: "A Semana do Cliente está chegando!", texto: "Esse é o momento de contar histórias incríveis, clique aqui!" },
+        { id: "criancas", quando: ano => new Date(ano, 9, 12), inicio: 50, fim: 5,
+          emoji: "🧸", destaque: "Dia das Crianças", texto: "Rotina real em família para a sua campanha. Clique aqui!" },
+        // Black Friday e Natal são fechados juntos pelas marcas (out–nov), então viram uma mensagem só.
+        { id: "black_friday_natal", quando: ano => somarDias(enesimoDiaDaSemana(ano, 10, 4, 4), 1), inicio: 75, fim: 3,
+          emoji: "🎄", destaque: "Black Friday e Natal", texto: "Criativos UGC para as suas campanhas de fim de ano. Clique aqui!" }
+      ]
     },
 
     // EDITE AQUI: links do menu de navegação. Use "alvo" para rolar até uma
@@ -1532,33 +1049,47 @@
 
     // EDITE AQUI: textos da primeira dobra (hero)
     hero: {
-      tituloHtml: "Sua marca<br>na <span class=\"hero-destaque-laranja\">vida real.</span>",
-      subtitulo: "Conteúdo UGC que conecta produto, rotina e pessoas."
+      tituloHtml: "TATI<span class=\"hero-nome-laranja\">RIBEIRO</span>",
+      subtitulo: "Conteúdo gerado por usuária que parece conversa de amiga e vende com verdade. Família, saúde e rotina real: roteiro, gravação e edição num só lugar, feito pra performar no feed e nos Ads.",
+      infoLinha: "Campinas/SP  •  Nutricionista  •  34 anos",
+      ticker: ["UGC de conversão", "Criativos pra Ads", "Roteiros que vendem", "Fotos lifestyle", "Família & rotina", "Alimentação saudável", "Conteúdo e-commerce", "Bem-estar"]
     },
 
     // EDITE AQUI: texto da seção Sobre. As classes "destaque-azul-sobre" e
     // "destaque-laranja-sobre" pintam a palavra na cor correspondente (definidas no CSS).
     sobre: {
-      titulo: "Sobre Mim",
-      saudacaoHtml: "Oii, eu sou a <span class=\"sobre-nome-azul\">Tati</span> <span class=\"sobre-nome-laranja\">Ribeiro</span>!",
+      titulo: "Sobre mim",
+      saudacaoHtml: "A história por trás da <span class=\"sobre-nome-laranja\">criadora</span>",
+      // Texto em formato de "sinopse" de filme/série.
       corpoHtml: `
-        <p>Sempre fui aquela pessoa que observa tudo, cria <span class="destaque-laranja-sobre">histórias</span> na cabeça e enxerga possibilidades nas pequenas coisas do dia a dia. Talvez seja por isso que me apaixonei pelo UGC.</p>
-        <p>Depois da maternidade, redescobri meu estilo, minha criatividade e a forma como me comunico.</p>
-        <p>Hoje transformo rotinas, experiências e descobertas em conteúdos leves, estratégicos e <span class="destaque-azul-sobre">autênticos</span>, que aproximam marcas e pessoas.</p>
+        <p class="sobre-sinopse-rotulo"><span>Sinopse</span> Drama da vida real · Comédia do dia a dia · Temporada ${new Date().getFullYear() + (new Date().getMonth() >= 9 ? 1 : 0)}</p>
+        <p class="sobre-abertura">Se minha trajetória como criadora UGC fosse um filme, seria sobre uma mulher que decidiu transformar sua <span class="destaque-laranja-sobre">vida real</span> em seu maior roteiro.</p>
+        <p>Uma <span class="destaque-azul-sobre">nutricionista</span> que entende de alimentação, mas também conhece os desafios de construir hábitos possíveis. Uma mulher que ama sua casa, sua família, seus pequenos rituais e as descobertas que tornam a rotina mais leve.</p>
+        <p>Entre recomeços, aprendizados e muita criatividade, descobri que não precisava de uma vida perfeita para criar boas histórias; precisava apenas de um olhar atento para aquilo que já fazia parte dela.</p>
+        <p>Hoje, meu trabalho é transformar produtos em experiências, benefícios em histórias e situações cotidianas em conteúdos que despertam <span class="destaque-laranja-sobre">identificação e desejo</span>.</p>
+        <blockquote class="sobre-citacao">Porque, no fim, os melhores comerciais não parecem comerciais. Parecem histórias que alguém gostaria de viver.</blockquote>
+        <p class="sobre-fecho">E essa é a minha especialidade: contar histórias reais que aproximam marcas de pessoas.</p>
       `
     },
 
     // EDITE AQUI: categorias do filtro de portfólio (a primeira deve ser sempre "Todos")
     categorias: ["Todos", "Beleza", "Casa e Limpeza", "Pet"],
 
-    // EDITE AQUI: vídeos do Portfólio, organizados por nicho (mesma lista usada em
-    // videos.html). Cada nicho vira um botão de filtro ("rotulo" é o texto do botão).
+    // EDITE AQUI: vídeos do Portfólio, organizados por nicho. Cada nicho vira uma
+    // fileira, como num app de streaming:
+    //   rotulo    = título da fileira
+    //   descricao = apresentação curta, que aparece embaixo do título
+    //   tags      = palavras que aparecem no card ampliado (ao passar o mouse)
     // Cada vídeo precisa de um "youtubeId" (a parte final do link do YouTube, depois de
-    // "shorts/" ou "watch?v=").
+    // "shorts/" ou "watch?v="). Opcionais em cada vídeo:
+    //   titulo: "Sabonete Akmos"  -> nome que aparece no card ampliado (senão: "Episódio N")
+    //   selo: "Novo"              -> etiqueta laranja no rodapé do card
     videosPorNicho: [
       {
         nicho: "beleza",
         rotulo: "Beleza",
+        descricao: "Skincare e cabelo testados na rotina, com textura e resultado de verdade.",
+        tags: ["Sensorial", "Autêntico", "Autocuidado"],
         videos: [
           { youtubeId: "y3Jt-aE4x6g" },
           { youtubeId: "3gEzz8Rir-k" },
@@ -1574,6 +1105,8 @@
       {
         nicho: "casa-e-limpeza",
         rotulo: "Casa & Limpeza",
+        descricao: "Produto em ação numa casa real, do jeito que a vida acontece.",
+        tags: ["Prático", "Antes e depois", "Dia a dia"],
         videos: [
           { youtubeId: "1unCG49vObc" },
           { youtubeId: "rfsXdrQ3GWA" },
@@ -1585,6 +1118,8 @@
       {
         nicho: "pet",
         rotulo: "PETs",
+        descricao: "Bichos de verdade, reações espontâneas e uma tutora que confia.",
+        tags: ["Divertido", "Espontâneo", "Fofo"],
         videos: [
           { youtubeId: "0i2ZFRrx0Cg" },
           { youtubeId: "Owc3PnPbOkY" },
@@ -1595,6 +1130,8 @@
       {
         nicho: "saude-e-fitness",
         rotulo: "Saúde & Fitness",
+        descricao: "Bem-estar com olhar de nutricionista, sem fórmula mágica.",
+        tags: ["Saudável", "Confiável", "Movimento"],
         videos: [
           { youtubeId: "sE7yB0iLQ90" },
           { youtubeId: "JCYCE97zhpE" },
@@ -1604,6 +1141,8 @@
       {
         nicho: "lifestyle",
         rotulo: "Lifestyle",
+        descricao: "A rotina de uma mãe real, com os produtos que fazem parte dela.",
+        tags: ["Leve", "Real", "Inspirador"],
         videos: [
           { youtubeId: "Xsu33s_4CcE" },
           { youtubeId: "tNqnPAUQdtU" }
@@ -1612,6 +1151,8 @@
       {
         nicho: "viagem",
         rotulo: "Viagem",
+        descricao: "Destinos e experiências contados como dica de amiga.",
+        tags: ["Aventura", "Família", "Dica de amiga"],
         videos: [
           { youtubeId: "uUZSQ7G8znE" }
         ]
@@ -1700,6 +1241,7 @@
 
   function montarCabecalho(){
     document.getElementById('logo-cabecalho').innerHTML = `${CONFIG.primeiroNome} <em>Ribeiro</em>`;
+    document.getElementById('logo-cabecalho').setAttribute('aria-label', CONFIG.nome);
     document.getElementById('rodape-logo').innerHTML = `${CONFIG.primeiroNome} <em>Ribeiro</em>`;
 
     const montarLink = item => `<a href="${item.href ? item.href : '#' + item.alvo}">${item.texto}</a>`;
@@ -1708,21 +1250,82 @@
     document.getElementById('nav-desktop').innerHTML = linksHtml;
 
     const linksMobileHtml = CONFIG.navegacao.map(montarLink).join('')
-      + `<div class="nav-cta"><a class="botao botao-cta-hero" href="#contato">Vamos conversar</a></div>`;
+      + `<div class="nav-cta"><a class="botao botao-cta-hero" href="#contato">Fechar parceria</a></div>`;
     document.getElementById('nav-mobile').innerHTML = linksMobileHtml;
   }
 
   function montarHero(){
     document.getElementById('hero-titulo').innerHTML = CONFIG.hero.tituloHtml;
     document.getElementById('hero-subtitulo').textContent = CONFIG.hero.subtitulo;
+    document.getElementById('hero-info-linha').innerHTML = CONFIG.hero.infoLinha.split('•')
+      .map(parte => `<span>${parte.trim()}</span>`).join('<span class="sep" aria-hidden="true">•</span>');
+
+    // Faixa rotativa: a lista do CONFIG é duplicada uma vez pra o loop de
+    // CSS (translateX -50%) ficar contínuo, sem salto visível no fim.
+    const itensTicker = [...CONFIG.hero.ticker, ...CONFIG.hero.ticker];
+    document.getElementById('hero-ticker-trilho').innerHTML = itensTicker
+      .map(item => `<span class="hero-ticker-item">${item}</span>`)
+      .join('');
   }
 
   function montarCampanha(){
     const barra = document.getElementById('barra-campanha');
+    const atual = campanhaDoDia(dataDeHoje());
     barra.href = CONFIG.campanha.href;
-    document.getElementById('campanha-emoji').textContent = CONFIG.campanha.emoji;
-    document.getElementById('campanha-destaque').textContent = CONFIG.campanha.destaque;
-    document.getElementById('campanha-texto').textContent = CONFIG.campanha.texto;
+    barra.dataset.rastreio = `campanha_${atual.id}`;
+    document.getElementById('campanha-emoji').textContent = atual.emoji;
+    document.getElementById('campanha-destaque').textContent = atual.destaque;
+    document.getElementById('campanha-texto').textContent = atual.texto;
+  }
+
+  /* ---- Calendário da barra de campanha (veja CONFIG.campanha) ---- */
+  function somarDias(data, dias){
+    const nova = new Date(data.getFullYear(), data.getMonth(), data.getDate());
+    nova.setDate(nova.getDate() + dias);
+    return nova;
+  }
+
+  // Domingo de Páscoa (algoritmo de Meeus/Jones/Butcher). Carnaval = Páscoa - 47 dias.
+  function pascoa(ano){
+    const a = ano % 19, b = Math.floor(ano / 100), c = ano % 100;
+    const d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25);
+    const g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30;
+    const i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7;
+    const m = Math.floor((a + 11 * h + 22 * l) / 451);
+    const mes = Math.floor((h + l - 7 * m + 114) / 31), dia = ((h + l - 7 * m + 114) % 31) + 1;
+    return new Date(ano, mes - 1, dia);
+  }
+
+  // N-ésimo dia da semana do mês (mês 0 = janeiro; diaSemana 0 = domingo).
+  // Ex.: Dia das Mães = 2º domingo de maio = enesimoDiaDaSemana(ano, 4, 0, 2).
+  function enesimoDiaDaSemana(ano, mes, diaSemana, n){
+    const primeiro = new Date(ano, mes, 1);
+    const ajuste = (diaSemana - primeiro.getDay() + 7) % 7;
+    return new Date(ano, mes, 1 + ajuste + (n - 1) * 7);
+  }
+
+  // Hoje, ou a data de teste passada no endereço (?data=AAAA-MM-DD).
+  function dataDeHoje(){
+    const teste = new URLSearchParams(location.search).get('data');
+    const partes = teste && teste.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    const hoje = partes ? new Date(+partes[1], +partes[2] - 1, +partes[3]) : new Date();
+    return new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate());
+  }
+
+  // Escolhe a mensagem: entre as datas em época de prospecção, a mais próxima;
+  // se nenhuma estiver, a mensagem padrão ("Agenda aberta...").
+  function campanhaDoDia(hoje){
+    let escolhida = null, dataEscolhida = null;
+    CONFIG.campanha.datas.forEach(item => {
+      [hoje.getFullYear(), hoje.getFullYear() + 1].forEach(ano => {
+        const data = item.quando(ano);
+        const comeca = somarDias(data, -item.inicio), termina = somarDias(data, -item.fim);
+        if(hoje >= comeca && hoje <= termina && (!dataEscolhida || data < dataEscolhida)){
+          escolhida = item; dataEscolhida = data;
+        }
+      });
+    });
+    return escolhida || CONFIG.campanha.padrao;
   }
 
   function montarSobre(){
@@ -1749,7 +1352,10 @@
     const container = document.getElementById('nichos-videos');
     container.innerHTML = CONFIG.videosPorNicho.map(bloco => `
       <div class="nicho-videos-bloco revelar" id="nicho-${bloco.nicho}">
-        <h3 class="video-nicho-titulo">${bloco.rotulo} <span class="video-nicho-contagem">${bloco.videos.length}</span></h3>
+        <div class="video-nicho-cabeca">
+          <h3 class="video-nicho-titulo">${bloco.rotulo} <span class="video-nicho-contagem">${bloco.videos.length}</span></h3>
+          ${bloco.descricao ? `<p class="video-nicho-descricao">${bloco.descricao}</p>` : ''}
+        </div>
         <div class="carrossel-videos-wrap">
           <button type="button" class="carrossel-seta carrossel-seta-esq" aria-label="Vídeos anteriores de ${bloco.rotulo}" hidden>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
@@ -1757,11 +1363,12 @@
           <div class="carrossel-videos">
             ${bloco.videos.map((video, indice) => `
               <div class="video-item">
-                <button type="button" class="video-card" data-youtube="${video.youtubeId}" data-titulo="${bloco.rotulo} ${indice + 1}" aria-label="Assistir vídeo ${indice + 1} de ${bloco.rotulo}">
+                <button type="button" class="video-card" data-youtube="${video.youtubeId}" data-titulo="${bloco.rotulo} ${indice + 1}" data-nicho="${bloco.nicho}" data-indice="${indice}" aria-label="Assistir vídeo ${indice + 1} de ${bloco.rotulo}">
                   <img class="video-card-thumb" src="https://i.ytimg.com/vi/${video.youtubeId}/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${video.youtubeId}/sddefault.jpg'" alt="" loading="lazy">
                   <span class="video-card-play" aria-hidden="true">${ICONE_PLAY}</span>
                   <span class="video-card-rotulo-hover">▶ Assistir vídeo</span>
                 </button>
+                ${video.selo ? `<span class="video-card-selo">${video.selo}</span>` : ''}
               </div>
             `).join('')}
           </div>
@@ -1814,34 +1421,136 @@
     });
   }
 
-  // Prévia sem som ao passar o mouse: depois de um pequeno atraso (evita
-  // carregar prévia à toa ao só passar o cursor de leve pelos cards), toca
-  // um iframe mudo e sem controles por cima da capa. Some ao tirar o mouse.
-  function configurarPreviewHoverVideos(){
+  // Card ampliado ao passar o mouse (estilo Netflix). Depois de um pequeno
+  // atraso, um card maior aparece por cima do vídeo: toca um trecho sem som
+  // (com botão para ligar o som), e mostra os botões ▶ assistir, ＋ quero um
+  // parecido (abre o WhatsApp) e 👍 curtir, além das tags do nicho.
+  // Só funciona com mouse; no celular o toque no card abre o vídeo direto.
+  const ICONE_SOM_DESLIGADO = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m23 9-6 6M17 9l6 6"/></svg>';
+  const ICONE_SOM_LIGADO = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>';
+
+  function configurarPopupVideos(){
+    if(!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
     const container = document.getElementById('nichos-videos');
+    const curtidas = new Set(JSON.parse(localStorage.getItem('portfolio_curtidas') || '[]'));
+
+    const popup = document.createElement('div');
+    popup.className = 'video-popup';
+    popup.id = 'video-popup';
+    popup.hidden = true;
+    popup.innerHTML = `
+      <div class="vp-midia" data-acao="assistir">
+        <img class="vp-thumb" alt="">
+        <div class="vp-player"></div>
+        <div class="vp-titulo"></div>
+        <button type="button" class="vp-som" data-acao="som" aria-label="Ligar o som">${ICONE_SOM_DESLIGADO}</button>
+      </div>
+      <div class="vp-info">
+        <div class="vp-botoes">
+          <button type="button" class="vp-botao vp-play" data-acao="assistir" data-dica="Assistir com som" aria-label="Assistir com som">${ICONE_PLAY}</button>
+          <button type="button" class="vp-botao" data-acao="parecido" data-dica="Quero um vídeo assim" aria-label="Quero um vídeo assim"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+          <button type="button" class="vp-botao vp-curtir" data-acao="curtir" data-dica="Curti!" aria-label="Curtir"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v11M15 5.9 14 10h5.8a2 2 0 0 1 2 2.3l-1.4 7A2 2 0 0 1 18.4 21H7V10l4.3-7.4A2.3 2.3 0 0 1 15 5.9z"/><path d="M3 10h4v11H3z"/></svg></button>
+        </div>
+        <div class="vp-meta"><span>Vídeo UGC</span><span class="vp-classif">L</span><span>Vertical 9:16</span><span class="vp-hd">HD</span></div>
+        <div class="vp-tags"></div>
+      </div>`;
+    document.body.appendChild(popup);
+
+    let atual = null, timerAbrir = null, timerFechar = null, somLigado = false;
+
+    function abrir(botaoCard){
+      const bloco = CONFIG.videosPorNicho.find(b => b.nicho === botaoCard.dataset.nicho);
+      const indice = Number(botaoCard.dataset.indice);
+      const video = bloco.videos[indice];
+      const id = video.youtubeId;
+      atual = { id, bloco, indice, titulo: botaoCard.dataset.titulo };
+      somLigado = false;
+
+      popup.querySelector('.vp-thumb').src = botaoCard.querySelector('.video-card-thumb').src;
+      popup.querySelector('.vp-titulo').innerHTML = `${video.titulo || bloco.rotulo}<small>${video.titulo ? bloco.rotulo + ' · ' : ''}Episódio ${indice + 1}</small>`;
+      popup.querySelector('.vp-tags').innerHTML = (bloco.tags || []).map(t => `<span>${t}</span>`).join('');
+      popup.querySelector('.vp-curtir').classList.toggle('ativo', curtidas.has(id));
+      const som = popup.querySelector('.vp-som');
+      som.innerHTML = ICONE_SOM_DESLIGADO; som.setAttribute('aria-label', 'Ligar o som');
+
+      // Tamanho e posição: ~1,5x a largura do card, centralizado sobre ele.
+      const r = botaoCard.closest('.video-item').getBoundingClientRect();
+      const largura = Math.max(280, Math.round(r.width * 1.5));
+      const alturaMidia = largura * 5 / 4;
+      let esquerda = r.left + r.width / 2 - largura / 2;
+      esquerda = Math.min(Math.max(12, esquerda), document.documentElement.clientWidth - largura - 12);
+      const topoMinimo = window.scrollY + document.querySelector('.cabecalho').getBoundingClientRect().bottom + 8;
+      const topo = Math.max(topoMinimo, r.top + window.scrollY + r.height / 2 - alturaMidia / 2 - 20);
+      Object.assign(popup.style, { width: largura + 'px', left: (esquerda + window.scrollX) + 'px', top: topo + 'px' });
+
+      // Trecho do vídeo sem som (o iframe é maior que a área e fica centralizado,
+      // mostrando o miolo do vídeo vertical).
+      const player = popup.querySelector('.vp-player');
+      player.innerHTML = '';
+      const iframe = document.createElement('iframe');
+      iframe.tabIndex = -1;
+      iframe.setAttribute('aria-hidden', 'true');
+      iframe.allow = 'autoplay; encrypted-media';
+      iframe.style.height = Math.round(largura * 16 / 9) + 'px';
+      iframe.src = `https://www.youtube.com/embed/${id}?autoplay=1&mute=1&controls=0&loop=1&playlist=${id}&modestbranding=1&playsinline=1&rel=0&enablejsapi=1`;
+      iframe.addEventListener('load', () => setTimeout(() => iframe.classList.add('pronto'), 700));
+      player.appendChild(iframe);
+
+      popup.hidden = false;
+      requestAnimationFrame(() => requestAnimationFrame(() => popup.classList.add('aberto')));
+    }
+
+    function fechar(){
+      clearTimeout(timerAbrir);
+      popup.classList.remove('aberto');
+      popup.querySelector('.vp-player').innerHTML = '';
+      popup.hidden = true;
+      atual = null;
+    }
 
     container.addEventListener('mouseover', (evento) => {
       const item = evento.target.closest('.video-item');
       if(!item || item.contains(evento.relatedTarget)) return;
-      const botao = item.querySelector('.video-card');
-      if(!botao || item.querySelector('.video-card-preview')) return;
-      const id = botao.dataset.youtube;
-      item.dataset.previewTimeout = setTimeout(() => {
-        const preview = document.createElement('iframe');
-        preview.className = 'video-card-preview';
-        preview.tabIndex = -1;
-        preview.setAttribute('aria-hidden', 'true');
-        preview.src = `https://www.youtube.com/embed/${id}?autoplay=1&mute=1&controls=0&loop=1&playlist=${id}&modestbranding=1&playsinline=1`;
-        item.appendChild(preview);
-      }, 300);
+      clearTimeout(timerAbrir); clearTimeout(timerFechar);
+      timerAbrir = setTimeout(() => abrir(item.querySelector('.video-card')), 450);
     });
-
     container.addEventListener('mouseout', (evento) => {
       const item = evento.target.closest('.video-item');
       if(!item || item.contains(evento.relatedTarget)) return;
-      clearTimeout(Number(item.dataset.previewTimeout));
-      const preview = item.querySelector('.video-card-preview');
-      if(preview) preview.remove();
+      clearTimeout(timerAbrir);
+      if(!popup.contains(evento.relatedTarget)) timerFechar = setTimeout(fechar, 120);
+    });
+    popup.addEventListener('mouseenter', () => clearTimeout(timerFechar));
+    popup.addEventListener('mouseleave', fechar);
+    container.querySelectorAll('.carrossel-videos').forEach(t => t.addEventListener('scroll', fechar));
+    window.addEventListener('resize', fechar);
+
+    popup.addEventListener('click', (evento) => {
+      const alvo = evento.target.closest('[data-acao]');
+      if(!alvo || !atual) return;
+      evento.stopPropagation();
+      const acao = alvo.dataset.acao;
+      if(acao === 'assistir'){
+        const { id, titulo } = atual;
+        fechar();
+        abrirLightboxVideo(id, titulo);
+      } else if(acao === 'som'){
+        const iframe = popup.querySelector('.vp-player iframe');
+        somLigado = !somLigado;
+        if(iframe) iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func: somLigado ? 'unMute' : 'mute', args: [] }), '*');
+        alvo.innerHTML = somLigado ? ICONE_SOM_LIGADO : ICONE_SOM_DESLIGADO;
+        alvo.setAttribute('aria-label', somLigado ? 'Desligar o som' : 'Ligar o som');
+      } else if(acao === 'parecido'){
+        const texto = `Olá, Tati! Vi o vídeo "${atual.bloco.rotulo} · Episódio ${atual.indice + 1}" no seu portfólio e quero um parecido para a minha marca.`;
+        window.open(`https://wa.me/${CONFIG.contato.whatsappNumero}?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
+        if(window.Rastreio) Rastreio.buttonClick('video_quero_parecido', { video: atual.id, nicho: atual.bloco.nicho });
+      } else if(acao === 'curtir'){
+        const ativo = !curtidas.has(atual.id);
+        ativo ? curtidas.add(atual.id) : curtidas.delete(atual.id);
+        localStorage.setItem('portfolio_curtidas', JSON.stringify([...curtidas]));
+        alvo.classList.toggle('ativo', ativo);
+        if(ativo && window.Rastreio) Rastreio.buttonClick('video_curtir', { video: atual.id, nicho: atual.bloco.nicho });
+      }
     });
   }
 
@@ -1964,10 +1673,11 @@
   function montarProcesso(){
     document.getElementById('grade-processo').innerHTML = CONFIG.processo.map((passo, indice) => `
       <div class="passo-item revelar">
-        <div class="passo-numero-linha"><span class="passo-numero">${indice + 1}</span></div>
+        <div class="passo-numero-linha"><span class="passo-numero">${indice + 1}</span><span class="passo-episodio">Episódio ${indice + 1}</span></div>
         <h3 class="passo-titulo">${passo.titulo}</h3>
         <p class="passo-descricao">${passo.descricao}</p>
         <p class="passo-pergunta">${passo.pergunta}</p>
+        <span class="passo-barra" aria-hidden="true"></span>
       </div>
     `).join('');
   }
@@ -2049,6 +1759,50 @@
     });
   }
 
+  // Galeria 3D da protagonista: posiciona os cartões (-1 = atrás à esquerda,
+  // 0 = em destaque, 1..3 = em fila à direita) e gira sozinha a cada 3,2 s.
+  // Pausa com o mouse em cima; clicar num cartão traz ele para a frente.
+  function configurarGaleriaSobre(){
+    const palco = document.getElementById('sobre-palco');
+    if(!palco) return;
+    const cards = [...palco.querySelectorAll('.sobre-card')];
+    const total = cards.length;
+    let ativo = 0, pausado = false;
+
+    function posicionar(animar){
+      cards.forEach((card, i) => {
+        let pos = (i - ativo + total) % total;
+        if(pos === total - 1) pos = -1;
+        const antes = card.dataset.pos;
+        // Quem dá a volta (da esquerda para o fim da fila) some e reaparece no fim.
+        if(animar && antes === '-1' && pos === total - 2){
+          card.classList.add('salto');
+          card.dataset.pos = pos;
+          void card.offsetWidth;
+          card.classList.remove('salto');
+        } else {
+          card.dataset.pos = pos;
+        }
+      });
+    }
+    posicionar(false);
+
+    cards.forEach((card, i) => {
+      const irPara = () => { ativo = i; posicionar(true); };
+      card.addEventListener('click', irPara);
+      card.addEventListener('keydown', (e) => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); irPara(); } });
+    });
+    palco.addEventListener('mouseenter', () => pausado = true);
+    palco.addEventListener('mouseleave', () => pausado = false);
+
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    setInterval(() => {
+      if(pausado || document.hidden) return;
+      ativo = (ativo + 1) % total;
+      posicionar(true);
+    }, 3200);
+  }
+
   function configurarAnimacaoEntrada(){
     const elementos = document.querySelectorAll('.revelar');
     const observador = new IntersectionObserver((entradas) => {
@@ -2117,10 +1871,11 @@
     montarRodape();
 
     configurarMenuMobile();
+    configurarGaleriaSobre();
     configurarAnimacaoEntrada();
     configurarFormulario();
     configurarCarrosselVideos();
-    configurarPreviewHoverVideos();
+    configurarPopupVideos();
     configurarLightboxVideo();
     configurarCarrosselFotos();
     configurarCarrosselServicos();
