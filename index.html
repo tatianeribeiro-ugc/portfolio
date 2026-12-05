@@ -586,31 +586,46 @@
      SERVIÇOS
      ============================================================ */
   #servicos{ background: var(--fundo-2); }
-  .servicos-cabecalho{ max-width: 640px; margin-bottom: 40px; }
-  .servicos-cabecalho p{ color: var(--texto-suave); }
+  .servicos-cabecalho{ margin-bottom: 36px; }
+  .servicos-cabecalho p{ color: var(--texto-suave); max-width: none; }
   .servicos-carrossel-wrap{ position:relative; }
   .servicos-carrossel{
-    display:flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
-    padding: 6px 2px 10px; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    display:flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+    padding: 18px 2px 14px; -webkit-overflow-scrolling: touch; scrollbar-width: none;
   }
   .servicos-carrossel::-webkit-scrollbar{ display:none; }
+
+  /* Cada serviço é um "plano", como na tela "Escolha seu plano" dos streamings */
   .servico-card{
-    flex: 1 0 320px; scroll-snap-align: start;
-    background: linear-gradient(160deg, var(--painel-2) 0%, var(--painel) 100%);
-    border-radius: var(--raio); padding: 32px 28px; border: 1px solid var(--borda);
-    display:flex; flex-direction:column; transition: transform 0.3s ease, border-color 0.3s ease;
+    flex: 0 0 272px; scroll-snap-align: start; position: relative;
+    display:flex; flex-direction:column; padding: 10px;
+    background: var(--painel); border: 1.5px solid var(--borda); border-radius: 18px;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
   }
-  .servico-card:hover{ transform: translateY(-6px); border-color: rgba(255,162,42,0.55); }
-  .servico-icone{ width: 52px; height: 52px; border-radius: 14px; background: var(--laranja); color: var(--branco); display:flex; align-items:center; justify-content:center; margin-bottom: 20px; }
-  .servico-card:nth-child(2) .servico-icone{ background: var(--ambar); color: #5B3300; }
-  .servico-card:nth-child(3) .servico-icone{ background: var(--verde); }
-  .servico-card h3{ font-size: 1.3rem; margin-bottom: 8px; }
-  .servico-card p{ font-size: 0.95rem; color: var(--texto-suave); margin: 0 0 22px 0; }
+  .servico-card:hover, .servico-card:focus-within{ transform: translateY(-6px); border-color: rgba(255,255,255,0.4); box-shadow: 0 22px 46px rgba(0,0,0,0.45); }
+  .servico-topo{
+    position: relative; overflow: hidden; border-radius: 12px; padding: 18px 18px 20px; min-height: 158px;
+    display:flex; flex-direction:column; justify-content:flex-end; color: var(--branco);
+  }
+  .servico-topo::after{ content:''; position:absolute; right:-30px; top:-40px; width: 140px; height: 140px; border-radius: 50%; background: rgba(255,255,255,0.12); }
+  .servico-icone{ position:absolute; top: 14px; right: 14px; z-index: 1; width: 40px; height: 40px; border-radius: 50%; display:grid; place-items:center; background: rgba(255,255,255,0.2); color: var(--branco); }
+  .servico-icone svg{ width: 20px; height: 20px; }
+  .servico-selo{ align-self: flex-start; margin-bottom: 10px; padding: 3px 9px; border-radius: 4px; background: rgba(23,17,42,0.55); font-size: 0.66rem; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; }
+  .servico-topo h3{ position: relative; z-index: 1; margin: 0; font-size: 1.5rem; color: var(--branco); }
+  .servico-topo p{ position: relative; z-index: 1; margin: 4px 0 0; font-size: 0.86rem; font-weight: 700; color: rgba(255,255,255,0.88); line-height: 1.35; }
+  .servico-linhas{ list-style: none; margin: 6px 0 0; padding: 0 8px; flex: 1; }
+  .servico-linhas li{ padding: 12px 0; border-bottom: 1px solid var(--borda); }
+  .servico-linhas li:last-child{ border-bottom: none; }
+  .servico-linhas small{ display:block; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--texto-fraco); }
+  .servico-linhas span{ display:block; margin-top: 2px; font-size: 0.92rem; font-weight: 700; color: var(--branco); line-height: 1.35; }
   .servico-cta{
-    display:inline-flex; align-items:center; gap: 8px; margin-top: auto;
-    color: var(--ambar); font-weight: 800; font-size: 0.82rem; letter-spacing: 0.05em; text-transform: uppercase;
+    display:flex; align-items:center; justify-content:center; gap: 8px; margin: 6px 0 0;
+    padding: 13px 16px; border-radius: 10px; background: var(--laranja); color: var(--branco);
+    font-weight: 800; font-size: 0.82rem; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none;
+    transition: background 0.2s ease;
   }
-  .servico-cta:hover{ text-decoration: underline; }
+  .servico-cta:hover{ background: var(--laranja-escuro); }
+  .servico-cta:focus-visible{ outline: 3px solid var(--ambar); outline-offset: 2px; }
   .servico-cta svg{ flex-shrink:0; }
   @media (max-width: 640px){ .servico-card{ flex-basis: 82%; } .servicos-carrossel-wrap .carrossel-seta{ display:none; } }
 
@@ -896,7 +911,7 @@
               <span>Nutricionista</span>
             </div>
             <div class="sobre-info-item">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M21 17l-5.5-5-4 4L9 14l-6 5"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10.5 6-3.5v10l-6-3.5"/></svg>
               <span>UGC</span>
             </div>
           </div>
@@ -966,9 +981,9 @@
   <section id="servicos">
     <div class="container">
       <div class="servicos-cabecalho revelar">
-        <span class="rotulo-secao">Planos e serviços</span>
+        <span class="rotulo-secao">Escolha seu plano</span>
         <h2>Como posso ajudar a sua <em class="destaque-laranja-em">marca</em></h2>
-        <p>Conteúdo feito para se conectar com quem consome. Pensado para redes sociais e campanhas, com agilidade e direção criativa profissional.</p>
+        <p>Conteúdo feito para se conectar com quem consome. Escolha o formato que combina com a sua campanha, ou junte mais de um num combo.</p>
       </div>
       <div class="servicos-carrossel-wrap revelar" id="servicos-carrossel-wrap">
         <button type="button" class="carrossel-seta carrossel-seta-esq" id="seta-servicos-esq" aria-label="Serviços anteriores" hidden>
@@ -1020,10 +1035,13 @@
           <label for="campo-servico">Qual serviço te interessa?</label>
           <select id="campo-servico" name="servico" required>
             <option value="" disabled selected>Selecione uma opção</option>
-            <option value="Pacote (vídeo + fotos)">Pacote (vídeo + fotos)</option>
-            <option value="Vídeo UGC">Vídeo UGC</option>
-            <option value="Fotos de Produto">Fotos de Produto</option>
-            <option value="Roteiro Estratégico">Roteiro Estratégico</option>
+            <option value="Vídeos UGC">Vídeos UGC</option>
+            <option value="Influencer">Influencer</option>
+            <option value="Collab">Collab</option>
+            <option value="TikTok Shop">TikTok Shop</option>
+            <option value="Fotos">Fotos</option>
+            <option value="Roteiros">Roteiros</option>
+            <option value="Combo (mais de um serviço)">Combo (mais de um serviço)</option>
             <option value="Não sei ainda">Não sei ainda</option>
           </select>
         </div>
@@ -1313,30 +1331,82 @@
       { titulo: "Rotina de skincare", categoria: "beleza", foto: "fotos/skincare-1.png", gradiente: "linear-gradient(150deg, #df7900, #0049a4)" }
     ],
 
-    // EDITE AQUI: serviços oferecidos (ícone é apenas decorativo, em SVG simples).
-    // "ctaTexto" é o texto do botão de cada card e "ctaMensagem" é a mensagem que
-    // já vem preenchida quando a marca clica e abre o WhatsApp.
+    // EDITE AQUI: serviços, apresentados como "planos" de streaming.
+    //   subtitulo = frase curta no topo colorido · selo = etiqueta opcional
+    //   cor = degradê do topo · linhas = [rótulo, texto] que aparecem no card
+    //   ctaMensagem = mensagem que já vem escrita no WhatsApp
     servicos: [
       {
-        titulo: "Vídeo UGC",
-        descricao: "Vídeos autênticos, gravados em cenário específico de acordo com produto/roteiro, prontos para redes sociais e campanhas pagas.",
-        icone: "camera",
-        ctaTexto: "Quero um vídeo UGC",
-        ctaMensagem: "Olá, Tati! Quero um vídeo UGC para minha marca."
+        titulo: "Vídeos UGC", icone: "video", selo: "Carro-chefe",
+        subtitulo: "Gravo como quem usa e recomenda o produto.",
+        cor: "linear-gradient(135deg, #FF662A 0%, #FFA22A 100%)",
+        linhas: [
+          ["Ideal para", "Anúncios, e-commerce e redes da marca"],
+          ["Formatos", "Depoimento, unboxing, tutorial, rotina"],
+          ["Entrega", "Vídeo vertical editado, pronto para postar ou impulsionar"],
+          ["Onde aparece", "Nos canais e anúncios da marca"]
+        ],
+        ctaTexto: "Quero vídeos UGC", ctaMensagem: "Olá, Tati! Quero vídeos UGC para a minha marca."
       },
       {
-        titulo: "Fotos de Produto",
-        descricao: "Ensaio fotográfico criativo do seu produto com estética UGC e/ou editorial, pronto para e-commerce e redes sociais.",
-        icone: "foto",
-        ctaTexto: "Quero fotos do meu produto",
-        ctaMensagem: "Olá, Tati! Quero fotos do meu produto."
+        titulo: "Influencer", icone: "megafone",
+        subtitulo: "Sua marca no meu perfil, para a minha audiência.",
+        cor: "linear-gradient(135deg, #4F3F84 0%, #8E7BD6 100%)",
+        linhas: [
+          ["Ideal para", "Alcance e prova social"],
+          ["Formatos", "Reels, stories e carrossel"],
+          ["Entrega", "Publicação no meu Instagram"],
+          ["Onde aparece", "No meu perfil"]
+        ],
+        ctaTexto: "Quero uma publi", ctaMensagem: "Olá, Tati! Quero uma publicação no seu perfil (influencer)."
       },
       {
-        titulo: "Roteiro Estratégico",
-        descricao: "Roteiro escrito com estrutura testada: gancho de conexão, produto inserido na rotina e um convite leve para o próximo passo. Pronto para você gravar ou repassar para sua equipe.",
-        icone: "lapis",
-        ctaTexto: "Quero um roteiro estratégico",
-        ctaMensagem: "Olá, Tati! Quero um roteiro estratégico para minha marca."
+        titulo: "Collab", icone: "collab",
+        subtitulo: "Um post em parceria, nos dois perfis ao mesmo tempo.",
+        cor: "linear-gradient(135deg, #FF662A 0%, #6656A0 100%)",
+        linhas: [
+          ["Ideal para", "Somar audiências e ganhar autoridade"],
+          ["Formatos", "Reels ou carrossel em collab"],
+          ["Entrega", "Publicação conjunta no Instagram"],
+          ["Onde aparece", "No meu perfil e no da marca"]
+        ],
+        ctaTexto: "Quero uma collab", ctaMensagem: "Olá, Tati! Quero fazer uma collab com você."
+      },
+      {
+        titulo: "TikTok Shop", icone: "sacola", selo: "Novo",
+        subtitulo: "Vídeos no meu TikTok com o produto à venda ali mesmo.",
+        cor: "linear-gradient(135deg, #1B1530 0%, #FE2C55 70%, #FF6A88 100%)",
+        linhas: [
+          ["Ideal para", "Vender direto no TikTok"],
+          ["Formatos", "Review, unboxing e rotina com o produto"],
+          ["Entrega", "Vídeo publicado com o produto marcado para compra"],
+          ["Onde aparece", "No meu TikTok"]
+        ],
+        ctaTexto: "Quero no TikTok Shop", ctaMensagem: "Olá, Tati! Quero divulgar meu produto no seu TikTok Shop."
+      },
+      {
+        titulo: "Fotos", icone: "foto",
+        subtitulo: "Seu produto na vida real, com estética UGC ou editorial.",
+        cor: "linear-gradient(135deg, #FFA22A 0%, #F2C94C 100%)",
+        linhas: [
+          ["Ideal para", "E-commerce, site e redes sociais"],
+          ["Formatos", "Lifestyle, produto em uso, detalhes"],
+          ["Entrega", "Fotos tratadas em alta resolução"],
+          ["Onde aparece", "Nos canais da marca"]
+        ],
+        ctaTexto: "Quero fotos", ctaMensagem: "Olá, Tati! Quero fotos do meu produto."
+      },
+      {
+        titulo: "Roteiros", icone: "lapis",
+        subtitulo: "Estrutura testada para você ou sua equipe gravar.",
+        cor: "linear-gradient(135deg, #5E8A12 0%, #9BC53D 100%)",
+        linhas: [
+          ["Ideal para", "Marcas com equipe ou creators próprios"],
+          ["Estrutura", "Gancho, produto na rotina e chamada leve"],
+          ["Entrega", "Roteiro escrito, pronto para gravar"],
+          ["Onde aparece", "Onde a marca quiser"]
+        ],
+        ctaTexto: "Quero roteiros", ctaMensagem: "Olá, Tati! Quero roteiros para a minha marca."
       }
     ],
 
@@ -1367,6 +1437,10 @@
      ÍCONES SVG (decorativos, usados nos cards de serviço)
      ============================================================================================ */
   const ICONES = {
+    video: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10.5 6-3.5v10l-6-3.5"/></svg>',
+    sacola: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>',
+    megafone: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg>',
+    collab: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="12" r="5.5"/><circle cx="15" cy="12" r="5.5"/></svg>',
     camera: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg>',
     foto: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M21 17l-5.5-5-4 4L9 14l-6 5"/></svg>',
     lapis: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>'
@@ -1854,6 +1928,31 @@
     });
     track.addEventListener('scroll', atualizarSetasFotos);
     window.addEventListener('resize', atualizarSetasFotos);
+
+    // Passa sozinho: a cada 3,5 s anda um pôster; no fim, volta ao começo.
+    // Pausa com o mouse em cima, com o modo cinema aberto, fora da tela e por
+    // 8 s depois que a pessoa mexe (seta, dedo ou rolagem com o mouse).
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let pausado = false, visivel = false, mexeuEm = 0;
+    const marcarMexeu = () => { mexeuEm = Date.now(); };
+    track.addEventListener('mouseenter', () => pausado = true);
+    track.addEventListener('mouseleave', () => pausado = false);
+    track.addEventListener('focusin', () => pausado = true);
+    track.addEventListener('focusout', () => pausado = false);
+    ['touchstart', 'wheel', 'pointerdown'].forEach(ev => track.addEventListener(ev, marcarMexeu, { passive: true }));
+    document.getElementById('seta-fotos-esq').addEventListener('click', marcarMexeu);
+    document.getElementById('seta-fotos-dir').addEventListener('click', marcarMexeu);
+    new IntersectionObserver(([e]) => { visivel = e.isIntersecting; }, { threshold: 0.4 }).observe(track);
+    setInterval(() => {
+      if(pausado || !visivel || document.hidden || Date.now() - mexeuEm < 8000) return;
+      if(!document.getElementById('cinema').hidden) return;
+      const item = track.querySelector('.foto-item');
+      if(!item) return;
+      const passo = item.getBoundingClientRect().width + 6;
+      const fim = track.scrollWidth - track.clientWidth - 4;
+      if(track.scrollLeft >= fim) track.scrollTo({ left: 0, behavior: 'smooth' });
+      else track.scrollBy({ left: passo, behavior: 'smooth' });
+    }, 3500);
   }
 
   const ICONE_WHATSAPP_PEQUENO = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2.003c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.38 1.26 4.84L2 22l5.36-1.35a9.9 9.9 0 0 0 4.68 1.19h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01a9.82 9.82 0 0 0-7-2.9zm5.78 14.02c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.13.11-1.82-.12-.42-.13-.96-.31-1.65-.6-2.9-1.25-4.79-4.17-4.94-4.36-.14-.2-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2.01.9 2.15.07.15.12.32.02.51-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.14-.3.3-.13.58.17.29.75 1.24 1.61 2.01 1.11.98 2.04 1.29 2.33 1.44.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.63-.15.26.1 1.63.77 1.91.91.28.14.47.21.54.33.06.12.06.7-.18 1.38z"/></svg>';
@@ -1863,9 +1962,15 @@
       const whatsappUrl = `https://wa.me/${CONFIG.contato.whatsappNumero}?text=${encodeURIComponent(servico.ctaMensagem)}`;
       return `
         <div class="servico-card revelar">
-          <div class="servico-icone">${ICONES[servico.icone] || ''}</div>
-          <h3>${servico.titulo}</h3>
-          <p>${servico.descricao}</p>
+          <div class="servico-topo" style="background:${servico.cor};">
+            <span class="servico-icone">${ICONES[servico.icone] || ''}</span>
+            ${servico.selo ? `<span class="servico-selo">${servico.selo}</span>` : ''}
+            <h3>${servico.titulo}</h3>
+            <p>${servico.subtitulo}</p>
+          </div>
+          <ul class="servico-linhas">
+            ${servico.linhas.map(([rotulo, texto]) => `<li><small>${rotulo}</small><span>${texto}</span></li>`).join('')}
+          </ul>
           <a class="servico-cta" href="${whatsappUrl}" target="_blank" rel="noopener noreferrer" data-rastreio="servico_${servico.icone}">
             ${ICONE_WHATSAPP_PEQUENO}
             ${servico.ctaTexto}
