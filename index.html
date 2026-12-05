@@ -118,28 +118,28 @@
      BARRA DE CAMPANHA (topo). EDITE o texto em CONFIG.campanha.
      ============================================================ */
   .barra-campanha{
-    position: fixed; top: 0; left: 0; right: 0; z-index: 1001;
-    min-height: var(--altura-campanha);
-    display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
-    gap: 6px 10px; padding: 8px 20px;
-    background: var(--laranja); color: var(--branco);
-    text-align: center; font-size: 0.85rem; line-height: 1.3; cursor: pointer;
+    position: absolute; top: 0; left: 0; right: 0; z-index: 1001;
+    height: var(--altura-campanha); display:flex; align-items:center; overflow: hidden;
+    background: var(--laranja); color: var(--branco); font-size: 0.85rem; line-height: 1; cursor: pointer;
     transition: background-color 0.2s ease;
   }
   .barra-campanha:hover, .barra-campanha:focus-visible{ background: var(--laranja-escuro); }
   .barra-campanha:focus-visible{ outline: 2px solid var(--branco); outline-offset: -4px; }
-  .barra-campanha-destaque{ font-weight: 800; }
-  .barra-campanha-separador{ opacity: 0.6; }
-  .barra-campanha-seta{ font-weight: 800; display:inline-block; transition: transform 0.2s ease; }
-  .barra-campanha:hover .barra-campanha-seta{ transform: translateX(3px); }
-  @media (max-width: 900px){ :root{ --altura-campanha: 46px; } .barra-campanha{ font-size: 0.8rem; padding: 7px 18px; } }
-  @media (max-width: 480px){ :root{ --altura-campanha: 62px; } .barra-campanha{ font-size: 0.74rem; padding: 6px 14px; gap: 4px 8px; } }
+  .barra-campanha-trilho{ display:flex; width: max-content; animation: barraCampanhaPassa 45s linear infinite; }
+  .barra-campanha:hover .barra-campanha-trilho, .barra-campanha:focus-visible .barra-campanha-trilho{ animation-play-state: paused; }
+  .barra-campanha-grupo{ display:flex; align-items:center; flex-shrink: 0; }
+  .barra-campanha-item{ display:inline-flex; align-items:center; gap: 8px; padding: 0 22px; white-space: nowrap; }
+  .barra-campanha-item b{ font-weight: 800; }
+  .barra-campanha-sep{ color: rgba(255,255,255,0.7); font-size: 0.7rem; }
+  @keyframes barraCampanhaPassa{ from{ transform: translateX(0); } to{ transform: translateX(-50%); } }
+  @media (max-width: 480px){ .barra-campanha{ font-size: 0.78rem; } .barra-campanha-item{ padding: 0 16px; } }
+  @media (prefers-reduced-motion: reduce){ .barra-campanha-trilho{ animation: none; } }
 
   /* ============================================================
      CABEÇALHO / MENU
      ============================================================ */
   .cabecalho{
-    position: fixed; top: var(--altura-campanha); left: 0; right: 0; z-index: 1000;
+    position: absolute; top: var(--altura-campanha); left: 0; right: 0; z-index: 1000;
     background: linear-gradient(to bottom, rgba(23,17,42,0.95), rgba(23,17,42,0.78));
     backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--borda);
@@ -173,7 +173,7 @@
   .botao-menu.aberto span:nth-child(2){ opacity: 0; }
   .botao-menu.aberto span:nth-child(3){ transform: translateY(-7px) rotate(-45deg); }
   .nav-mobile{
-    display:none; position: fixed; top: calc(var(--altura-campanha) + 74px); left:0; right:0; bottom:0;
+    display:none; position: absolute; top: calc(var(--altura-campanha) + 74px); left:0; right:0; min-height: calc(100vh - var(--altura-campanha) - 74px);
     background: var(--fundo); padding: 28px 24px; flex-direction: column; gap: 4px; overflow-y:auto;
   }
   .nav-mobile.aberto{ display:flex; }
@@ -238,6 +238,8 @@
   .hero-estrelando{ font-size: 0.98rem; color: var(--texto-suave); margin: 0 0 14px 0; }
   .hero-estrelando b{ color: var(--branco); font-weight: 800; }
   .hero-sub{ font-size: 1.08rem; max-width: 540px; color: var(--texto-suave); }
+  .hero-diferencial{ display:inline-flex; align-items:center; gap: 8px; margin: 6px 0 26px; padding: 7px 14px 7px 10px; border-radius: 100px; background: rgba(130,172,38,0.16); border: 1px solid rgba(130,172,38,0.55); font-size: 0.82rem; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; color: #CFE89A; }
+  .hero-diferencial:empty{ display:none; }
   .hero-formatos{
     display:flex; flex-wrap:wrap; align-items:center; gap: 8px 14px;
     font-size: 0.92rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
@@ -452,7 +454,7 @@
   .nicho-videos-bloco.oculto{ display:none; }
   @media (max-width: 560px){ .generos-menu{ grid-template-columns: minmax(0,1fr); min-width: 0; right: 0; } .generos-rotulo{ font-size: 1.4rem; } }
 
-  .nicho-videos-bloco{ margin-bottom: 48px; scroll-margin-top: calc(var(--altura-campanha) + 96px); }
+  .nicho-videos-bloco{ margin-bottom: 48px; scroll-margin-top: 24px; }
   .nicho-videos-bloco:last-child{ margin-bottom: 0; }
   .video-nicho-titulo{ display:flex; align-items:baseline; gap: 12px; font-size: 1.4rem; margin-bottom: 16px; }
   .video-nicho-contagem{
@@ -1009,11 +1011,7 @@
      partir de CONFIG.campanha (veja "EDITE AQUI" no JS mais abaixo).
      ============================================================ -->
 <a href="#contato" class="barra-campanha" id="barra-campanha" data-rastreio="campanha">
-  <span class="barra-campanha-emoji" id="campanha-emoji" aria-hidden="true"></span>
-  <span class="barra-campanha-destaque" id="campanha-destaque"></span>
-  <span class="barra-campanha-separador" aria-hidden="true">·</span>
-  <span class="barra-campanha-texto" id="campanha-texto"></span>
-  <span class="barra-campanha-seta" aria-hidden="true">→</span>
+  <span class="barra-campanha-trilho" id="campanha-trilho"></span>
 </a>
 
 <!-- ============================================================
@@ -1057,6 +1055,7 @@
         <p class="hero-estrelando">Estrelando: <b>TATI RIBEIRO</b> · UGC Creator &amp; Criadora de Conteúdo</p>
         <p class="hero-sub" id="hero-subtitulo"></p>
         <p class="hero-formatos" id="hero-info-linha"></p>
+        <p class="hero-diferencial" id="hero-diferencial"></p>
         <div class="hero-acoes">
           <a href="#portfolio" class="botao hero-botao-assistir" data-rastreio="hero_ver_portfolio"><span class="hero-play"></span> Assistir</a>
           <a href="#contato" class="botao hero-botao-parceria" data-rastreio="hero_fale_comigo">＋ Fechar parceria</a>
@@ -1398,6 +1397,14 @@
     // Para testar como a barra fica em outro dia, abra o site com ?data=2027-01-10 no fim do endereço.
     campanha: {
       href: "#contato",
+      // EDITE AQUI: frases que passam junto com a mensagem do dia, na faixa laranja.
+      complementos: [
+        "🎬 Vídeos UGC, fotos e roteiros sob medida",
+        "⚡ Resposta rapidinha pelo WhatsApp",
+        "🚀 Entrega em até 7 dias",
+        "✨ Conteúdo real que conecta e vende",
+        "📲 Criativos prontos para o feed e para os Ads"
+      ],
       padrao: { id: "agenda_aberta", emoji: "📅", destaque: "Agenda aberta para novas campanhas", texto: "Vamos criar conteúdo para a sua marca? Clique aqui!" },
       datas: [
         { id: "carnaval", quando: ano => somarDias(pascoa(ano), -47), inicio: 60, fim: 10,
@@ -1439,6 +1446,7 @@
       tituloHtml: "TATI<span class=\"hero-nome-laranja\">RIBEIRO</span>",
       subtitulo: "Conteúdo gerado por usuária que parece conversa de amiga e vende com verdade. Família, saúde e rotina real: roteiro, gravação e edição num só lugar, feito pra performar no feed e nos Ads.",
       infoLinha: "Campinas/SP  •  Nutricionista  •  34 anos",
+      diferencial: "Entrega em até 7 dias",
       ticker: ["UGC de conversão", "Criativos pra Ads", "Roteiros que vendem", "Fotos lifestyle", "Família & rotina", "Alimentação saudável", "Conteúdo e-commerce", "Bem-estar"]
     },
 
@@ -1736,6 +1744,7 @@
   function montarHero(){
     document.getElementById('hero-titulo').innerHTML = CONFIG.hero.tituloHtml;
     document.getElementById('hero-subtitulo').textContent = CONFIG.hero.subtitulo;
+    document.getElementById('hero-diferencial').innerHTML = CONFIG.hero.diferencial ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>${CONFIG.hero.diferencial}` : '';
     document.getElementById('hero-info-linha').innerHTML = CONFIG.hero.infoLinha.split('•')
       .map(parte => `<span>${parte.trim()}</span>`).join('<span class="sep" aria-hidden="true">•</span>');
 
@@ -1752,9 +1761,22 @@
     const atual = campanhaDoDia(dataDeHoje());
     barra.href = CONFIG.campanha.href;
     barra.dataset.rastreio = `campanha_${atual.id}`;
-    document.getElementById('campanha-emoji').textContent = atual.emoji;
-    document.getElementById('campanha-destaque').textContent = atual.destaque;
-    document.getElementById('campanha-texto').textContent = atual.texto;
+    const escapar = (t) => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+    const itens = [
+      `${escapar(atual.emoji)} <b>${escapar(atual.destaque)}</b>`,
+      ...(CONFIG.campanha.complementos || []).map(escapar),
+      `${escapar(atual.texto)} →`
+    ];
+    const grupo = itens.map(t => `<span class="barra-campanha-item">${t}</span><span class="barra-campanha-sep">✦</span>`).join('');
+    // O grupo é repetido até encher a tela e depois duplicado, para a rolagem não ter emenda.
+    const trilho = document.getElementById('campanha-trilho');
+    trilho.innerHTML = `<span class="barra-campanha-grupo">${grupo}</span>`;
+    const larguraGrupo = trilho.firstElementChild.offsetWidth || 1;
+    const vezes = Math.max(1, Math.ceil(window.innerWidth / larguraGrupo));
+    const metade = `<span class="barra-campanha-grupo">${grupo}</span>`.repeat(vezes);
+    trilho.innerHTML = metade + metade.replace(/class="barra-campanha-grupo"/g, 'class="barra-campanha-grupo" aria-hidden="true"');
+    trilho.style.animationDuration = `${Math.round(larguraGrupo * vezes / 45)}s`;
+    barra.setAttribute('aria-label', `${atual.destaque}. ${atual.texto}`);
   }
 
   /* ---- Calendário da barra de campanha (veja CONFIG.campanha) ---- */
@@ -2032,7 +2054,7 @@
       const alturaMidia = largura * 5 / 4;
       let esquerda = r.left + r.width / 2 - largura / 2;
       esquerda = Math.min(Math.max(12, esquerda), document.documentElement.clientWidth - largura - 12);
-      const topoMinimo = window.scrollY + document.querySelector('.cabecalho').getBoundingClientRect().bottom + 8;
+      const topoMinimo = window.scrollY + Math.max(0, document.querySelector('.cabecalho').getBoundingClientRect().bottom) + 8;
       const topo = Math.max(topoMinimo, r.top + window.scrollY + r.height / 2 - alturaMidia / 2 - 20);
       Object.assign(popup.style, { width: largura + 'px', left: (esquerda + window.scrollX) + 'px', top: topo + 'px' });
 
