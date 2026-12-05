@@ -1762,11 +1762,11 @@
     barra.href = CONFIG.campanha.href;
     barra.dataset.rastreio = `campanha_${atual.id}`;
     const escapar = (t) => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-    const itens = [
-      `${escapar(atual.emoji)} <b>${escapar(atual.destaque)}</b>`,
-      ...(CONFIG.campanha.complementos || []).map(escapar),
-      `${escapar(atual.texto)} →`
-    ];
+    // A mensagem principal (ex.: "Agenda aberta...") volta a cada 2 frases, para estar sempre na tela.
+    const principal = `${escapar(atual.emoji)} <b>${escapar(atual.destaque)}</b>`;
+    const outras = [...(CONFIG.campanha.complementos || []).map(escapar), `${escapar(atual.texto)} →`];
+    const itens = [];
+    outras.forEach((t, i) => { if(i % 2 === 0) itens.push(principal); itens.push(t); });
     const grupo = itens.map(t => `<span class="barra-campanha-item">${t}</span><span class="barra-campanha-sep">✦</span>`).join('');
     // O grupo é repetido até encher a tela e depois duplicado, para a rolagem não ter emenda.
     const trilho = document.getElementById('campanha-trilho');
