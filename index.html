@@ -742,6 +742,56 @@
   .ceu{ position:absolute; inset:0; width:100%; height:100%; z-index: 0; pointer-events: none; }
 
   /* ============================================================
+     POP-UP "ANTES DE SAIR": aparece uma vez por visita (tempo ou saída do mouse)
+     ============================================================ */
+  .convite{ position: fixed; inset: 0; z-index: 2500; display:flex; align-items:center; justify-content:center; padding: 20px; }
+  .convite[hidden]{ display:none; }
+  .convite-fundo{ position:absolute; inset:0; background: rgba(8,5,16,0.72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); opacity: 0; transition: opacity 0.35s ease; }
+  .convite-caixa{
+    position: relative; width: min(440px, 100%); max-height: calc(100vh - 40px); overflow-y: auto; margin-top: 46px;
+    padding: 64px 28px 0; border-radius: 26px; text-align: center; color: var(--branco);
+    background: radial-gradient(ellipse 120% 60% at 50% 0%, rgba(255,102,42,0.22), transparent 60%), linear-gradient(170deg, var(--painel-2), var(--fundo));
+    border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 30px 80px rgba(0,0,0,0.65);
+    opacity: 0; transform: translateY(24px) scale(0.96); transition: opacity 0.35s ease, transform 0.45s cubic-bezier(.2,.9,.3,1.15);
+  }
+  .convite.aberto .convite-fundo{ opacity: 1; }
+  .convite.aberto .convite-caixa{ opacity: 1; transform: none; }
+  .convite-foto{
+    position:absolute; top: -46px; left: 50%; width: 96px; height: 96px; margin-left: -48px; border-radius: 24px; overflow: hidden;
+    border: 3px solid var(--laranja); box-shadow: 0 10px 30px rgba(0,0,0,0.5), 0 0 30px rgba(255,102,42,0.35); background: var(--painel);
+  }
+  .convite-caixa{ overflow: visible; }
+  .convite-foto img{ width:100%; height:100%; object-fit: cover; object-position: center 25%; }
+  .convite-fechar{ position:absolute; top: 14px; right: 14px; width: 34px; height: 34px; border-radius: 50%; border: 0; cursor: pointer; background: rgba(255,255,255,0.08); color: var(--branco); display:flex; align-items:center; justify-content:center; }
+  .convite-fechar:hover{ background: var(--laranja); }
+  .convite-fechar:focus-visible{ outline: 3px solid var(--ambar); outline-offset: 2px; }
+  .convite-tag{ display:inline-flex; align-items:center; gap: 6px; font-size: 0.68rem; font-weight: 900; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ambar); }
+  .convite-tag::before{ content:""; width: 8px; height: 8px; border-radius: 50%; background: var(--laranja); box-shadow: 0 0 0 0 rgba(255,102,42,0.7); animation: conviteAoVivo 1.6s ease-out infinite; }
+  @keyframes conviteAoVivo{ to{ box-shadow: 0 0 0 10px rgba(255,102,42,0); } }
+  .convite h2{ margin: 8px 0 6px; font-size: clamp(1.45rem, 4vw, 1.75rem); line-height: 1.15; }
+  .convite h2 em{ color: var(--ambar); }
+  .convite-sub{ margin: 0 0 20px; color: var(--texto-suave); font-size: 0.95rem; }
+  .convite-form{ display:grid; gap: 10px; }
+  .convite-form input, .convite-form textarea{
+    width: 100%; padding: 13px 16px; border-radius: 14px; border: 1.5px solid rgba(255,255,255,0.12); background: rgba(10,7,20,0.6);
+    font-family: var(--fonte-corpo); font-size: 0.95rem; color: var(--branco); resize: none;
+  }
+  .convite-form input::placeholder, .convite-form textarea::placeholder{ color: var(--texto-fraco); }
+  .convite-form input:focus, .convite-form textarea:focus{ outline: none; border-color: var(--ambar); box-shadow: 0 0 0 3px rgba(255,162,42,0.2); }
+  .convite-acoes{ margin: 18px -28px 0; border-top: 1px solid rgba(255,255,255,0.08); }
+  .convite-enviar{ width: 100%; padding: 17px; border: 0; background: none; cursor: pointer; font-family: var(--fonte-corpo); font-weight: 900; font-size: 1.02rem; color: var(--laranja); letter-spacing: 0.02em; }
+  .convite-enviar:hover{ background: rgba(255,102,42,0.1); }
+  .convite-agora-nao{ display:block; width: 100%; padding: 15px; border: 0; border-top: 1px solid rgba(255,255,255,0.08); border-radius: 0 0 26px 26px; background: none; cursor: pointer; font-family: var(--fonte-corpo); font-weight: 700; font-size: 0.95rem; color: var(--texto-suave); }
+  .convite-agora-nao:hover{ color: var(--branco); background: rgba(255,255,255,0.04); }
+  .convite-enviar:focus-visible, .convite-agora-nao:focus-visible{ outline: 3px solid var(--ambar); outline-offset: -3px; }
+  .convite-erro{ margin: 4px 0 0; font-size: 0.82rem; font-weight: 700; color: #FFB48F; }
+  .convite-erro:empty{ display:none; }
+  .convite-ok{ padding: 4px 0 26px; }
+  .convite-ok p{ color: var(--texto-suave); margin: 0 0 18px; }
+  .convite-ok .botao{ width: 100%; }
+  @media (max-width: 480px){ .convite-caixa{ padding: 60px 20px 0; } .convite-acoes{ margin: 16px -20px 0; } }
+
+  /* ============================================================
      DOCK FLUTUANTE: atalhos para todas as seções, sempre à mão
      ============================================================ */
   .dock{
@@ -1289,6 +1339,39 @@
   </section>
 
 </main>
+
+<!-- POP-UP "ANTES DE SAIR". EDITE os textos aqui; o comportamento está em configurarConvite(). -->
+<div class="convite" id="convite" hidden>
+  <div class="convite-fundo" data-fechar-convite></div>
+  <div class="convite-caixa" role="dialog" aria-modal="true" aria-labelledby="convite-titulo">
+    <span class="convite-foto"><img src="fotos/sobre.jpeg" alt=""></span>
+    <button type="button" class="convite-fechar" data-fechar-convite aria-label="Fechar">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div id="convite-etapa-form">
+      <span class="convite-tag">Próximo episódio</span>
+      <h2 id="convite-titulo">Vamos criar conteúdo que <em>gera resultado?</em></h2>
+      <p class="convite-sub">Conta rapidinho o que você precisa.<br>Entrega em até 7&nbsp;dias.</p>
+      <form class="convite-form" id="convite-form" novalidate>
+        <input type="text" name="nome" placeholder="Seu nome" aria-label="Seu nome" autocomplete="name" required>
+        <input type="text" name="marca" placeholder="Nome da marca" aria-label="Nome da marca" autocomplete="organization">
+        <input type="email" name="email" placeholder="Seu melhor e-mail" aria-label="Seu melhor e-mail" autocomplete="email" required>
+        <textarea name="objetivo" rows="3" placeholder="Objetivo da campanha" aria-label="Objetivo da campanha"></textarea>
+        <p class="convite-erro" id="convite-erro" role="alert"></p>
+        <div class="convite-acoes">
+          <button type="submit" class="convite-enviar">▶ Solicitar proposta</button>
+          <button type="button" class="convite-agora-nao" data-fechar-convite>Agora não</button>
+        </div>
+      </form>
+    </div>
+    <div class="convite-ok" id="convite-etapa-ok" hidden>
+      <span class="convite-tag">Gravando…</span>
+      <h2>Recebi! <em>Já já</em> te respondo.</h2>
+      <p>Sua mensagem chegou para mim. Se preferir agilizar, me chama também no WhatsApp.</p>
+      <a class="botao botao-laranja" id="convite-whatsapp" href="#" target="_blank" rel="noopener noreferrer" data-rastreio="convite_whatsapp">Chamar no WhatsApp</a>
+    </div>
+  </div>
+</div>
 
 <!-- DOCK FLUTUANTE: aparece depois da capa e leva a qualquer seção. -->
 <nav class="dock" id="dock" aria-label="Navegação rápida">
@@ -2537,6 +2620,96 @@
     })(performance.now());
   }
 
+  // Pop-up "antes de sair": aparece UMA vez por visita, depois de 25 segundos
+  // ou quando o mouse vai em direção ao "fechar" da aba (só no computador).
+  // Não aparece se a pessoa já enviou o formulário ou se outro vídeo/foto está aberto.
+  function configurarConvite(){
+    const convite = document.getElementById('convite');
+    const form = document.getElementById('convite-form');
+    const erro = document.getElementById('convite-erro');
+    const CHAVE = 'portfolio_convite_visto';
+    let ultimoFoco = null;
+    const jaViu = () => sessionStorage.getItem(CHAVE) || localStorage.getItem('portfolio_lead_enviado');
+    const outroModalAberto = () => !document.getElementById('video-lightbox').hidden
+      || document.querySelector('.cinema:not([hidden])') || document.body.style.overflow === 'hidden';
+
+    function abrir(motivo){
+      if(jaViu() || outroModalAberto()) return;
+      sessionStorage.setItem(CHAVE, '1');
+      ultimoFoco = document.activeElement;
+      convite.hidden = false;
+      document.body.style.overflow = 'hidden';
+      requestAnimationFrame(() => requestAnimationFrame(() => convite.classList.add('aberto')));
+      setTimeout(() => form.querySelector('input').focus({ preventScroll: true }), 350);
+      if(window.Rastreio) Rastreio.buttonClick('convite_aberto', { motivo });
+    }
+    function fechar(){
+      convite.classList.remove('aberto');
+      document.body.style.overflow = '';
+      setTimeout(() => { convite.hidden = true; }, 300);
+      if(ultimoFoco && ultimoFoco.focus) ultimoFoco.focus({ preventScroll: true });
+    }
+
+    setTimeout(() => abrir('tempo'), 25000);
+    if(window.matchMedia('(hover: hover) and (pointer: fine)').matches){
+      setTimeout(() => {
+        document.addEventListener('mouseout', (e) => {
+          if(!e.relatedTarget && e.clientY <= 4) abrir('saida');
+        });
+      }, 5000);
+    }
+
+    convite.addEventListener('click', (e) => {
+      if(e.target.closest('[data-fechar-convite]')){
+        if(window.Rastreio) Rastreio.buttonClick('convite_agora_nao');
+        fechar();
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if(convite.hidden) return;
+      if(e.key === 'Escape') fechar();
+      if(e.key === 'Tab'){
+        // mantém o foco dentro do pop-up
+        const focaveis = [...convite.querySelectorAll('input, textarea, button, a[href]')].filter(el => el.offsetParent !== null);
+        const primeiro = focaveis[0], ultimo = focaveis[focaveis.length - 1];
+        if(e.shiftKey && document.activeElement === primeiro){ e.preventDefault(); ultimo.focus(); }
+        else if(!e.shiftKey && document.activeElement === ultimo){ e.preventDefault(); primeiro.focus(); }
+      }
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const dados = Object.fromEntries(new FormData(form).entries());
+      const nome = (dados.nome || '').trim(), email = (dados.email || '').trim();
+      if(!nome || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+        erro.textContent = 'Preencha seu nome e um e-mail válido, por favor.';
+        return;
+      }
+      erro.textContent = '';
+      const botao = form.querySelector('.convite-enviar');
+      botao.disabled = true; botao.textContent = 'Enviando…';
+      const marca = (dados.marca || '').trim(), objetivo = (dados.objetivo || '').trim();
+      let ok = false;
+      try{
+        if(window.Rastreio){
+          const { error } = await Rastreio.lead({ name: nome, email, brand: marca || null, message: objetivo || '(sem objetivo informado)', source: 'popup' });
+          ok = !error;
+        }
+      } catch(_){ ok = false; }
+      const texto = `Olá, Tati! Sou ${nome}${marca ? ` da marca ${marca}` : ''}. Vi seu portfólio e quero uma proposta.${objetivo ? `\nObjetivo da campanha: ${objetivo}` : ''}\nMeu e-mail: ${email}`;
+      document.getElementById('convite-whatsapp').href = `https://wa.me/${CONFIG.contato.whatsappNumero}?text=${encodeURIComponent(texto)}`;
+      if(ok){
+        localStorage.setItem('portfolio_lead_enviado', '1');
+        document.getElementById('convite-etapa-form').hidden = true;
+        document.getElementById('convite-etapa-ok').hidden = false;
+        document.getElementById('convite-whatsapp').focus();
+      } else {
+        botao.disabled = false; botao.textContent = '▶ Solicitar proposta';
+        erro.innerHTML = `Não consegui enviar agora. <a href="${document.getElementById('convite-whatsapp').href}" target="_blank" rel="noopener noreferrer" style="color:var(--ambar);text-decoration:underline">Me chama no WhatsApp</a> que eu respondo rapidinho.`;
+      }
+    });
+  }
+
   function montarContato(){
     const whatsappUrl = `https://wa.me/${CONFIG.contato.whatsappNumero}?text=${encodeURIComponent('Olá, Tati! Vi seu portfólio e gostaria de conversar sobre uma parceria.')}`;
     const canais = [
@@ -2741,6 +2914,7 @@
     montarFeedbacks();
     configurarDock();
     configurarCeu();
+    configurarConvite();
     montarContato();
     montarRodape();
 
