@@ -374,7 +374,29 @@
   .sobre-coluna-fotos{ display:flex; flex-direction:column; align-items:center; text-align:center; }
   .sobre-coluna-fotos .sobre-galeria{ width: 100%; height: 450px; }
   .sobre-coluna-fotos .sobre-info-linha{ justify-content:center; margin: 0 0 14px 0; }
-  .sobre-coluna-fotos .sobre-marcas-linha{ max-width: 460px; margin: 0; }
+  /* Faixa de logos das marcas, passando em loop (pausa com o mouse) */
+  .marcas-faixa{ width: 100%; max-width: 520px; }
+  .marcas-rotulo{ margin: 4px 0 10px 0; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--texto-fraco); }
+  .marcas-trilho-wrap{
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+            mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  }
+  /* Passa para a direita (sentido contrário ao das fotos da galeria) */
+  .marcas-trilho{ display:flex; align-items:flex-start; width: max-content; padding: 4px 0; animation: marcas-rolar 30s linear infinite reverse; }
+  .marcas-trilho-wrap:hover .marcas-trilho{ animation-play-state: paused; }
+  .marca-item{ flex: none; width: 92px; display:flex; flex-direction:column; align-items:center; gap: 7px; }
+  .marca-logo{
+    width: 58px; height: 58px; border-radius: 50%; overflow: hidden; flex: none;
+    background: var(--painel-2); box-shadow: 0 0 0 2px rgba(255,255,255,0.14), 0 6px 16px rgba(0,0,0,0.35);
+    display:grid; place-items:center; transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .marca-item:hover .marca-logo{ transform: translateY(-3px); box-shadow: 0 0 0 2px var(--laranja), 0 8px 20px rgba(0,0,0,0.4); }
+  .marca-logo img{ width: 100%; height: 100%; object-fit: cover; }
+  .marca-inicial{ font-family: var(--fonte-titulo); font-weight: 800; font-size: 1.3rem; color: var(--ambar); }
+  .marca-nome{ font-size: 0.7rem; font-weight: 700; line-height: 1.2; color: var(--texto-suave); text-align: center; }
+  @keyframes marcas-rolar{ from{ transform: translateX(0); } to{ transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce){ .marcas-trilho{ animation: none; flex-wrap: wrap; justify-content: center; width: auto; } }
 
   @media (max-width: 1100px){ .sobre-galeria{ --escala-galeria: 0.85; } }
   @media (max-width: 900px){
@@ -804,7 +826,11 @@
               <span>UGC</span>
             </div>
           </div>
-          <p class="sobre-marcas-linha">Já criei conteúdos para marcas como: <span class="sobre-marcas">Domidona • Azulim • Sítio Estrela de Deus • Astra Fit • CRF Pilates • JC Estética • Miss Plus Ateliê</span>.</p>
+          <!-- Faixa de logos das marcas. EDITE AQUI: a lista fica em CONFIG.marcas. -->
+          <div class="marcas-faixa" id="marcas-faixa">
+            <p class="marcas-rotulo">Marcas que já confiaram no meu trabalho</p>
+            <div class="marcas-trilho-wrap"><div class="marcas-trilho" id="marcas-trilho"></div></div>
+          </div>
       </div>
       <div class="sobre-texto revelar">
         <span class="rotulo-secao" id="sobre-titulo"></span>
@@ -1075,6 +1101,19 @@
       `
     },
 
+    // EDITE AQUI: marcas que aparecem na faixa de logos (Sobre mim).
+    // "logo" aponta para uma imagem redonda em fotos/marcas/ (com as cores da marca);
+    // o "nome" aparece escrito embaixo. Sem "logo", aparece uma bolinha com a inicial.
+    marcas: [
+      { nome: "Domidona", logo: "fotos/marcas/domidona-redondo.png" },
+      { nome: "Azulim", logo: "fotos/marcas/azulim-redondo.png" },
+      { nome: "Sítio Estrela de Deus", logo: "fotos/marcas/sitio-estrela-de-deus-redondo.png" },
+      { nome: "Astra Fit", logo: "fotos/marcas/astra-fit-redondo.png" },
+      { nome: "CRF Pilates", logo: "fotos/marcas/crf-pilates-redondo.png" },
+      { nome: "JC Estética", logo: "fotos/marcas/jc-estetica-redondo.png" },
+      { nome: "Miss Plus Ateliê", logo: "fotos/marcas/miss-plus-atelie-redondo.png" }
+    ],
+
     // EDITE AQUI: categorias do filtro de portfólio (a primeira deve ser sempre "Todos")
     categorias: ["Todos", "Beleza", "Casa e Limpeza", "Pet"],
 
@@ -1329,6 +1368,22 @@
       });
     });
     return escolhida || CONFIG.campanha.padrao;
+  }
+
+  // Faixa de logos: a lista é duplicada para o loop ficar contínuo.
+  function montarMarcas(){
+    const item = m => `
+      <span class="marca-item">
+        <span class="marca-logo">${m.logo
+          ? `<img src="${m.logo}" alt="" loading="lazy" onerror="this.outerHTML='<span class=&quot;marca-inicial&quot;>${m.nome.charAt(0)}</span>'">`
+          : `<span class="marca-inicial">${m.nome.charAt(0)}</span>`}</span>
+        <span class="marca-nome">${m.nome}</span>
+      </span>`;
+    const trilho = document.getElementById('marcas-trilho');
+    trilho.innerHTML = CONFIG.marcas.map(item).join('') + CONFIG.marcas.map(item).join('');
+    // A segunda metade é só repetição visual: escondida dos leitores de tela.
+    [...trilho.children].slice(CONFIG.marcas.length).forEach(el => el.setAttribute('aria-hidden', 'true'));
+    document.getElementById('marcas-faixa').setAttribute('aria-label', 'Marcas: ' + CONFIG.marcas.map(m => m.nome).join(', '));
   }
 
   function montarSobre(){
@@ -1872,6 +1927,7 @@
     montarCabecalho();
     montarHero();
     montarSobre();
+    montarMarcas();
     montarAtalhosNichos();
     montarNichosVideos();
     montarPortfolio();
