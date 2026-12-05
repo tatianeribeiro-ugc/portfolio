@@ -297,7 +297,8 @@
      SOBRE ("A protagonista")
      ============================================================ */
   #sobre{ background: var(--fundo-2); }
-  .sobre-grid{ display:grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items:center; }
+  .sobre-grid{ display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 48px; align-items:center; }
+  .sobre-grid > *{ min-width: 0; }
   .sobre-texto h2.sobre-saudacao{ font-size: clamp(2rem, 4.2vw, 3rem); margin: 0 0 16px 0; }
   .sobre-nome-azul{ color: var(--branco); }
   .sobre-nome-laranja{ color: var(--ambar); }
@@ -402,7 +403,7 @@
 
   @media (max-width: 1100px){ .sobre-galeria{ --escala-galeria: 0.85; } }
   @media (max-width: 900px){
-    .sobre-grid{ grid-template-columns: 1fr; }
+    .sobre-grid{ grid-template-columns: minmax(0,1fr); }
     .sobre-texto{ order: 1; }
     .sobre-coluna-fotos{ order: 2; margin-top: 12px; }
     .sobre-coluna-fotos .sobre-galeria{ height: 430px; --escala-galeria: 0.85; }
