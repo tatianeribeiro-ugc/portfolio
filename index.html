@@ -733,6 +733,58 @@
   @media (max-width: 560px){ .fb-balao{ font-size: 0.95rem; } }
 
   /* ============================================================
+     CÉU ESTRELADO: estrelas delicadas no fundo das seções escuras
+     ============================================================ */
+  .com-ceu{ position: relative; }
+  .com-ceu > .container{ position: relative; z-index: 1; }
+  .ceu{ position:absolute; inset:0; width:100%; height:100%; z-index: 0; pointer-events: none; }
+
+  /* ============================================================
+     DOCK FLUTUANTE: atalhos para todas as seções, sempre à mão
+     ============================================================ */
+  .dock{
+    position: fixed; left: 50%; bottom: 18px; z-index: 900; display:flex; align-items:flex-end; gap: 8px; padding: 8px 10px;
+    border-radius: 22px; background: rgba(23,17,42,0.72); border: 1px solid rgba(255,255,255,0.12);
+    box-shadow: 0 18px 50px rgba(0,0,0,0.55); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    transform: translate(-50%, 140%); opacity: 0; transition: transform 0.45s cubic-bezier(.2,.9,.3,1.2), opacity 0.3s ease;
+  }
+  .dock.visivel{ transform: translate(-50%, 0); opacity: 1; }
+  .dock-item{
+    position: relative; width: 46px; height: 46px; border-radius: 13px; display:flex; align-items:center; justify-content:center; color: #fff;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.3), 0 4px 10px rgba(0,0,0,0.35);
+    transition: transform 0.22s cubic-bezier(.2,.9,.3,1.3);
+    transform-origin: bottom center;
+  }
+  .dock-item:hover, .dock-item:focus-visible{ transform: scale(1.22) translateY(-6px); }
+  .dock-item:focus-visible{ outline: 3px solid var(--ambar); outline-offset: 3px; }
+  .dock-item::after{ content:""; position:absolute; bottom: -6px; left: 50%; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: var(--branco); opacity: 0; transition: opacity 0.25s ease; }
+  .dock-item.ativo::after{ opacity: 1; }
+  .dock-dica{
+    position:absolute; bottom: calc(100% + 12px); left: 50%; transform: translateX(-50%) translateY(4px); white-space: nowrap; pointer-events: none;
+    padding: 5px 10px; border-radius: 8px; background: rgba(12,9,24,0.92); border: 1px solid rgba(255,255,255,0.12);
+    font-size: 0.74rem; font-weight: 800; color: var(--branco); opacity: 0; transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  .dock-item:hover .dock-dica, .dock-item:focus-visible .dock-dica{ opacity: 1; transform: translateX(-50%) translateY(0); }
+  .dock-sep{ width: 1px; align-self: stretch; margin: 4px 2px; background: rgba(255,255,255,0.15); }
+  .dock-c1{ background: linear-gradient(145deg, #6656A0, #3B2E6B); }
+  .dock-c2{ background: linear-gradient(145deg, #FFB347, #FF8A1F); }
+  .dock-c3{ background: linear-gradient(145deg, #FF7A45, #E8501A); }
+  .dock-c4{ background: linear-gradient(145deg, #FFC85C, #FFA22A); }
+  .dock-c5{ background: linear-gradient(145deg, #3A2F63, #1E1736); border: 1px solid rgba(255,255,255,0.14); }
+  .dock-c6{ background: linear-gradient(145deg, #8E7CD6, #5A4A9A); }
+  .dock-c7{ background: linear-gradient(145deg, #9BC63A, #6E9620); }
+  body.modal-aberto .dock{ display:none; }
+  @media (max-width: 560px){
+    .dock{ bottom: 10px; gap: 5px; padding: 6px 7px; border-radius: 18px; }
+    .dock-item{ width: 40px; height: 40px; border-radius: 11px; }
+    .dock-item svg{ width: 19px; height: 19px; }
+    .dock-sep{ display:none; }
+    .dock-dica{ display:none; }
+    .dock-item:hover{ transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce){ .dock, .dock-item{ transition: opacity 0.2s ease; } }
+
+  /* ============================================================
      CONTATO
      ============================================================ */
   #contato{
@@ -843,7 +895,7 @@
   /* ============================================================
      RODAPÉ
      ============================================================ */
-  .rodape{ background: #100B1F; color: var(--texto-suave); padding: 52px 0 28px 0; border-top: 1px solid var(--borda); }
+  .rodape{ background: #100B1F; color: var(--texto-suave); padding: 52px 0 96px 0; border-top: 1px solid var(--borda); }
   .rodape-topo{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap: 24px; padding-bottom: 28px; border-bottom: 1px solid var(--borda); }
   .rodape-logo{ font-family: var(--fonte-titulo); font-weight: 800; font-size: 1.5rem; text-transform: uppercase; color: var(--branco); }
   .rodape-logo em{ font-style: normal; color: var(--ambar); }
@@ -1238,6 +1290,18 @@
   </section>
 
 </main>
+
+<!-- DOCK FLUTUANTE: aparece depois da capa e leva a qualquer seção. -->
+<nav class="dock" id="dock" aria-label="Navegação rápida">
+  <a class="dock-item dock-c1" href="#topo" data-secao="topo" data-rastreio="dock_topo" aria-label="Início"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span class="dock-dica" aria-hidden="true">Início</span></a>
+  <a class="dock-item dock-c2" href="#sobre" data-secao="sobre" data-rastreio="dock_sobre" aria-label="Sobre mim"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span class="dock-dica" aria-hidden="true">Sobre mim</span></a>
+  <a class="dock-item dock-c3" href="#portfolio" data-secao="portfolio" data-rastreio="dock_portfolio" aria-label="Vídeos UGC"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg><span class="dock-dica" aria-hidden="true">Vídeos UGC</span></a>
+  <a class="dock-item dock-c4" href="#fotos" data-secao="fotos" data-rastreio="dock_fotos" aria-label="Fotos UGC"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span class="dock-dica" aria-hidden="true">Fotos UGC</span></a>
+  <a class="dock-item dock-c5" href="#feedbacks" data-secao="feedbacks" data-rastreio="dock_feedbacks" aria-label="Feedbacks"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.4l-5.2 2.7 1-5.8L3.5 9.2l5.9-.8z" fill="#FFA22A" stroke="#FFA22A"/></svg><span class="dock-dica" aria-hidden="true">Feedbacks</span></a>
+  <a class="dock-item dock-c6" href="#servicos" data-secao="servicos" data-rastreio="dock_servicos" aria-label="Planos e serviços"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span class="dock-dica" aria-hidden="true">Planos e serviços</span></a>
+  <span class="dock-sep" aria-hidden="true"></span>
+  <a class="dock-item dock-c7" href="#contato" data-secao="contato" data-rastreio="dock_contato" aria-label="Contato"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span class="dock-dica" aria-hidden="true">Contato</span></a>
+</nav>
 
 <!-- ============================================================
      10. RODAPÉ
@@ -2324,6 +2388,133 @@
     });
   }
 
+  // Dock flutuante: aparece depois da capa e marca a seção onde a pessoa está.
+  function configurarDock(){
+    const dock = document.getElementById('dock');
+    const itens = [...dock.querySelectorAll('.dock-item')];
+    const atualizar = () => {
+      dock.classList.toggle('visivel', window.scrollY > window.innerHeight * 0.6);
+      const linha = window.innerHeight * 0.35;
+      let atual = 'topo';
+      itens.forEach(it => {
+        const alvo = document.getElementById(it.dataset.secao);
+        if(alvo && alvo.getBoundingClientRect().top <= linha) atual = it.dataset.secao;
+      });
+      itens.forEach(it => it.classList.toggle('ativo', it.dataset.secao === atual));
+    };
+    window.addEventListener('scroll', atualizar, { passive: true });
+    window.addEventListener('resize', atualizar);
+    atualizar();
+  }
+
+  // Céu estrelado: um canvas atrás do conteúdo de cada seção escura. Poucas
+  // estrelas, de tamanhos e cores levemente diferentes, piscando devagar;
+  // algumas maiores com brilho em cruz e, de vez em quando, uma estrela cadente.
+  // Só anima a seção que está na tela (e fica parado para quem prefere menos movimento).
+  function configurarCeu(){
+    const parado = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const ceus = [];
+    ['sobre', 'portfolio', 'feedbacks', 'servicos', 'contato'].forEach(id => {
+      const secao = document.getElementById(id);
+      if(!secao) return;
+      secao.classList.add('com-ceu');
+      const canvas = document.createElement('canvas');
+      canvas.className = 'ceu';
+      canvas.setAttribute('aria-hidden', 'true');
+      secao.prepend(canvas);
+      ceus.push({ secao, canvas, ctx: canvas.getContext('2d'), estrelas: [], cadente: null, proxima: 4000 + Math.random() * 9000, visivel: false });
+    });
+
+    const CORES = ['255,255,255', '255,244,224', '226,232,255', '255,226,190'];
+    function semear(c){
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = c.secao.offsetWidth, h = c.secao.offsetHeight;
+      c.w = w; c.h = h; c.dpr = dpr;
+      c.canvas.width = w * dpr; c.canvas.height = h * dpr;
+      const total = Math.round(w * h / 11000);
+      c.estrelas = Array.from({ length: total }, () => {
+        const grande = Math.random() < 0.06;
+        return {
+          x: Math.random() * w, y: Math.random() * h,
+          r: grande ? 1.1 + Math.random() * 0.8 : 0.35 + Math.random() * 0.75,
+          base: grande ? 0.75 : 0.25 + Math.random() * 0.5,
+          vel: 0.4 + Math.random() * 1.4, fase: Math.random() * Math.PI * 2,
+          cor: CORES[Math.floor(Math.random() * CORES.length)], grande
+        };
+      });
+    }
+
+    function desenhar(c, t){
+      const { ctx, dpr } = c;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, c.w, c.h);
+      for(const s of c.estrelas){
+        const brilho = parado ? s.base : Math.max(0, s.base + Math.sin(t / 1000 * s.vel + s.fase) * (s.grande ? 0.35 : 0.3));
+        ctx.globalAlpha = brilho;
+        ctx.fillStyle = `rgb(${s.cor})`;
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+        if(s.grande){
+          // halo suave + brilho em cruz (efeito "estrela de cinema")
+          const g = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r * 6);
+          g.addColorStop(0, `rgba(${s.cor},${0.35 * brilho})`); g.addColorStop(1, `rgba(${s.cor},0)`);
+          ctx.globalAlpha = 1; ctx.fillStyle = g;
+          ctx.beginPath(); ctx.arc(s.x, s.y, s.r * 6, 0, Math.PI * 2); ctx.fill();
+          const tam = s.r * (5 + brilho * 6);
+          ctx.strokeStyle = `rgba(${s.cor},${0.55 * brilho})`; ctx.lineWidth = 0.6;
+          ctx.beginPath(); ctx.moveTo(s.x - tam, s.y); ctx.lineTo(s.x + tam, s.y); ctx.moveTo(s.x, s.y - tam); ctx.lineTo(s.x, s.y + tam); ctx.stroke();
+        }
+      }
+      ctx.globalAlpha = 1;
+      // estrela cadente rara
+      if(!parado){
+        if(!c.cadente && t > c.proxima){
+          c.cadente = { x: c.w * (0.2 + Math.random() * 0.7), y: c.h * Math.random() * 0.5, ini: t, dur: 900 };
+          c.proxima = t + 9000 + Math.random() * 14000;
+        }
+        if(c.cadente){
+          const k = (t - c.cadente.ini) / c.cadente.dur;
+          if(k >= 1){ c.cadente = null; }
+          else {
+            const dx = -260 * k, dy = 130 * k;
+            const x = c.cadente.x + dx, y = c.cadente.y + dy;
+            const g = ctx.createLinearGradient(x, y, x + 90, y - 45);
+            const a = Math.sin(k * Math.PI);
+            g.addColorStop(0, `rgba(255,255,255,${0.9 * a})`); g.addColorStop(1, 'rgba(255,255,255,0)');
+            ctx.strokeStyle = g; ctx.lineWidth = 1.3;
+            ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 90, y - 45); ctx.stroke();
+          }
+        }
+      }
+    }
+
+    ceus.forEach(semear);
+    let larguraAnterior = window.innerWidth;
+    window.addEventListener('resize', () => {
+      if(Math.abs(window.innerWidth - larguraAnterior) < 40) return;
+      larguraAnterior = window.innerWidth;
+      ceus.forEach(c => { semear(c); desenhar(c, performance.now()); });
+    });
+    // As seções mudam de altura (ex.: troca de nicho); re-semeia quando isso acontece.
+    if(window.ResizeObserver){
+      const ro = new ResizeObserver(entradas => entradas.forEach(e => {
+        const c = ceus.find(x => x.secao === e.target);
+        if(c && Math.abs(c.secao.offsetHeight - c.h) > 30){ semear(c); desenhar(c, performance.now()); }
+      }));
+      ceus.forEach(c => ro.observe(c.secao));
+    }
+
+    if(parado){ ceus.forEach(c => desenhar(c, 0)); return; }
+    const io = new IntersectionObserver(entradas => entradas.forEach(e => {
+      const c = ceus.find(x => x.secao === e.target);
+      if(c) c.visivel = e.isIntersecting;
+    }));
+    ceus.forEach(c => io.observe(c.secao));
+    (function quadro(t){
+      ceus.forEach(c => { if(c.visivel) desenhar(c, t); });
+      requestAnimationFrame(quadro);
+    })(performance.now());
+  }
+
   function montarContato(){
     const whatsappUrl = `https://wa.me/${CONFIG.contato.whatsappNumero}?text=${encodeURIComponent('Olá, Tati! Vi seu portfólio e gostaria de conversar sobre uma parceria.')}`;
     const canais = [
@@ -2526,6 +2717,8 @@
     montarPortfolio();
     montarServicos();
     montarFeedbacks();
+    configurarDock();
+    configurarCeu();
     montarContato();
     montarRodape();
 
