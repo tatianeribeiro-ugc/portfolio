@@ -416,15 +416,41 @@
   .portfolio-intro .texto-suave{ max-width: none; }
   .destaque-laranja-em{ color: var(--ambar); }
 
-  .atalhos-nichos{ display:flex; flex-wrap:wrap; gap: 10px; margin-bottom: 44px; }
-  .atalho-nicho{
-    padding: 9px 18px; border-radius: 100px;
-    border: 1.5px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.04);
-    font-weight: 800; font-size: 0.86rem; color: var(--texto);
-    transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+  /* Menu "Gêneros" (estilo Netflix): escolhe o nicho como quem escolhe o gênero */
+  .generos-barra{ position: relative; z-index: 30; display:flex; align-items:center; flex-wrap: wrap; gap: 14px 18px; margin-bottom: 40px; }
+  .generos-rotulo{ font-family: var(--fonte-titulo); font-size: 1.7rem; font-weight: 700; color: var(--branco); }
+  .generos-botao{
+    display:inline-flex; align-items:center; gap: 12px; padding: 10px 20px; border-radius: 100px; cursor: pointer;
+    border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.08);
+    font-family: var(--fonte-corpo); font-weight: 800; font-size: 0.98rem; color: var(--branco);
+    transition: background-color 0.25s ease, border-color 0.25s ease;
   }
-  .atalho-nicho:hover, .atalho-nicho:focus-visible{ background: var(--laranja); border-color: var(--laranja); color: var(--branco); }
-  .atalho-nicho:focus-visible{ outline: 3px solid var(--ambar); outline-offset: 2px; }
+  .generos-botao:hover, .generos-botao[aria-expanded="true"]{ background: rgba(255,255,255,0.16); border-color: rgba(255,255,255,0.4); }
+  .generos-botao:focus-visible{ outline: 3px solid var(--ambar); outline-offset: 2px; }
+  .generos-botao::after{ content:""; border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 7px solid currentColor; transition: transform 0.25s ease; }
+  .generos-botao[aria-expanded="true"]::after{ transform: rotate(180deg); }
+  .generos-limpar{ background: none; border: 0; cursor: pointer; font-family: var(--fonte-corpo); font-weight: 800; font-size: 0.86rem; color: var(--texto-suave); text-decoration: underline; text-underline-offset: 3px; }
+  .generos-limpar:hover{ color: var(--ambar); }
+  .generos-limpar[hidden]{ display:none; }
+  .generos-menu{
+    position:absolute; top: calc(100% + 8px); left: 0; min-width: min(520px, 92vw); padding: 14px 10px;
+    display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 2px 8px;
+    background: rgba(20,15,36,0.97); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.6); backdrop-filter: blur(8px);
+    opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+  }
+  .generos-menu.aberto{ opacity: 1; visibility: visible; transform: none; }
+  .genero-opcao{
+    display:flex; align-items:baseline; justify-content: space-between; gap: 10px; width: 100%; text-align: left;
+    padding: 12px 16px; border-radius: 8px; border: 0; background: none; cursor: pointer;
+    font-family: var(--fonte-corpo); font-weight: 800; font-size: 1.02rem; color: var(--branco);
+  }
+  .genero-opcao small{ font-size: 0.74rem; font-weight: 700; color: var(--texto-fraco); white-space: nowrap; }
+  .genero-opcao:hover, .genero-opcao:focus-visible{ background: rgba(255,255,255,0.08); outline: none; text-decoration: underline; text-underline-offset: 4px; }
+  .genero-opcao[aria-current="true"]{ color: var(--ambar); }
+  .genero-opcao-todos{ grid-column: 1 / -1; border-bottom: 1px solid rgba(255,255,255,0.08); border-radius: 8px 8px 0 0; margin-bottom: 6px; }
+  .nicho-videos-bloco.oculto{ display:none; }
+  @media (max-width: 560px){ .generos-menu{ grid-template-columns: minmax(0,1fr); min-width: 0; right: 0; } .generos-rotulo{ font-size: 1.4rem; } }
 
   .nicho-videos-bloco{ margin-bottom: 48px; scroll-margin-top: calc(var(--altura-campanha) + 96px); }
   .nicho-videos-bloco:last-child{ margin-bottom: 0; }
@@ -433,7 +459,6 @@
     font-family: var(--fonte-corpo); font-size: 0.74rem; font-weight: 800; letter-spacing: 0.08em;
     padding: 3px 9px; border-radius: 5px; background: var(--painel-2); color: var(--ambar);
   }
-  .video-nicho-contagem::after{ content:' vídeos'; }
 
   .carrossel-videos-wrap{ position:relative; }
   .carrossel-videos{
@@ -1010,7 +1035,12 @@
       <!-- Atalhos de navegação: só rolam até o nicho (âncora), não filtram nem
            escondem nada — todos os nichos continuam visíveis na lista abaixo.
            EDITE AQUI: gerados automaticamente a partir de CONFIG.videosPorNicho. -->
-      <div class="atalhos-nichos revelar" id="atalhos-nichos" aria-label="Ir direto para um nicho"></div>
+      <div class="generos-barra revelar" id="generos-barra">
+        <span class="generos-rotulo">Vídeos UGC</span>
+        <button type="button" class="generos-botao" id="generos-botao" aria-haspopup="true" aria-expanded="false" aria-controls="generos-menu">Nichos</button>
+        <button type="button" class="generos-limpar" id="generos-limpar" hidden>← Voltar aos destaques</button>
+        <div class="generos-menu" id="generos-menu" role="menu" aria-label="Escolha um nicho"></div>
+      </div>
 
       <!-- TODOS OS NICHOS DE VÍDEO, UM ABAIXO DO OUTRO (sem filtro/botões).
            EDITE AQUI: para adicionar/trocar vídeos, mexa em CONFIG.videosPorNicho.
@@ -1320,6 +1350,10 @@
     // "shorts/" ou "watch?v="). Opcionais em cada vídeo:
     //   titulo: "Sabonete Akmos"  -> nome que aparece no card ampliado (senão: "Episódio N")
     //   selo: "Novo"              -> etiqueta laranja no rodapé do card
+    // EDITE AQUI: os vídeos favoritos que aparecem primeiro, na fileira "Destaques".
+    // Use o código do YouTube de qualquer vídeo listado em videosPorNicho, na ordem desejada.
+    destaques: ["y3Jt-aE4x6g", "1unCG49vObc", "0i2ZFRrx0Cg", "3gEzz8Rir-k", "sE7yB0iLQ90", "rfsXdrQ3GWA", "Xsu33s_4CcE", "Owc3PnPbOkY", "uUZSQ7G8znE"],
+
     videosPorNicho: [
       {
         nicho: "beleza",
@@ -1646,10 +1680,55 @@
   // Monta os atalhos que só rolam a página até o nicho (âncora), sem filtrar
   // nem esconder nada — todos os nichos continuam sempre visíveis na lista.
   function montarAtalhosNichos(){
-    const container = document.getElementById('atalhos-nichos');
-    container.innerHTML = CONFIG.videosPorNicho.map(bloco => `
-      <a href="#nicho-${bloco.nicho}" class="atalho-nicho">${bloco.rotulo}</a>
+    const menu = document.getElementById('generos-menu');
+    const botao = document.getElementById('generos-botao');
+    const limpar = document.getElementById('generos-limpar');
+    const total = (CONFIG.destaques || []).length;
+    menu.innerHTML = `<button type="button" role="menuitem" class="genero-opcao genero-opcao-todos" data-nicho="" aria-current="true">★ Destaques <small>${total} vídeo${total === 1 ? '' : 's'}</small></button>`
+      + CONFIG.videosPorNicho.map(bloco => `
+      <button type="button" role="menuitem" class="genero-opcao" data-nicho="${bloco.nicho}">${bloco.rotulo} <small>${bloco.videos.length} vídeo${bloco.videos.length === 1 ? '' : 's'}</small></button>
     `).join('');
+
+    const abrir = (sim) => {
+      menu.classList.toggle('aberto', sim);
+      botao.setAttribute('aria-expanded', sim ? 'true' : 'false');
+      if(sim) (menu.querySelector('[aria-current="true"]') || menu.querySelector('button')).focus();
+    };
+    const escolher = (nicho) => {
+      document.querySelectorAll('.nicho-videos-bloco').forEach(el => {
+        el.classList.toggle('oculto', el.id !== `nicho-${nicho || 'destaques'}`);
+      });
+      document.querySelectorAll('.nicho-videos-bloco:not(.oculto) .carrossel-videos-wrap').forEach(wrap => {
+        wrap.querySelector('.carrossel-videos').scrollLeft = 0;
+        atualizarSetasCarrossel(wrap);
+      });
+      menu.querySelectorAll('.genero-opcao').forEach(op => op.setAttribute('aria-current', op.dataset.nicho === nicho ? 'true' : 'false'));
+      const bloco = CONFIG.videosPorNicho.find(b => b.nicho === nicho);
+      botao.textContent = bloco ? bloco.rotulo : 'Nichos';
+      limpar.hidden = !bloco;
+      if(window.Rastreio) Rastreio.buttonClick('nicho_genero', { nicho: nicho || 'destaques' });
+    };
+
+    botao.addEventListener('click', () => abrir(!menu.classList.contains('aberto')));
+    menu.addEventListener('click', (e) => {
+      const op = e.target.closest('.genero-opcao');
+      if(!op) return;
+      escolher(op.dataset.nicho);
+      abrir(false);
+      botao.focus();
+    });
+    limpar.addEventListener('click', () => escolher(''));
+    document.addEventListener('click', (e) => { if(!e.target.closest('#generos-barra')) abrir(false); });
+    document.addEventListener('keydown', (e) => {
+      if(e.key === 'Escape' && menu.classList.contains('aberto')){ abrir(false); botao.focus(); }
+    });
+    menu.addEventListener('keydown', (e) => {
+      if(e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+      e.preventDefault();
+      const ops = [...menu.querySelectorAll('.genero-opcao')];
+      const i = ops.indexOf(document.activeElement);
+      ops[(i + (e.key === 'ArrowDown' ? 1 : -1) + ops.length) % ops.length].focus();
+    });
   }
 
   // Monta TODOS os nichos empilhados (sem filtro): cada um com seu título +
@@ -1659,34 +1738,47 @@
   // EDITE AQUI: para adicionar/trocar um vídeo ou nicho, mexa em CONFIG.videosPorNicho acima.
   function montarNichosVideos(){
     const container = document.getElementById('nichos-videos');
-    container.innerHTML = CONFIG.videosPorNicho.map(bloco => `
-      <div class="nicho-videos-bloco revelar" id="nicho-${bloco.nicho}">
+    const card = (bloco, video, indice, selo) => `
+      <div class="video-item">
+        <button type="button" class="video-card" data-youtube="${video.youtubeId}" data-titulo="${bloco.rotulo} ${indice + 1}" data-nicho="${bloco.nicho}" data-indice="${indice}" aria-label="Assistir vídeo ${indice + 1} de ${bloco.rotulo}">
+          <img class="video-card-thumb" src="https://i.ytimg.com/vi/${video.youtubeId}/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${video.youtubeId}/sddefault.jpg'" alt="" loading="lazy">
+          <span class="video-card-play" aria-hidden="true">${ICONE_PLAY}</span>
+          <span class="video-card-rotulo-hover">▶ Assistir vídeo</span>
+        </button>
+        ${selo ? `<span class="video-card-selo">${selo}</span>` : ''}
+      </div>`;
+    const fileira = (id, titulo, contagem, descricao, cards, oculto) => `
+      <div class="nicho-videos-bloco revelar${oculto ? ' oculto' : ''}" id="nicho-${id}">
         <div class="video-nicho-cabeca">
-          <h3 class="video-nicho-titulo">${bloco.rotulo} <span class="video-nicho-contagem">${bloco.videos.length}</span></h3>
-          ${bloco.descricao ? `<p class="video-nicho-descricao">${bloco.descricao}</p>` : ''}
+          <h3 class="video-nicho-titulo">${titulo} <span class="video-nicho-contagem">${contagem} vídeo${contagem === 1 ? '' : 's'}</span></h3>
+          ${descricao ? `<p class="video-nicho-descricao">${descricao}</p>` : ''}
         </div>
         <div class="carrossel-videos-wrap">
-          <button type="button" class="carrossel-seta carrossel-seta-esq" aria-label="Vídeos anteriores de ${bloco.rotulo}" hidden>
+          <button type="button" class="carrossel-seta carrossel-seta-esq" aria-label="Vídeos anteriores de ${titulo}" hidden>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
           </button>
-          <div class="carrossel-videos">
-            ${bloco.videos.map((video, indice) => `
-              <div class="video-item">
-                <button type="button" class="video-card" data-youtube="${video.youtubeId}" data-titulo="${bloco.rotulo} ${indice + 1}" data-nicho="${bloco.nicho}" data-indice="${indice}" aria-label="Assistir vídeo ${indice + 1} de ${bloco.rotulo}">
-                  <img class="video-card-thumb" src="https://i.ytimg.com/vi/${video.youtubeId}/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${video.youtubeId}/sddefault.jpg'" alt="" loading="lazy">
-                  <span class="video-card-play" aria-hidden="true">${ICONE_PLAY}</span>
-                  <span class="video-card-rotulo-hover">▶ Assistir vídeo</span>
-                </button>
-                ${video.selo ? `<span class="video-card-selo">${video.selo}</span>` : ''}
-              </div>
-            `).join('')}
-          </div>
-          <button type="button" class="carrossel-seta carrossel-seta-dir" aria-label="Mais vídeos de ${bloco.rotulo}">
+          <div class="carrossel-videos">${cards}</div>
+          <button type="button" class="carrossel-seta carrossel-seta-dir" aria-label="Mais vídeos de ${titulo}">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
           </button>
         </div>
-      </div>
-    `).join('');
+      </div>`;
+
+    // Fileira "Destaques": cada favorito continua ligado ao seu nicho de origem
+    // (para o card ampliado mostrar as tags certas) e ganha o nome do nicho como selo.
+    const destaques = (CONFIG.destaques || []).map(id => {
+      for(const bloco of CONFIG.videosPorNicho){
+        const indice = bloco.videos.findIndex(v => v.youtubeId === id);
+        if(indice >= 0) return { bloco, video: bloco.videos[indice], indice };
+      }
+      return null;
+    }).filter(Boolean);
+
+    container.innerHTML =
+      fileira('destaques', 'Destaques', destaques.length, 'Meus vídeos favoritos, escolhidos a dedo. Quer ver um nicho específico? É só escolher em Nichos.',
+        destaques.map(d => card(d.bloco, d.video, d.indice, d.bloco.rotulo)).join(''), false)
+      + CONFIG.videosPorNicho.map(bloco => fileira(bloco.nicho, bloco.rotulo, bloco.videos.length, bloco.descricao,
+        bloco.videos.map((video, indice) => card(bloco, video, indice, video.selo)).join(''), true)).join('');
   }
 
   // Mostra/esconde as setas de UM carrossel, dependendo de quanto ainda dá para rolar.
