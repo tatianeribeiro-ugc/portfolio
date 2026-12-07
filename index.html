@@ -225,6 +225,8 @@
     background: rgba(255,255,255,0.06);
   }
   .hero-selo-top10{ background: var(--laranja); color: var(--branco); border-color: var(--laranja); }
+  .hero-selo-ano{ color: var(--ambar); border-color: rgba(255,162,42,0.6); background: rgba(255,162,42,0.1); }
+  .hero-selo-hd{ color: var(--branco); border-color: rgba(255,255,255,0.75); background: transparent; letter-spacing: 0.08em; }
   .hero-selo-relevante{ color: #A9D44A; border-color: var(--verde); background: rgba(130,172,38,0.12); }
 
   .hero-nome{
@@ -452,6 +454,24 @@
   .genero-opcao:hover, .genero-opcao:focus-visible{ background: rgba(255,255,255,0.08); outline: none; text-decoration: underline; text-underline-offset: 4px; }
   .genero-opcao[aria-current="true"]{ color: var(--ambar); }
   .genero-opcao-todos{ grid-column: 1 / -1; border-bottom: 1px solid rgba(255,255,255,0.08); border-radius: 8px 8px 0 0; margin-bottom: 6px; }
+  .generos-chips{ display:flex; flex-wrap: wrap; gap: 10px; }
+  .genero-chip{
+    display:inline-flex; align-items:center; gap: 8px; padding: 9px 18px; border-radius: 100px; cursor: pointer;
+    border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.06);
+    font-family: var(--fonte-corpo); font-weight: 800; font-size: 0.9rem; color: var(--texto);
+    transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+  }
+  .genero-chip small{ font-size: 0.72rem; font-weight: 800; color: var(--texto-fraco); transition: color 0.25s ease; }
+  .genero-chip:hover{ background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.45); transform: translateY(-1px); }
+  .genero-chip:focus-visible{ outline: 3px solid var(--ambar); outline-offset: 2px; }
+  .genero-chip[aria-pressed="true"]{ background: var(--branco); border-color: var(--branco); color: var(--fundo); }
+  .genero-chip[aria-pressed="true"] small{ color: rgba(23,17,42,0.6); }
+  .genero-chip-destaques[aria-pressed="false"]{ border-color: rgba(255,162,42,0.6); color: var(--ambar); }
+  @media (max-width: 700px){
+    .generos-chips{ flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -20px; padding: 2px 20px 6px; width: calc(100% + 40px); }
+    .generos-chips::-webkit-scrollbar{ display:none; }
+    .genero-chip{ flex-shrink: 0; }
+  }
   .nicho-videos-bloco.oculto{ display:none; }
   @media (max-width: 560px){ .generos-menu{ grid-template-columns: minmax(0,1fr); min-width: 0; right: 0; } .generos-rotulo{ font-size: 1.4rem; } }
 
@@ -1099,8 +1119,9 @@
       <div class="hero-texto revelar">
         <div class="hero-selos">
           <span class="hero-selo hero-selo-top10">TOP 10</span>
-          <span class="hero-selo hero-selo-relevante">98% RELEVANTE</span>
+          <span class="hero-selo hero-selo-ano" id="hero-selo-ano">2027</span>
           <span class="hero-selo">SÉRIE UGC</span>
+          <span class="hero-selo hero-selo-hd">4K</span>
         </div>
         <h1 class="hero-nome" id="hero-titulo"></h1>
         <p class="hero-estrelando">Estrelando: <b>TATI RIBEIRO</b> · UGC Creator &amp; Criadora de Conteúdo</p>
@@ -1192,9 +1213,7 @@
            EDITE AQUI: gerados automaticamente a partir de CONFIG.videosPorNicho. -->
       <div class="generos-barra revelar" id="generos-barra">
         <span class="generos-rotulo">Vídeos UGC</span>
-        <button type="button" class="generos-botao" id="generos-botao" aria-haspopup="true" aria-expanded="false" aria-controls="generos-menu">Nichos</button>
-        <button type="button" class="generos-limpar" id="generos-limpar" hidden>← Voltar aos destaques</button>
-        <div class="generos-menu" id="generos-menu" role="menu" aria-label="Escolha um nicho"></div>
+        <div class="generos-chips" id="generos-chips" role="group" aria-label="Escolha um nicho"></div>
       </div>
 
       <!-- TODOS OS NICHOS DE VÍDEO, UM ABAIXO DO OUTRO (sem filtro/botões).
@@ -1352,7 +1371,7 @@
     <div id="convite-etapa-form">
       <span class="convite-tag">Próximo episódio</span>
       <h2 id="convite-titulo">Vamos criar conteúdo que <em>gera resultado?</em></h2>
-      <p class="convite-sub">Conta rapidinho o que você precisa.<br>Entrega em até 7&nbsp;dias.</p>
+      <p class="convite-sub">Conta rapidinho o que você precisa.</p>
       <form class="convite-form" id="convite-form" novalidate>
         <input type="text" name="nome" placeholder="Seu nome" aria-label="Seu nome" autocomplete="name" required>
         <input type="text" name="marca" placeholder="Nome da marca" aria-label="Nome da marca" autocomplete="organization">
@@ -1485,7 +1504,6 @@
       complementos: [
         "🎬 Vídeos UGC, fotos e roteiros sob medida",
         "⚡ Resposta rapidinha pelo WhatsApp",
-        "🚀 Entrega em até 7 dias",
         "✨ Conteúdo real que conecta e vende",
         "📲 Criativos prontos para o feed e para os Ads"
       ],
@@ -1530,7 +1548,6 @@
       tituloHtml: "TATI<span class=\"hero-nome-laranja\">RIBEIRO</span>",
       subtitulo: "Conteúdo gerado por usuária que parece conversa de amiga e vende com verdade. Família, saúde e rotina real: roteiro, gravação e edição num só lugar, feito pra performar no feed e nos Ads.",
       infoLinha: "Campinas/SP  •  Nutricionista  •  34 anos",
-      diferencial: "Entrega em até 7 dias",
       ticker: ["UGC de conversão", "Criativos pra Ads", "Roteiros que vendem", "Fotos lifestyle", "Família & rotina", "Alimentação saudável", "Conteúdo e-commerce", "Bem-estar"]
     },
 
@@ -1828,6 +1845,7 @@
   function montarHero(){
     document.getElementById('hero-titulo').innerHTML = CONFIG.hero.tituloHtml;
     document.getElementById('hero-subtitulo').textContent = CONFIG.hero.subtitulo;
+    document.getElementById('hero-selo-ano').textContent = new Date().getFullYear() + (new Date().getMonth() >= 9 ? 1 : 0);
     document.getElementById('hero-diferencial').innerHTML = CONFIG.hero.diferencial ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>${CONFIG.hero.diferencial}` : '';
     document.getElementById('hero-info-linha').innerHTML = CONFIG.hero.infoLinha.split('•')
       .map(parte => `<span>${parte.trim()}</span>`).join('<span class="sep" aria-hidden="true">•</span>');
@@ -1937,22 +1955,18 @@
 
   // Monta os atalhos que só rolam a página até o nicho (âncora), sem filtrar
   // nem esconder nada — todos os nichos continuam sempre visíveis na lista.
+  // Fileira de nichos sempre visível (estilo "gêneros" de streaming).
+  // "Destaques" vem marcado; clicar num nicho mostra só os vídeos dele.
   function montarAtalhosNichos(){
-    const menu = document.getElementById('generos-menu');
-    const botao = document.getElementById('generos-botao');
-    const limpar = document.getElementById('generos-limpar');
-    const total = (CONFIG.destaques || []).length;
-    menu.innerHTML = `<button type="button" role="menuitem" class="genero-opcao genero-opcao-todos" data-nicho="" aria-current="true">★ Destaques <small>${total} vídeo${total === 1 ? '' : 's'}</small></button>`
-      + CONFIG.videosPorNicho.map(bloco => `
-      <button type="button" role="menuitem" class="genero-opcao" data-nicho="${bloco.nicho}">${bloco.rotulo} <small>${bloco.videos.length} vídeo${bloco.videos.length === 1 ? '' : 's'}</small></button>
-    `).join('');
+    const chips = document.getElementById('generos-chips');
+    const contagem = (n) => `<small>${n}</small>`;
+    chips.innerHTML = `<button type="button" class="genero-chip genero-chip-destaques" data-nicho="" aria-pressed="true">★ Destaques ${contagem((CONFIG.destaques || []).length)}</button>`
+      + CONFIG.videosPorNicho.map(bloco => `<button type="button" class="genero-chip" data-nicho="${bloco.nicho}" aria-pressed="false">${bloco.rotulo} ${contagem(bloco.videos.length)}</button>`).join('');
 
-    const abrir = (sim) => {
-      menu.classList.toggle('aberto', sim);
-      botao.setAttribute('aria-expanded', sim ? 'true' : 'false');
-      if(sim) (menu.querySelector('[aria-current="true"]') || menu.querySelector('button')).focus();
-    };
-    const escolher = (nicho) => {
+    chips.addEventListener('click', (e) => {
+      const chip = e.target.closest('.genero-chip');
+      if(!chip) return;
+      const nicho = chip.dataset.nicho;
       document.querySelectorAll('.nicho-videos-bloco').forEach(el => {
         el.classList.toggle('oculto', el.id !== `nicho-${nicho || 'destaques'}`);
       });
@@ -1960,32 +1974,9 @@
         wrap.querySelector('.carrossel-videos').scrollLeft = 0;
         atualizarSetasCarrossel(wrap);
       });
-      menu.querySelectorAll('.genero-opcao').forEach(op => op.setAttribute('aria-current', op.dataset.nicho === nicho ? 'true' : 'false'));
-      const bloco = CONFIG.videosPorNicho.find(b => b.nicho === nicho);
-      botao.textContent = bloco ? bloco.rotulo : 'Nichos';
-      limpar.hidden = !bloco;
+      chips.querySelectorAll('.genero-chip').forEach(c => c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'));
+      chip.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
       if(window.Rastreio) Rastreio.buttonClick('nicho_genero', { nicho: nicho || 'destaques' });
-    };
-
-    botao.addEventListener('click', () => abrir(!menu.classList.contains('aberto')));
-    menu.addEventListener('click', (e) => {
-      const op = e.target.closest('.genero-opcao');
-      if(!op) return;
-      escolher(op.dataset.nicho);
-      abrir(false);
-      botao.focus();
-    });
-    limpar.addEventListener('click', () => escolher(''));
-    document.addEventListener('click', (e) => { if(!e.target.closest('#generos-barra')) abrir(false); });
-    document.addEventListener('keydown', (e) => {
-      if(e.key === 'Escape' && menu.classList.contains('aberto')){ abrir(false); botao.focus(); }
-    });
-    menu.addEventListener('keydown', (e) => {
-      if(e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
-      e.preventDefault();
-      const ops = [...menu.querySelectorAll('.genero-opcao')];
-      const i = ops.indexOf(document.activeElement);
-      ops[(i + (e.key === 'ArrowDown' ? 1 : -1) + ops.length) % ops.length].focus();
     });
   }
 
@@ -2033,7 +2024,7 @@
     }).filter(Boolean);
 
     container.innerHTML =
-      fileira('destaques', 'Destaques', destaques.length, 'Meus vídeos favoritos, escolhidos a dedo. Quer ver um nicho específico? É só escolher em Nichos.',
+      fileira('destaques', 'Destaques', destaques.length, 'Meus vídeos favoritos, escolhidos a dedo. Quer ver um nicho específico? É só escolher acima.',
         destaques.map(d => card(d.bloco, d.video, d.indice, d.bloco.rotulo)).join(''), false)
       + CONFIG.videosPorNicho.map(bloco => fileira(bloco.nicho, bloco.rotulo, bloco.videos.length, bloco.descricao,
         bloco.videos.map((video, indice) => card(bloco, video, indice, video.selo)).join(''), true)).join('');
