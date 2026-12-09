@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Tati Ribeiro · Links</title>
+<meta name="description" content="Tati Ribeiro, creator UGC. Portfólio, WhatsApp, e-mail e redes sociais.">
+<meta name="theme-color" content="#17112A">
+<meta property="og:title" content="Tati Ribeiro · Creator UGC">
+<meta property="og:description" content="Portfólio, contato e redes sociais.">
+<meta property="og:image" content="https://tatiribeirougc.com.br/fotos/avatar.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,800;1,9..144,600&family=Nunito:wght@600;700;800;900&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --fundo:#17112A; --fundo-2:#1E1736; --painel:#261D45; --painel-2:#30265A;
+    --roxo:#4F3F84; --roxo-claro:#6656A0; --ambar:#FFA22A; --laranja:#FF662A; --laranja-escuro:#E8501A;
+    --verde:#82AC26; --texto:#F6F2FF; --texto-fraco:#B9B0D6;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html,body{ min-height:100%; }
+  body{
+    font-family:'Nunito',system-ui,sans-serif; color:var(--texto);
+    background:radial-gradient(120% 60% at 50% 0%, #2B2150 0%, var(--fundo) 60%) fixed, var(--fundo);
+    -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  }
+  a{ color:inherit; text-decoration:none; }
+  canvas.ceu{ position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:0; }
+
+  /* Faixa rotativa */
+  .faixa{ position:relative; z-index:2; background:linear-gradient(90deg,var(--laranja-escuro),var(--laranja),var(--ambar)); color:#fff; font-weight:800; font-size:.82rem; overflow:hidden; white-space:nowrap; }
+  .faixa-trilho{ display:inline-flex; padding:9px 0; animation:passa 28s linear infinite; }
+  .faixa-trilho span{ padding:0 18px; }
+  .faixa-trilho i{ font-style:normal; opacity:.75; }
+  @keyframes passa{ to{ transform:translateX(-50%); } }
+
+  main{ position:relative; z-index:1; width:100%; max-width:480px; margin:0 auto; padding:34px 20px 40px; }
+
+  /* Perfil */
+  .perfil{ text-align:center; }
+  .avatar{ position:relative; width:118px; height:118px; margin:0 auto 16px; }
+  .avatar img{ width:100%; height:100%; object-fit:cover; border-radius:22px; border:3px solid var(--laranja); box-shadow:0 12px 40px rgba(255,102,42,.35); display:block; }
+  .avatar .aovivo{ position:absolute; left:50%; bottom:-10px; transform:translateX(-50%); background:var(--laranja); color:#fff; font-size:.64rem; font-weight:900; letter-spacing:.14em; padding:3px 9px; border-radius:6px; display:flex; align-items:center; gap:5px; white-space:nowrap; }
+  .aovivo::before{ content:""; width:6px; height:6px; border-radius:50%; background:#fff; animation:pulsa 1.4s ease-in-out infinite; }
+  @keyframes pulsa{ 50%{ opacity:.25; } }
+  h1{ font-family:'Fraunces',serif; font-weight:800; font-size:2rem; line-height:1.1; margin-top:8px; }
+  h1 em{ font-style:italic; font-weight:600; color:var(--ambar); }
+  .sub{ color:var(--texto-fraco); font-weight:700; margin-top:6px; font-size:.98rem; }
+  .selos{ display:flex; justify-content:center; flex-wrap:wrap; gap:7px; margin-top:14px; font-size:.7rem; font-weight:900; letter-spacing:.06em; }
+  .selos span{ padding:3px 8px; border-radius:5px; }
+  .selo-top{ background:var(--laranja); color:#fff; }
+  .selo-ano{ color:var(--ambar); border:1.5px solid var(--ambar); }
+  .selo-serie{ background:rgba(255,255,255,.1); color:#fff; }
+  .selo-4k{ border:1.5px solid #fff; color:#fff; }
+
+  /* Destaque: portfólio */
+  .rotulo{ font-family:'Caveat',cursive; font-size:1.35rem; color:var(--ambar); margin:30px 0 8px 4px; }
+  .destaque{ position:relative; display:block; border-radius:18px; overflow:hidden; aspect-ratio:16/10; background:var(--painel); box-shadow:0 18px 50px rgba(0,0,0,.45); border:1px solid rgba(255,255,255,.08); transition:transform .25s, box-shadow .25s; }
+  .destaque img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 30%; transition:transform .6s; }
+  .destaque::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(23,17,42,0) 25%, rgba(23,17,42,.55) 55%, rgba(23,17,42,.96) 100%); }
+  .destaque:hover{ transform:translateY(-3px); box-shadow:0 24px 60px rgba(255,102,42,.28); }
+  .destaque:hover img{ transform:scale(1.05); }
+  .destaque-conteudo{ position:absolute; left:18px; right:18px; bottom:16px; z-index:1; }
+  .destaque-tag{ display:inline-block; background:var(--laranja); color:#fff; font-size:.66rem; font-weight:900; letter-spacing:.14em; padding:3px 8px; border-radius:5px; }
+  .destaque h2{ font-family:'Fraunces',serif; font-size:1.6rem; font-weight:800; margin:8px 0 4px; }
+  .destaque p{ color:var(--texto-fraco); font-weight:700; font-size:.9rem; }
+  .destaque-acoes{ display:flex; align-items:center; gap:10px; margin-top:12px; }
+  .btn-play{ display:inline-flex; align-items:center; gap:8px; background:#fff; color:var(--fundo); font-weight:900; padding:9px 16px; border-radius:8px; font-size:.92rem; }
+  .barra{ flex:1; height:4px; background:rgba(255,255,255,.2); border-radius:4px; overflow:hidden; }
+  .barra i{ display:block; height:100%; width:30%; background:var(--laranja); border-radius:4px; animation:progresso 6s ease-in-out infinite; }
+  @keyframes progresso{ 0%{ width:8%; } 100%{ width:100%; } }
+
+  /* Episódios */
+  .episodios{ display:grid; gap:12px; }
+  .ep{ display:flex; align-items:center; gap:14px; padding:12px 14px 12px 12px; border-radius:14px; background:linear-gradient(135deg, rgba(48,38,90,.92), rgba(38,29,69,.92)); border:1px solid rgba(255,255,255,.08); transition:transform .2s, border-color .2s, background .2s; }
+  .ep:hover{ transform:translateX(4px); border-color:rgba(255,162,42,.55); background:linear-gradient(135deg, rgba(58,46,108,.95), rgba(44,34,80,.95)); }
+  .ep-num{ font-family:'Fraunces',serif; font-weight:800; font-size:2rem; line-height:1; width:34px; text-align:center; color:transparent; -webkit-text-stroke:1.5px var(--roxo-claro); flex-shrink:0; }
+  .ep-icone{ width:46px; height:46px; border-radius:12px; display:grid; place-items:center; flex-shrink:0; color:#fff; }
+  .ep-whats .ep-icone{ background:linear-gradient(135deg,#25D366,#128C7E); }
+  .ep-email .ep-icone{ background:linear-gradient(135deg,var(--ambar),var(--laranja)); }
+  .ep-bora .ep-icone{ background:linear-gradient(135deg,var(--roxo-claro),var(--roxo)); }
+  .ep-texto{ flex:1; min-width:0; }
+  .ep-texto strong{ display:block; font-weight:900; font-size:1.02rem; }
+  .ep-texto small{ display:block; color:var(--texto-fraco); font-weight:700; font-size:.8rem; margin-top:2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .ep-seta{ width:32px; height:32px; border-radius:50%; border:1.5px solid rgba(255,255,255,.35); display:grid; place-items:center; flex-shrink:0; transition:background .2s, border-color .2s; }
+  .ep:hover .ep-seta{ background:var(--laranja); border-color:var(--laranja); }
+
+  /* Redes */
+  .redes{ display:flex; justify-content:center; gap:14px; margin-top:30px; }
+  .rede{ display:flex; align-items:center; gap:8px; padding:10px 16px; border-radius:999px; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.12); font-weight:800; font-size:.86rem; transition:background .2s, transform .2s; }
+  .rede:hover{ background:rgba(255,255,255,.14); transform:translateY(-2px); }
+
+  footer{ text-align:center; margin-top:34px; color:var(--texto-fraco); font-size:.78rem; font-weight:700; }
+  footer b{ color:var(--ambar); }
+
+  .entra{ opacity:0; transform:translateY(14px); animation:entra .6s cubic-bezier(.2,.7,.2,1) forwards; }
+  @keyframes entra{ to{ opacity:1; transform:none; } }
+  @media (prefers-reduced-motion: reduce){
+    .entra{ animation:none; opacity:1; transform:none; }
+    .faixa-trilho, .barra i, .aovivo::before{ animation:none; }
+  }
+</style>
+</head>
+<body>
+<canvas class="ceu" aria-hidden="true"></canvas>
+
+<div class="faixa" aria-label="Agenda aberta para novas campanhas">
+  <div class="faixa-trilho" aria-hidden="true" id="faixa"></div>
+</div>
+
+<main>
+  <section class="perfil">
+    <div class="avatar entra">
+      <img src="fotos/avatar.jpg" alt="Tati Ribeiro">
+      <span class="aovivo">AGENDA ABERTA</span>
+    </div>
+    <h1 class="entra" style="animation-delay:.08s">Tati <em>Ribeiro</em></h1>
+    <p class="sub entra" style="animation-delay:.14s">UGC Creator &amp; Emagrecimento</p>
+    <div class="selos entra" style="animation-delay:.2s">
+      <span class="selo-top">TOP 10</span>
+      <span class="selo-ano" id="selo-ano">2026</span>
+      <span class="selo-serie">SÉRIE UGC</span>
+      <span class="selo-4k">4K</span>
+    </div>
+  </section>
+
+  <p class="rotulo entra" style="animation-delay:.26s">Em destaque</p>
+  <a class="destaque entra" style="animation-delay:.3s" href="https://tatiribeirougc.com.br/" data-link="portfolio">
+    <img src="fotos/sobre-trabalho.jpg" alt="">
+    <div class="destaque-conteudo">
+      <span class="destaque-tag">NOVA TEMPORADA</span>
+      <h2>Portfólio UGC</h2>
+      <p>Vídeos, fotos e feedbacks de marcas reais.</p>
+      <div class="destaque-acoes">
+        <span class="btn-play"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>Assistir</span>
+        <span class="barra" aria-hidden="true"><i></i></span>
+      </div>
+    </div>
+  </a>
+
+  <p class="rotulo entra" style="animation-delay:.36s">Próximos episódios</p>
+  <div class="episodios">
+    <a class="ep ep-whats entra" style="animation-delay:.4s" href="https://wa.me/5519974198574?text=Ol%C3%A1%2C%20Tati!%20Vim%20pelo%20seu%20Instagram." target="_blank" rel="noopener" data-link="whatsapp">
+      <span class="ep-num">1</span>
+      <span class="ep-icone"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8 8 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.8.4 3.6 3.6 0 0 0-1.1 2.6 6.2 6.2 0 0 0 1.3 3.3 14 14 0 0 0 5.5 4.8c2 .9 2.8.9 3.8.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.3zM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm8.4-18.2A11.8 11.8 0 0 0 1.8 17.8L.1 24l6.4-1.7a11.8 11.8 0 0 0 5.6 1.4A11.8 11.8 0 0 0 20.4 3.6z"/></svg></span>
+      <span class="ep-texto"><strong>Conversar no WhatsApp</strong><small>Resposta rapidinha</small></span>
+      <span class="ep-seta"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+    </a>
+    <a class="ep ep-email entra" style="animation-delay:.46s" href="mailto:contatougc.tatiribeiro@gmail.com" data-link="email">
+      <span class="ep-num">2</span>
+      <span class="ep-icone"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+      <span class="ep-texto"><strong>E-mail</strong><small>contatougc.tatiribeiro@gmail.com</small></span>
+      <span class="ep-seta"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+    </a>
+    <a class="ep ep-bora entra" style="animation-delay:.52s" href="https://www.instagram.com/bora.bibliar/" target="_blank" rel="noopener" data-link="bora_bibliar">
+      <span class="ep-num">3</span>
+      <span class="ep-icone"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg></span>
+      <span class="ep-texto"><strong>Bora Bibliar</strong><small>@bora.bibliar no Instagram</small></span>
+      <span class="ep-seta"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+    </a>
+  </div>
+
+  <div class="redes entra" style="animation-delay:.6s">
+    <a class="rede" href="https://instagram.com/by.tatiribeiro" target="_blank" rel="noopener" data-link="instagram" aria-label="Instagram @by.tatiribeiro">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Instagram
+    </a>
+    <a class="rede" href="https://www.tiktok.com/@ugc.tatiribeiro" target="_blank" rel="noopener" data-link="tiktok" aria-label="TikTok @ugc.tatiribeiro">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-1.8-2.5V9.7a5.7 5.7 0 1 0 4.9 5.7V9a7.4 7.4 0 0 0 4.3 1.4V7.3a4.3 4.3 0 0 1-3.2-1.5z"/></svg>TikTok
+    </a>
+  </div>
+
+  <footer>Feito com <b>▶</b> por Tati Ribeiro · <span id="ano"></span></footer>
+</main>
+
+<script src="js/tracking.js"></script>
+<script>
+  // Selo do ano (a partir de outubro já mostra o ano seguinte, como no portfólio)
+  (function(){
+    const d = new Date();
+    document.getElementById('selo-ano').textContent = d.getFullYear() + (d.getMonth() >= 9 ? 1 : 0);
+    document.getElementById('ano').textContent = d.getFullYear();
+  })();
+
+  // Faixa rotativa
+  (function(){
+    const frases = ['📅 <b>Agenda aberta para novas campanhas</b>', '🎬 Vídeos UGC, fotos e roteiros sob medida', '⚡ Resposta rapidinha pelo WhatsApp', '📅 <b>Agenda aberta para novas campanhas</b>', '✨ Conteúdo real que conecta e vende', '📲 Criativos prontos para o feed e para os Ads'];
+    const grupo = frases.map(f => `<span>${f}</span><i>✦</i>`).join('');
+    document.getElementById('faixa').innerHTML = grupo + grupo;
+  })();
+
+  // Rastreio de cliques (aparece no painel)
+  document.querySelectorAll('[data-link]').forEach(a => a.addEventListener('click', () => {
+    if(window.Rastreio) Rastreio.buttonClick('links_' + a.dataset.link);
+  }));
+
+  // Céu estrelado
+  (function(){
+    const canvas = document.querySelector('canvas.ceu');
+    const ctx = canvas.getContext('2d');
+    const parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const cores = ['255,255,255','255,226,190','214,206,255','255,190,140'];
+    let estrelas = [], cadente = null, proximaCadente = 4000 + Math.random()*8000, w, h, dpr;
+    function semear(){
+      dpr = Math.min(devicePixelRatio || 1, 2);
+      w = innerWidth; h = innerHeight;
+      canvas.width = w*dpr; canvas.height = h*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+      const n = Math.round(w*h/9000);
+      estrelas = Array.from({length:n}, () => ({
+        x:Math.random()*w, y:Math.random()*h, r:Math.random()*1.1+.3,
+        cor:cores[Math.floor(Math.random()*cores.length)], fase:Math.random()*6.28,
+        vel:.6+Math.random()*1.6, grande:Math.random()<.06
+      }));
+    }
+    function desenhar(t){
+      ctx.clearRect(0,0,w,h);
+      for(const e of estrelas){
+        const a = parado ? .7 : .35 + .65*Math.abs(Math.sin(e.fase + t/1000*e.vel));
+        ctx.fillStyle = `rgba(${e.cor},${a})`;
+        ctx.beginPath(); ctx.arc(e.x,e.y,e.grande?e.r+.7:e.r,0,6.28); ctx.fill();
+        if(e.grande){
+          const g = ctx.createRadialGradient(e.x,e.y,0,e.x,e.y,9);
+          g.addColorStop(0,`rgba(${e.cor},${a*.45})`); g.addColorStop(1,'rgba(0,0,0,0)');
+          ctx.fillStyle = g; ctx.beginPath(); ctx.arc(e.x,e.y,9,0,6.28); ctx.fill();
+          ctx.strokeStyle = `rgba(${e.cor},${a*.6})`; ctx.lineWidth = .7;
+          ctx.beginPath(); ctx.moveTo(e.x-8*a,e.y); ctx.lineTo(e.x+8*a,e.y); ctx.moveTo(e.x,e.y-8*a); ctx.lineTo(e.x,e.y+8*a); ctx.stroke();
+        }
+      }
+      if(!parado){
+        if(!cadente && t > proximaCadente){ cadente = { x:Math.random()*w*.7, y:Math.random()*h*.4, vida:0 }; }
+        if(cadente){
+          cadente.vida += 16; const p = cadente.vida/900;
+          const x = cadente.x + p*260, y = cadente.y + p*130;
+          const g = ctx.createLinearGradient(x-90,y-45,x,y);
+          g.addColorStop(0,'rgba(255,255,255,0)'); g.addColorStop(1,`rgba(255,240,220,${1-p})`);
+          ctx.strokeStyle = g; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(x-90,y-45); ctx.lineTo(x,y); ctx.stroke();
+          if(p >= 1){ cadente = null; proximaCadente = t + 9000 + Math.random()*14000; }
+        }
+        requestAnimationFrame(desenhar);
+      }
+    }
+    semear(); addEventListener('resize', semear);
+    requestAnimationFrame(desenhar);
+  })();
+</script>
+</body>
+</html>
