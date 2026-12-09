@@ -9,27 +9,28 @@
 <!-- Fontes do Google Fonts (única fonte externa permitida além do Supabase) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;0,600;1,500&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,600&family=Nunito:wght@400;600;700;800;900&family=Caveat:wght@600&display=swap" rel="stylesheet">
 
 <style>
   /* ============================================================
      VARIÁVEIS DE DESIGN (o mesmo design system usado em painel.html)
      ============================================================ */
   :root{
-    --coral: #D4572A;
-    --coral-escuro: #B8461F;
-    --creme: #F5F3EF;
-    --branco: #FFFFFF;
-    --grafite: #1A1816;
-    --texto-suave: #6B645C;
-    --borda: #DDD8D0;
-    --sucesso: #2D7A4F;
-    --erro: #C4453C;
+    color-scheme: dark;
+    --coral: #FF662A;
+    --coral-escuro: #E8501A;
+    --creme: #1E1736;
+    --branco: #261D45;
+    --grafite: #F6F2FF;
+    --texto-suave: #B9B0D6;
+    --borda: #3A2F66;
+    --sucesso: #9CCB3B;
+    --erro: #FF6B5E;
     --fonte-titulo: 'Fraunces', serif;
-    --fonte-corpo: 'DM Sans', sans-serif;
+    --fonte-corpo: 'Nunito', sans-serif;
     --raio: 20px;
     --raio-pequeno: 12px;
-    --sombra: 0 20px 45px rgba(26,24,22,0.10);
+    --sombra: 0 20px 45px rgba(5,3,15,0.5);
   }
 
   *{ box-sizing: border-box; }
@@ -89,8 +90,8 @@
     margin-bottom: 20px;
   }
   .faixa.visivel{ display:block; }
-  .faixa-erro{ background: #FBEAE8; color: var(--erro); }
-  .faixa-sucesso{ background: #E7F3EC; color: var(--sucesso); }
+  .faixa-erro{ background: rgba(255,107,94,0.14); color: var(--erro); }
+  .faixa-sucesso{ background: rgba(156,203,59,0.16); color: var(--sucesso); }
 
   .campo{ margin-bottom: 18px; }
   .campo label{
@@ -112,7 +113,7 @@
   .campo input:focus{
     outline: none;
     border-color: var(--coral);
-    box-shadow: 0 0 0 3px rgba(212,87,42,0.15);
+    box-shadow: 0 0 0 3px rgba(255,102,42,0.25);
   }
 
   .link-esqueci{
@@ -137,7 +138,7 @@
     border-radius: 100px;
     border: none;
     background: var(--coral);
-    color: var(--branco);
+    color: #fff;
     font-family: var(--fonte-corpo);
     font-weight: 700;
     font-size: 0.96rem;
@@ -163,12 +164,27 @@
   }
 
   #bloco-recuperar{ display:none; }
+
+  body{ background: radial-gradient(90% 60% at 50% 0%, #2B2150 0%, #17112A 65%) fixed, #17112A; -webkit-font-smoothing: antialiased; }
+  .cartao{ position:relative; z-index:1; background: linear-gradient(160deg, rgba(48,38,90,0.92), rgba(38,29,69,0.95)); border-color: rgba(255,255,255,0.08); }
+  .marca{ text-align:center; margin-bottom:26px; }
+  .marca img{ width:84px; height:84px; border-radius:20px; object-fit:cover; border:3px solid var(--coral); box-shadow:0 10px 30px rgba(255,102,42,0.35); margin:0 auto 12px; display:block; }
+  .marca-nome{ font-family: var(--fonte-titulo); font-weight:800; font-size:1.5rem; }
+  .marca-nome em{ font-style:italic; font-weight:600; color:#FFA22A; }
+  .marca-sub{ font-size:0.64rem; font-weight:900; letter-spacing:0.16em; color: var(--coral); margin-top:4px; }
+  h1{ font-weight:700; }
+  h1::before{ content:"Acesso de bastidores"; display:block; font-family:'Caveat', cursive; font-weight:600; font-size:1.15rem; color:#FFA22A; margin-bottom:2px; }
+  .botao{ background: linear-gradient(135deg, var(--coral), var(--coral-escuro)); box-shadow:0 10px 26px rgba(255,102,42,0.35); font-weight:800; }
+  .botao:hover{ background: linear-gradient(135deg, #FF7A45, var(--coral)); }
+  .link-esqueci{ color:#FFA22A; }
+  canvas.ceu{ position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:0; }
 </style>
 </head>
 <body>
+<canvas class="ceu" aria-hidden="true"></canvas>
 
 <div class="cartao">
-  <div class="logo">meu<span class="ponto">.</span>painel</div>
+  <div class="marca"><img src="fotos/avatar.jpg" alt=""><div class="marca-nome">Tati <em>Ribeiro</em></div><div class="marca-sub">PAINEL DA CREATOR</div></div>
   <h1>Acesso restrito</h1>
   <p class="subtitulo">Faça login para ver os números do seu portfólio.</p>
 
@@ -296,6 +312,53 @@
       botaoEnviarRecuperar.textContent = 'Enviar link de recuperação';
     }
   });
+</script>
+<script>
+  // Céu estrelado de fundo (o mesmo do portfólio), leve e só animado com a aba visível.
+  (function(){
+    const canvas = document.querySelector('canvas.ceu');
+    if(!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const cores = ['255,255,255','255,226,190','214,206,255','255,190,140'];
+    let estrelas = [], cadente = null, proxima = 6000 + Math.random()*8000, w, h;
+    function semear(){
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      w = innerWidth; h = innerHeight;
+      canvas.width = w*dpr; canvas.height = h*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+      estrelas = Array.from({length: Math.round(w*h/14000)}, () => ({
+        x:Math.random()*w, y:Math.random()*h, r:Math.random()*1+.3,
+        cor:cores[Math.floor(Math.random()*cores.length)], fase:Math.random()*6.28,
+        vel:.5+Math.random()*1.4, grande:Math.random()<.05
+      }));
+      if(parado) desenhar(0);
+    }
+    function desenhar(t){
+      ctx.clearRect(0,0,w,h);
+      for(const e of estrelas){
+        const a = parado ? .6 : .25 + .6*Math.abs(Math.sin(e.fase + t/1000*e.vel));
+        ctx.fillStyle = `rgba(${e.cor},${a})`;
+        ctx.beginPath(); ctx.arc(e.x,e.y,e.grande?e.r+.6:e.r,0,6.28); ctx.fill();
+        if(e.grande){
+          ctx.strokeStyle = `rgba(${e.cor},${a*.55})`; ctx.lineWidth = .7;
+          ctx.beginPath(); ctx.moveTo(e.x-7*a,e.y); ctx.lineTo(e.x+7*a,e.y); ctx.moveTo(e.x,e.y-7*a); ctx.lineTo(e.x,e.y+7*a); ctx.stroke();
+        }
+      }
+      if(parado) return;
+      if(!cadente && t > proxima) cadente = { x:Math.random()*w*.7, y:Math.random()*h*.4, vida:0 };
+      if(cadente){
+        cadente.vida += 16; const p = cadente.vida/900;
+        const x = cadente.x + p*260, y = cadente.y + p*130;
+        const g = ctx.createLinearGradient(x-90,y-45,x,y);
+        g.addColorStop(0,'rgba(255,255,255,0)'); g.addColorStop(1,`rgba(255,240,220,${1-p})`);
+        ctx.strokeStyle = g; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(x-90,y-45); ctx.lineTo(x,y); ctx.stroke();
+        if(p >= 1){ cadente = null; proxima = t + 12000 + Math.random()*16000; }
+      }
+      requestAnimationFrame(desenhar);
+    }
+    semear(); addEventListener('resize', semear);
+    if(!parado) requestAnimationFrame(desenhar);
+  })();
 </script>
 </body>
 </html>
