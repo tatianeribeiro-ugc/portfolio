@@ -923,6 +923,18 @@
   .fin-permuta-caixa{ color: var(--grafite); }
   .cal-dia-celula.cal-selecionado{ box-shadow:0 8px 20px rgba(255,102,42,0.35); }
   .logo-mobile{ white-space:nowrap; }
+  .imp-corpo{ padding:22px 26px; display:flex; flex-direction:column; gap:18px; }
+  .imp-bloco{ display:flex; flex-direction:column; gap:10px; }
+  .imp-bloco p{ font-size:0.86rem; color: var(--texto-suave); }
+  .imp-arquivo{ display:flex; align-items:center; gap:10px; padding:14px 16px; border:1.5px dashed var(--borda); border-radius: var(--raio-pequeno); cursor:pointer; font-weight:700; font-size:0.9rem; }
+  .imp-arquivo:hover{ border-color: var(--coral); }
+  .imp-arquivo input{ position:absolute; opacity:0; width:1px; height:1px; }
+  .imp-arquivo:focus-within{ outline:3px solid var(--coral); outline-offset:2px; }
+  .imp-resumo{ color: var(--ambar) !important; font-weight:700; }
+  .imp-check{ display:flex; gap:10px; align-items:flex-start; font-size:0.88rem; cursor:pointer; }
+  .imp-check input{ margin-top:3px; accent-color: var(--coral); width:17px; height:17px; flex-shrink:0; }
+  .imp-status{ font-size:0.88rem; font-weight:700; min-height:1.2em; }
+  .imp-acoes{ display:flex; justify-content:flex-end; gap:10px; flex-wrap:wrap; }
   @media (max-width: 900px){
     .app-shell{ flex-direction:column; }
     .conteudo{ min-width:0; }
@@ -1004,6 +1016,7 @@
     <div class="cal-toolbar" id="cal-toolbar" hidden>
       <div class="cal-toolbar-esquerda">
         <button type="button" class="cal-botao-primario" id="cal-novo-evento">+ Novo evento</button>
+        <button type="button" class="cal-botao-secundario" id="cal-importar">⬇ Importar</button>
         <input type="search" id="cal-busca" placeholder="Buscar evento...">
       </div>
       <div class="cal-toolbar-direita">
@@ -1403,6 +1416,36 @@
 </div>
 
 <!-- Modal de criação/edição de evento do calendário -->
+<div class="cal-modal-fundo" id="imp-modal-fundo" hidden>
+  <div class="cal-modal" role="dialog" aria-modal="true" aria-labelledby="imp-titulo">
+    <div class="cal-modal-cabecalho">
+      <h3 id="imp-titulo">Importar para o calendário</h3>
+      <button type="button" id="imp-fechar" aria-label="Fechar">&times;</button>
+    </div>
+    <div class="imp-corpo">
+      <div class="imp-bloco">
+        <strong>1. Backup do Hub Bora Bibliar</strong>
+        <p>Escolha o arquivo .json baixado no Hub. Entram só os compromissos de UGC e de Instagram. O arquivo é lido aqui no seu navegador e não é enviado para nenhum outro lugar.</p>
+        <label class="imp-arquivo">
+          <input type="file" id="imp-arquivo" accept=".json,application/json">
+          <span id="imp-arquivo-nome">Escolher arquivo…</span>
+        </label>
+        <p class="imp-resumo" id="imp-resumo-backup"></p>
+      </div>
+      <div class="imp-bloco">
+        <strong>2. Datas comemorativas (até o fim do próximo ano)</strong>
+        <label class="imp-check"><input type="checkbox" id="imp-datas-ugc" checked> <span><b>Mercado UGC</b>: datas que as marcas usam em campanhas, com um lembrete de prospecção semanas antes</span></label>
+        <label class="imp-check"><input type="checkbox" id="imp-datas-cristas" checked> <span><b>Datas cristãs</b>: com ideias de conteúdo para o Bora Bibliar</span></label>
+      </div>
+      <p class="imp-status" id="imp-status" role="status"></p>
+      <div class="imp-acoes">
+        <button type="button" class="cal-botao-secundario" id="imp-cancelar">Cancelar</button>
+        <button type="button" class="cal-botao-primario" id="imp-confirmar">Importar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="cal-modal-fundo" id="cal-modal-fundo" hidden>
   <div class="cal-modal" role="dialog" aria-modal="true" aria-labelledby="cal-modal-titulo">
     <div class="cal-modal-cabecalho">
@@ -3236,6 +3279,203 @@
       console.error(erro);
       mostrarErroGlobal('Não foi possível mover o evento. Tente novamente.');
     }
+  }
+
+  /* ============================================================================================
+     CALENDÁRIO: importar do Hub Bora Bibliar + datas comemorativas
+     O backup .json é lido só no navegador (nada dele fica guardado no site). Eventos que já
+     existem com o mesmo título no mesmo dia são pulados, então dá para importar de novo sem duplicar.
+     ============================================================================================ */
+  let impBackup = null;
+  const IMP_COR = { ugc: '#FF662A', bora: '#A78BFA', datasUgc: '#FFA22A', prospectar: '#FFA22A', cristas: '#9CCB3B' };
+
+  function impPascoa(y){
+    const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4;
+    const f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3);
+    const h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4;
+    const l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+    const mes = Math.floor((h + l - 7 * m + 114) / 31), dia = ((h + l - 7 * m + 114) % 31) + 1;
+    return new Date(y, mes - 1, dia);
+  }
+  const impSomar = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+  // n-ésimo dia da semana (0 = domingo) de um mês (0 = janeiro)
+  const impEnesimo = (y, mes, diaSemana, n) => { const p = new Date(y, mes, 1); return new Date(y, mes, 1 + ((diaSemana - p.getDay() + 7) % 7) + 7 * (n - 1)); };
+
+  function impDatasUgc(y){
+    const pascoa = impPascoa(y);
+    const blackFriday = impSomar(impEnesimo(y, 10, 4, 4), 1);
+    // [data, nome, ideia de conteúdo, semanas de antecedência para prospectar (0 = sem lembrete)]
+    return [
+      [new Date(y, 0, 1), 'Ano Novo + Janeiro Branco', 'Metas, rotina saudável e saúde mental. Bom para marcas de alimentação, bem-estar, organização e apps de hábito.', 0],
+      [impSomar(pascoa, -47), 'Carnaval', 'Hidratação, autocuidado pós-folia, maquiagem resistente, looks e viagens curtas.', 4],
+      [new Date(y, 2, 8), 'Dia da Mulher', 'Autocuidado, histórias reais de mulheres, beleza e bem-estar. Muitas marcas fazem ação nessa data.', 4],
+      [new Date(y, 2, 15), 'Dia do Consumidor', 'Grande data de promoções no e-commerce. Vídeos de review, unboxing e "achados" convertem muito.', 5],
+      [pascoa, 'Páscoa', 'Chocolates e receitas (versão saudável é seu diferencial), decoração e momentos em família.', 6],
+      [new Date(y, 3, 7), 'Dia Mundial da Saúde', 'Ângulo de nutricionista: alimentação real, movimento e hábitos simples. Marcas de saúde e suplementos.', 0],
+      [new Date(y, 3, 23), 'Dia Mundial do Livro', 'Livros, leitura e rotina de estudo. Editoras, livrarias e apps de leitura.', 0],
+      [impEnesimo(y, 4, 0, 2), 'Dia das Mães', 'A 2ª maior data do varejo. Rotina de mãe real, presentes, beleza, casa e família.', 7],
+      [new Date(y, 5, 5), 'Dia do Meio Ambiente', 'Produtos sustentáveis, refil, casa e limpeza conscientes.', 0],
+      [new Date(y, 5, 12), 'Dia dos Namorados', 'Presentes, jantar em casa, perfume, moda e experiências a dois.', 6],
+      [impEnesimo(y, 7, 0, 2), 'Dia dos Pais', 'Presentes, momentos em família e tech/gadgets.', 7],
+      [new Date(y, 7, 31), 'Dia do Nutricionista', 'Seu dia! Bastidores, mitos e verdades e conteúdo de autoridade em alimentação.', 0],
+      [new Date(y, 8, 1), 'Setembro Amarelo', 'Saúde mental e cuidado emocional, com tom leve e responsável.', 0],
+      [new Date(y, 8, 15), 'Dia do Cliente', 'Promoções e ações de fidelidade. Bom para marcas de varejo e e-commerce.', 4],
+      [new Date(y, 9, 1), 'Outubro Rosa', 'Prevenção, autocuidado e saúde da mulher.', 4],
+      [new Date(y, 9, 4), 'Dia Mundial dos Animais', 'Nicho Pet: rotina com o pet, produtos, petiscos e cuidados.', 4],
+      [new Date(y, 9, 12), 'Dia das Crianças', 'Brinquedos, rotina com o filho, alimentação infantil e lazer em família.', 7],
+      [new Date(y, 10, 1), 'Novembro Azul', 'Saúde do homem, conteúdo com a família.', 0],
+      [new Date(y, 10, 11), 'Dia dos Solteiros (11.11)', 'Data de ofertas que cresce no Brasil, aquecimento para a Black Friday.', 4],
+      [blackFriday, 'Black Friday', 'A maior data do e-commerce. Marcas fecham os creators bem antes: review, "vale a pena?" e achados.', 9],
+      [impSomar(blackFriday, 3), 'Cyber Monday', 'Ofertas online de tecnologia, apps e serviços.', 0],
+      [new Date(y, 11, 25), 'Natal', 'Presentes, ceia (versão leve), decoração e família. A maior data do varejo físico.', 10],
+      [new Date(y, 11, 31), 'Réveillon', 'Looks, metas, autocuidado e retrospectiva do ano.', 4]
+    ];
+  }
+
+  function impDatasCristas(y){
+    const pascoa = impPascoa(y);
+    const natal = new Date(y, 11, 25);
+    const advento4 = impSomar(natal, -(natal.getDay() || 7));
+    return [
+      [new Date(y, 0, 6), 'Epifania (Dia de Reis)', 'Os magos e a busca por Jesus: "o que você tem buscado neste começo de ano?". Leitura: Mateus 2.'],
+      [impSomar(pascoa, -46), 'Quarta-feira de Cinzas', 'O que é a Quaresma e como viver um tempo de consagração, jejum e oração na prática.'],
+      [impSomar(pascoa, -7), 'Domingo de Ramos', 'A entrada de Jesus em Jerusalém e o Rei que chega humilde. Começo da série da Semana Santa.'],
+      [impSomar(pascoa, -3), 'Quinta-feira Santa', 'A Santa Ceia e Jesus lavando os pés: servir no dia a dia, em casa.'],
+      [impSomar(pascoa, -2), 'Sexta-feira da Paixão', 'A cruz em linguagem simples: o que Jesus fez por nós. Devocional guiado ou leitura de Isaías 53.'],
+      [pascoa, 'Páscoa', 'Ele ressuscitou! A diferença entre a Páscoa dos ovos e a Páscoa bíblica, explicada para a família.'],
+      [impSomar(pascoa, 39), 'Ascensão de Jesus', 'O que aconteceu depois da ressurreição e a promessa da volta de Jesus (Atos 1).'],
+      [impSomar(pascoa, 49), 'Pentecostes', 'A vinda do Espírito Santo (Atos 2). Ótimo gancho para continuar a série de dons espirituais.'],
+      [impEnesimo(y, 5, 0, 2), 'Dia do Pastor', 'Homenagem e gratidão aos pastores. Convide a comunidade a escrever um recado ao próprio pastor.'],
+      [new Date(y, 9, 31), 'Dia da Reforma Protestante', 'Por que a Bíblia em nossa língua importa. História em 1 minuto e o "Sola Scriptura".'],
+      [impEnesimo(y, 10, 4, 4), 'Dia de Ação de Graças', 'Lista de gratidão do ano com a comunidade: "3 coisas pelas quais sou grata".'],
+      [new Date(y, 10, 30), 'Dia Nacional do Evangélico', 'O que significa ser evangélico: a fé, a Palavra e a vida em comunidade.'],
+      [impSomar(advento4, -21), '1º domingo do Advento', 'Comece uma série de Advento: 4 semanas de leituras sobre esperança, paz, alegria e amor.'],
+      [impEnesimo(y, 11, 0, 2), 'Dia da Bíblia', 'Como começar a ler a Bíblia, sua Bíblia favorita, plano de leitura para o próximo ano.'],
+      [natal, 'Natal', 'O nascimento de Jesus contado em família, tradições cristãs de Natal e o verdadeiro presente.']
+    ];
+  }
+
+  function impChave(titulo, dataISO){ return `${titulo.trim().toLowerCase()}|${dataISO}`; }
+
+  function impMontarLista(){
+    const lista = [];
+    const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+    const anos = [hoje.getFullYear(), hoje.getFullYear() + 1];
+
+    if(impBackup){
+      for(const ev of impBackup){
+        const temHora = !!ev.time;
+        const inicio = new Date(`${ev.date}T${temHora ? ev.time : '00:00'}:00`);
+        lista.push({
+          title: `${ev.tipo === 'ugc' ? '🎬' : '📖'} ${ev.title}`.trim(),
+          description: [ev.notes, `Importado do Hub Bora Bibliar · ${ev.etiqueta}`].filter(Boolean).join('\n\n'),
+          category: 'conteudo', priority: 'media', status: 'agendado',
+          start_date: inicio.toISOString(), end_date: null, all_day: !temHora,
+          color: ev.tipo === 'ugc' ? IMP_COR.ugc : IMP_COR.bora, reminder: false
+        });
+      }
+    }
+
+    const diaTodo = (d, titulo, descricao, cor, prioridade = 'baixa', lembrete = false) => ({
+      title: titulo, description: descricao, category: 'conteudo', priority: prioridade, status: 'agendado',
+      start_date: new Date(d.getFullYear(), d.getMonth(), d.getDate()).toISOString(), end_date: null, all_day: true,
+      color: cor, reminder: lembrete, _dia: d
+    });
+
+    if(document.getElementById('imp-datas-ugc').checked){
+      for(const y of anos) for(const [d, nome, ideia, semanas] of impDatasUgc(y)){
+        if(d >= hoje) lista.push(diaTodo(d, `🛍️ ${nome}`, `Data comemorativa do mercado UGC.\nIdeia: ${ideia}`, IMP_COR.datasUgc));
+        if(semanas){
+          const aviso = impSomar(d, -7 * semanas);
+          if(aviso >= hoje) lista.push(diaTodo(aviso, `📣 Prospectar marcas: ${nome}`,
+            `Faltam ${semanas} semanas para ${nome} (${d.toLocaleDateString('pt-BR')}). É quando as marcas começam a fechar creators: mande portfólio e proposta.\nIdeia: ${ideia}`,
+            IMP_COR.prospectar, 'alta', true));
+        }
+      }
+    }
+    if(document.getElementById('imp-datas-cristas').checked){
+      for(const y of anos) for(const [d, nome, ideia] of impDatasCristas(y)){
+        if(d >= hoje) lista.push(diaTodo(d, `✝️ ${nome}`, `Data cristã · ideia para o Bora Bibliar:\n${ideia}`, IMP_COR.cristas));
+      }
+    }
+    return lista.map(({ _dia, ...resto }) => resto);
+  }
+
+  function impAtualizarResumo(){
+    const lista = impMontarLista();
+    document.getElementById('imp-confirmar').disabled = lista.length === 0;
+    document.getElementById('imp-status').textContent = lista.length ? `${lista.length} itens prontos para importar.` : 'Nada selecionado para importar.';
+  }
+
+  function impAbrir(){
+    document.getElementById('imp-modal-fundo').hidden = false;
+    impAtualizarResumo();
+  }
+  function impFechar(){ document.getElementById('imp-modal-fundo').hidden = true; }
+
+  async function impLerArquivo(ev){
+    const arquivo = ev.target.files[0];
+    const resumo = document.getElementById('imp-resumo-backup');
+    impBackup = null;
+    if(!arquivo){ resumo.textContent = ''; impAtualizarResumo(); return; }
+    document.getElementById('imp-arquivo-nome').textContent = arquivo.name;
+    try{
+      const json = JSON.parse(await arquivo.text());
+      const dados = json.data || json;
+      const etiquetas = {};
+      for(const t of dados.tags || []) etiquetas[t.id] = t.name || '';
+      impBackup = (dados.events || []).map(e => {
+        const etiqueta = etiquetas[e.tagId] || '';
+        const nome = etiqueta.toLowerCase();
+        const tipo = nome.includes('ugc') ? 'ugc' : nome.includes('instagram') ? 'bora' : null;
+        return tipo && e.date && e.title ? { ...e, etiqueta, tipo } : null;
+      }).filter(Boolean);
+      const nUgc = impBackup.filter(e => e.tipo === 'ugc').length;
+      resumo.textContent = `Encontrei ${nUgc} compromissos de UGC e ${impBackup.length - nUgc} de Instagram (Bora Bibliar).`;
+    } catch(erro){
+      console.error(erro);
+      impBackup = null;
+      resumo.textContent = 'Não consegui ler esse arquivo. Confira se é o backup .json baixado no Hub.';
+    }
+    impAtualizarResumo();
+  }
+
+  async function impConfirmar(){
+    const botao = document.getElementById('imp-confirmar');
+    const status = document.getElementById('imp-status');
+    const lista = impMontarLista();
+    if(!lista.length) return;
+    botao.disabled = true;
+    try{
+      const existentes = new Set(calEventos.map(e => impChave(e.title, calDataISO(new Date(e.start_date)))));
+      const novos = lista.filter(e => !existentes.has(impChave(e.title, calDataISO(new Date(e.start_date)))));
+      const pulados = lista.length - novos.length;
+      for(let i = 0; i < novos.length; i += 50){
+        status.textContent = `Importando… ${Math.min(i + 50, novos.length)} de ${novos.length}`;
+        const { error } = await Auth.client.from('events').insert(novos.slice(i, i + 50));
+        if(error) throw error;
+      }
+      await calCarregarDados();
+      menuRenderizarTudo();
+      status.textContent = `Pronto! ${novos.length} itens importados${pulados ? ` (${pulados} já existiam e foram pulados)` : ''}.`;
+      // Manda os novos para o Google Calendar, se estiver conectado.
+      calGoogleFetch('full').then(r => { calGoogleAtualizarStatus(r); if(r.conectado) calCarregarDados(); }).catch(erro => console.error(erro));
+    } catch(erro){
+      console.error(erro);
+      status.textContent = 'Não foi possível importar agora. Nada foi duplicado: tente de novo em instantes.';
+      botao.disabled = false;
+    }
+  }
+
+  function configurarImportacao(){
+    document.getElementById('cal-importar').addEventListener('click', impAbrir);
+    document.getElementById('imp-fechar').addEventListener('click', impFechar);
+    document.getElementById('imp-cancelar').addEventListener('click', impFechar);
+    document.getElementById('imp-modal-fundo').addEventListener('click', ev => { if(ev.target.id === 'imp-modal-fundo') impFechar(); });
+    document.getElementById('imp-arquivo').addEventListener('change', impLerArquivo);
+    document.getElementById('imp-datas-ugc').addEventListener('change', impAtualizarResumo);
+    document.getElementById('imp-datas-cristas').addEventListener('change', impAtualizarResumo);
+    document.getElementById('imp-confirmar').addEventListener('click', impConfirmar);
   }
 
   /* ============================================================================================
@@ -6566,6 +6806,7 @@
     configurarFiltroPeriodo();
     configurarSidebarMobile();
     configurarCalendario();
+    configurarImportacao();
     configurarCRM();
     configurarKan();
     configurarFinanceiro();
